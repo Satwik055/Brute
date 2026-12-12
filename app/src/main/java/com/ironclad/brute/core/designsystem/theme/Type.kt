@@ -18,7 +18,6 @@ val robotoMono = FontFamily(
 
 val fontFamily = robotoMono
 
-// Set of Material typography styles to start with
 val Typography = Typography(
     bodySmall = TextStyle(color = White, fontFamily = fontFamily, fontSize = 14.sp),
     headlineLarge = TextStyle( color = White, fontFamily = fontFamily, fontSize = 31.sp, fontWeight = FontWeight.SemiBold),

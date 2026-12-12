@@ -28,7 +28,7 @@ fun SetupNavGraph() {
         }
         composable<ScreenDetail>{
             val args = it.toRoute<ScreenDetail>()
-            DetailScreen(navController = navController, studentId = args.studentId)
+            DetailScreen(navController = navController, id = args.id)
         }
         composable<ScreenPortal> {
             SakshamPortalScreen()
@@ -48,5 +48,5 @@ object ScreenPortal
 
 @Serializable
 data class ScreenDetail(
-    val studentId:String
+    val id:Int
 )

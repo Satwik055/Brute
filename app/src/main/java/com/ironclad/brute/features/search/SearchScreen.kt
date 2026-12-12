@@ -50,7 +50,7 @@ private fun Content(navController: NavController) {
         )
         Box(modifier = Modifier.fillMaxSize()){
             when {
-                state.isLoading -> CircularProgressIndicator()
+                state.isLoading -> CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
                 state.error.isNotEmpty() -> Text(text = state.error, color = Color.Red, modifier = Modifier.align(Alignment.Center))
                 state.student.isNotEmpty() -> SearchResultsSection(searchResult = state.student, navController = navController)
             }

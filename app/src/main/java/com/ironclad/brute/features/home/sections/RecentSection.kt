@@ -10,12 +10,12 @@ import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.core.designsystem.components.BruteListItemDivider
 import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.ironclad.brute.core.main.ScreenDetail
-import com.ironclad.brute.data.students.domain.model.StudentDto
+import com.ironclad.brute.data.students.domain.model.Student
 
 @Composable
 fun RecentSection(
     modifier: Modifier = Modifier,
-    recentSearches: List<StudentDto>,
+    recentSearches: List<Student>,
     navController: NavController
 ) {
     LazyColumn(
@@ -24,10 +24,9 @@ fun RecentSection(
     ) {
         itemsIndexed(recentSearches){index, student->
             BruteListItem(
-                name = student.studentName?.uppercase() ?: "",
+                name = student.studentName.toString().uppercase(),
                 roll = student.roll.toString(),
-                course = student.course.toString(),
-                onClick = { navController.navigate(ScreenDetail(student.studentId.toString())) }
+                onClick = { navController.navigate(ScreenDetail(student.id)) }
             )
             if (index < recentSearches.lastIndex)
                 BruteListItemDivider()

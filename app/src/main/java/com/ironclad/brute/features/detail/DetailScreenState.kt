@@ -1,9 +1,9 @@
 package com.ironclad.brute.features.detail
 
-import com.ironclad.brute.data.students.domain.model.StudentDto
+import com.ironclad.brute.data.students.domain.model.Student
 
 data class DetailScreenState(
-    val student: StudentDto? = null,
+    val student: Student? = null,
     val error: String = "",
     val isLoading: Boolean = false
 )

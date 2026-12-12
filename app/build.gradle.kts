@@ -77,11 +77,15 @@ dependencies {
     implementation(libs.ktor.cio)
     implementation(libs.ktor.client.android)
     implementation(libs.ktor.utils)
+    implementation("io.ktor:ktor-client-logging:2.3.12")
 
-    //Supabase
-    implementation(libs.supabase.postgrest)
-    implementation(libs.supabase.storage)
-    implementation(libs.supabase.gotrue)
+    //Retrofit
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.okhttp)
+    implementation(libs.logging.interceptor)
+
 
 
 }

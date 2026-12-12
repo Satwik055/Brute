@@ -4,24 +4,24 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ironclad.brute.data.students.data.StudentRepositoryImpl
+import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.launch
 
 class HomeViewModel:ViewModel(){
 
     //TODO: Add Dependency Injection
-    private val studentRepository: StudentRepository = StudentRepositoryImpl()
-//    private val studentRepository:SupabaseRepository = SupabaseRepositoryImpl()
+    private val studentRepository: StudentRepository = RetrofitStudentRepositoryImpl()
 
     private val _allStudentState = mutableStateOf(AllStudentState())
     val allStudentState:State<AllStudentState> = _allStudentState
 
+
     init {
-        getAllStudent()
+        getAllStudents()
     }
 
-    private fun getAllStudent(){
+    private fun getAllStudents(){
         viewModelScope.launch {
             _allStudentState.value = AllStudentState(isLoading = true)
             try{

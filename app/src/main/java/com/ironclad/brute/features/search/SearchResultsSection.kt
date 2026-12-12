@@ -10,12 +10,12 @@ import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.core.designsystem.components.BruteListItemDivider
 import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.ironclad.brute.core.main.ScreenDetail
-import com.ironclad.brute.data.students.domain.model.StudentDto
+import com.ironclad.brute.data.students.domain.model.Student
 
 @Composable
 fun SearchResultsSection(
     modifier: Modifier = Modifier,
-    searchResult: List<StudentDto>,
+    searchResult: List<Student>,
     navController: NavController
 ) {
     LazyColumn(
@@ -26,8 +26,7 @@ fun SearchResultsSection(
             BruteListItem(
                 name = student.studentName?.uppercase() ?: "",
                 roll = student.roll.toString(),
-                course = student.course.toString(),
-                onClick = { navController.navigate(ScreenDetail(student.studentId.toString()))}
+                onClick = { navController.navigate(ScreenDetail(student.id))}
             )
             if (index < searchResult.lastIndex)
                 BruteListItemDivider()

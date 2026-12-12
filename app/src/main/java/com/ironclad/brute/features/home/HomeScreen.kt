@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -21,7 +22,7 @@ import com.ironclad.brute.core.designsystem.components.BruteSearchbar
 import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.core.main.ScreenDetail
 import com.ironclad.brute.core.main.ScreenSearch
-import com.ironclad.brute.data.students.domain.model.StudentDto
+import com.ironclad.brute.data.students.domain.model.Student
 import com.ironclad.brute.features.home.sections.AllStudentSection
 import com.ironclad.brute.features.home.sections.RecentSection
 
@@ -42,26 +43,23 @@ fun HomeScreen(
     )
     {
         if(state.error.isNotEmpty()){
-            Text(text = state.error)
+            Text(text = state.error, color = Color.Red, modifier = Modifier.align(Alignment.Center))
         }
         if(state.isLoading){
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
         }
         else{
-            if(state.student != null){
-                Content(
-                    navController = navController,
-                    allStudents =  state.student,
-                    recentSearches = state.student.take(3)
-                )
-            }
+            Content(
+                navController = navController,
+                allStudents =  state.student,
+            )
         }
     }
 }
 
 
 @Composable
-private fun Content(modifier: Modifier = Modifier, navController: NavController, allStudents: List<StudentDto>, recentSearches: List<StudentDto>) {
+private fun Content(modifier: Modifier = Modifier, navController: NavController, allStudents: List<Student>) {
     Column {
         Text(text = "Brute.",modifier = modifier.clickable { navController.navigate(ScreenDetail)  },fontFamily = fontFamily, fontSize = 31.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.height(28.dp))
@@ -69,17 +67,12 @@ private fun Content(modifier: Modifier = Modifier, navController: NavController,
         BruteSearchbar(hint = "Search", onClick = { navController.navigate(ScreenSearch) } )
         Spacer(modifier = Modifier.height(40.dp))
 
-        Text(text = "Recent", fontFamily = fontFamily, fontSize = 16.sp, color = Color.White)
-        Spacer(modifier = Modifier.height(10.dp))
-
-        RecentSection(recentSearches = recentSearches, navController = navController)
-        Spacer(modifier = Modifier.height(40.dp))
-
-        Text(text = "All", fontFamily = fontFamily, fontSize = 16.sp, color = Color.White)
-        Spacer(modifier = Modifier.height(10.dp))
-
-        AllStudentSection(allStudents = allStudents, navController = navController)
+        AllStudentSection(
+            allStudents = allStudents,
+            navController = navController,
+            modifier = Modifier.weight(1f)
+        )
 
     }
-
 }
+

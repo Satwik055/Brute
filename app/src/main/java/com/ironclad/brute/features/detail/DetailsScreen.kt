@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -22,18 +23,18 @@ import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.main.ScreenPortal
-import com.ironclad.brute.data.students.domain.model.StudentDto
+import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
 @Composable
-fun DetailScreen(modifier: Modifier = Modifier, navController: NavController, studentId:String) {
+fun DetailScreen(modifier: Modifier = Modifier, navController: NavController, id:Int) {
     
     val viewModel:DetailScreenViewModel = viewModel()
     val state = viewModel.detailScreenState.value
 
     //TODO: This is sussy af
     LaunchedEffect(Unit) {
-        viewModel.getStudentById(studentId)
+        viewModel.getStudentById(id)
     }
 
     Box(
@@ -44,15 +45,16 @@ fun DetailScreen(modifier: Modifier = Modifier, navController: NavController, st
         BruteTheme {
             when{
                 state.isLoading->
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
 
                 state.error.isNotBlank() -> {
                     Text(text = state.error, color = Color.Red)
                 }
 
                 else -> {
-                    val student = state.student
-                    Content(navController = navController, student = student)
+                    if(state.student != null){
+                        Content(navController = navController, student = state.student)
+                    }
                 }
             }
         }
@@ -61,28 +63,27 @@ fun DetailScreen(modifier: Modifier = Modifier, navController: NavController, st
 }
 
 @Composable
-private fun Content(navController: NavController, student: StudentDto?) {
+private fun Content(navController: NavController, student: Student) {
 
-    val name = student?.studentName?.uppercase()
-    val roll= student?.roll
-    val email = student?.email
-    val phone = student?.phone
-    val course = student?.course
-    val address = student?.address
-    val gender = student?.gender
-    val fatherName = student?.fatherName?.capitalize(Locale.getDefault())
-    val mothersName = student?.motherName?.capitalize(Locale.getDefault())
-    val admissionDate = student?.admissionDate
-    val dob = student?.dob
-    val sakshamPassword = student?.password
-    val studentType = student?.studentType
-    val enrollmentNo = student?.enrollmentNo
-    val category = student?.category
+    val name = student.studentName?.uppercase()
+    val roll= student.roll
+    val email = student.email
+    val phone = student.phone
+    val address = student.address
+    val gender = student.gender
+    val fatherName = student.fatherName?.capitalize(Locale.getDefault())
+    val mothersName = student.motherName?.capitalize(Locale.getDefault())
+    val admissionDate = student.admissionDate
+    val dob = student.dob
+    val sakshamPassword = student.password
+    val studentType = student.studentType
+    val enrollmentNo = student.enrollmentNo
+    val category = student.category
 
 
 
     Column{
-        Text(text = name.toString(), style = MaterialTheme.typography.headlineLarge)
+        Text(text = "$name", style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(15.dp))
         Divider(thickness = Dp.Hairline, color = Color.White)
         Spacer(modifier = Modifier.height(25.dp))
@@ -93,9 +94,9 @@ private fun Content(navController: NavController, student: StudentDto?) {
             Text(text = "Roll: $roll", style = MaterialTheme.typography.bodySmall)
             Text(text = "Email: $email", style = MaterialTheme.typography.bodySmall)
             Text(text = "Phone: $phone", style = MaterialTheme.typography.bodySmall)
-            Text(text = "Course: $course", style = MaterialTheme.typography.bodySmall)
-            Text(text = "Address: $address", style = MaterialTheme.typography.bodySmall)
             Text(text = "Gender: $gender", style = MaterialTheme.typography.bodySmall)
+            Text(text = "Address: $address", style = MaterialTheme.typography.bodySmall)
+
         }
         Column (
             verticalArrangement = Arrangement.spacedBy(4.dp)

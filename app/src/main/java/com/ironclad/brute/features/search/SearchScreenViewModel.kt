@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ironclad.brute.core.exceptions.SearchQueryEmpty
 import com.ironclad.brute.core.exceptions.NoResultFound
-import com.ironclad.brute.data.students.data.StudentRepositoryImpl
+import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,8 +17,7 @@ import kotlinx.coroutines.launch
 
 class SearchScreenViewModel:ViewModel() {
 
-//    private val repository:StudentRepository = StudentRepositoryImpl()
-    private val repository:StudentRepository = StudentRepositoryImpl()
+    private val repository: StudentRepository = RetrofitStudentRepositoryImpl()
 
     private val _searchResultState = mutableStateOf(SearchResultState())
     val searchResultState = _searchResultState
@@ -38,21 +37,22 @@ class SearchScreenViewModel:ViewModel() {
             searchText.debounce(500).collectLatest { input->
                 _searchResultState.value = SearchResultState(isLoading = true)
                 try{
+                    if (input.isBlank()) {
+                        _searchResultState.value = SearchResultState()
+                        return@collectLatest
+                    }
 
-                    // Names in firestore are stored in lowercase
-                    val lowercaseInput = input.lowercase()
-                    val student = repository.searchStudentByName(lowercaseInput)
-                    when{
-                        input.isBlank() -> throw SearchQueryEmpty()
-                        student.isEmpty() -> throw NoResultFound()
+                    val student = repository.searchStudentByName(input)
+                    if (student.isEmpty()) {
+                        throw NoResultFound()
                     }
                     _searchResultState.value = SearchResultState(student = student)
                 }
-                catch (e:Exception){
+                catch (e: NoResultFound) {
                     _searchResultState.value = SearchResultState(error = e.message.toString())
                 }
-                catch (e: SearchQueryEmpty){
-                    _searchResultState.value = SearchResultState()
+                catch (e: Exception) {
+                    _searchResultState.value = SearchResultState(error = e.message ?: "An unknown error occurred")
                 }
             }
         }

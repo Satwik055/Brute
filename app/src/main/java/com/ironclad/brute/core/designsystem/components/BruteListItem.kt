@@ -31,7 +31,6 @@ fun BruteListItem(
     onClick: () -> Unit,
     name:String,
     roll:String,
-    course:String
 ) {
     Row (
         modifier = modifier
@@ -48,7 +47,6 @@ fun BruteListItem(
             Spacer(modifier = Modifier.height(2.dp))
             Text(text = roll, color = Color.White, fontFamily = fontFamily, fontSize = 10.sp)
         }
-        Text(text = course, color = Color.White, fontFamily = fontFamily, fontSize = 10.sp)
     }
 }
 
