@@ -1,0 +1,47 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches:
+      - master
+
+  push:
+    branches:
+      - master
+
+
+jobs:
+  screenshot-tests:
+    name: Screenshot Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Verify screenshots
+        run: ./gradlew :app:verifyRoborazziDebug
+
+      - name: Upload screenshot test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-test-reports
+          path: |
+            app/build/reports/
+            app/build/outputs/roborazzi/
+            app/src/test/screenshots/**/*_actual.png
+            app/src/test/screenshots/**/*_compare.png
+          retention-days: 14
