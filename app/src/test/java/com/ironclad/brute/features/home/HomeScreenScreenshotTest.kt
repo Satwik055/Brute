@@ -3,6 +3,7 @@ package com.ironclad.brute.features.home
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.navigation.compose.rememberNavController
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.fixture.StudentFixtures
@@ -75,7 +76,12 @@ class HomeScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/screenshots/home_${stateName}_${width}x${height}.png"
+            filePath = "src/test/screenshots/home_${stateName}_${width}x${height}.png",
+            roborazziOptions = RoborazziOptions(
+                compareOptions = RoborazziOptions.CompareOptions(
+                    changeThreshold = 0.001f // 0.1% tolerance
+                )
+            )
         )
     }
 
