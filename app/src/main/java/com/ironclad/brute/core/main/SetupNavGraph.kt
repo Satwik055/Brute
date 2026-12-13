@@ -6,7 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ironclad.brute.features.detail.DetailScreen
-import com.ironclad.brute.features.home.HomeScreen
+import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.portal.SakshamPortalScreen
 import com.ironclad.brute.features.search.SearchScreen
 import kotlinx.serialization.Serializable
@@ -21,7 +21,7 @@ fun SetupNavGraph() {
         startDestination = ScreenHome
     ) {
         composable<ScreenHome>{
-            HomeScreen(navController =navController)
+            HomeRoute(navController =navController)
         }
         composable<ScreenSearch>{
             SearchScreen(navController = navController)

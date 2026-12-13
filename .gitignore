@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Roborazzi generated comparison artifacts
+/app/src/test/screenshots/**/*_actual.png
+/app/src/test/screenshots/**/*_compare.png

@@ -16,8 +16,16 @@ ktor = "2.3.12"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 okhttp-logging = "4.12.0"
+robolectric = "4.16"
+roborazzi = "1.76.0"
 
 [libraries]
+
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+
+roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -57,6 +65,7 @@ logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-intercep
 
 
 [plugins]
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotiln-serializer-plugin = {id="org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin"}
