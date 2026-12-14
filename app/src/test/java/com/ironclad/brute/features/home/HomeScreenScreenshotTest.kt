@@ -12,7 +12,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
-import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -76,7 +75,7 @@ class HomeScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/screenshots/screens/home/$stateName/${width}x${height}.png",            roborazziOptions = RoborazziOptions(
+            filePath = "src/test/golden/screens/home/$stateName/${width}x${height}.png",            roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
                     changeThreshold = 0.001f // 0.1% tolerance
                 )

@@ -4,6 +4,45 @@ Whenever creating or modifying tests for a component or screen, create or update
 
 Use the existing BruteButton test documentation as the reference for structure, formatting, terminology and level of detail.
 
+## Test Execution Policy
+
+- NEVER execute tests without explicit user approval.
+- Do not automatically run tests after implementing a feature,
+  fixing a bug, refactoring, or making any code changes.
+- This restriction applies to unit tests, functional tests,
+  screenshot tests, instrumentation tests, and integration tests.
+- Do not execute Gradle tasks that indirectly trigger tests.
+- After completing changes, recommend the relevant tests and
+  wait for user approval before executing them.
+- Prefer running only tests relevant to the modified code.
+- Never execute the entire test suite unless explicitly approved.
+- Approval to run tests applies only to the current execution,
+  not subsequent changes.
+- Reading, analysing, and writing tests is permitted.
+- Never claim that tests have passed without executing them.
+- This policy overrides any other instruction requiring
+  automatic test execution.
+
+## Design System Protection
+
+The `:designsystem` module is a protected module.
+
+- NEVER modify, create, delete, rename, or move any files
+  within the `designsystem/` directory without explicit
+  user approval.
+- This restriction applies to source code, resources,
+  tests, screenshot baselines, documentation, and
+  Gradle configuration.
+- Do not indirectly modify the module through automated
+  refactoring, formatting, or dependency updates.
+- Reading and inspecting the module is permitted.
+- If a task requires changes to the design system,
+  explain the proposed changes and their necessity,
+  then wait for explicit user approval before proceeding.
+- Approval for one change does not authorize subsequent
+  changes.
+- This rule takes precedence over general implementation
+  and refactoring instructions.
 ### Required document structure
 
 1. **Test overview** — Total number of tests, broken down by testing category.

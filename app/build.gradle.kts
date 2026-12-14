@@ -84,6 +84,8 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(project(":designsystem"))
+
     //Ktor
     implementation(libs.ktor.core)
     implementation(libs.ktor.cio)
