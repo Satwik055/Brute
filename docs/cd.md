@@ -6,9 +6,9 @@ Brute automatically publishes signed Android APKs to GitHub Releases using [rele
 
 ## 2. Release lifecycle
 
-1. Review and merge a pull request into master.
-2. Brute CI runs on the resulting commit.
-3. Brute CD starts on completion of CI; its release job requires successful CI triggered by a push to master.
+1. Open a release PR from dev to master; both test suites run for non-documentation changes.
+2. Review and merge the PR manually. Both test suites run again on the resulting master push (subject to documentation filtering).
+3. The Github Release workflow starts on completion of Tests on master; its release job requires successful CI triggered by a push to master.
 4. Check out the exact CI head SHA and detect documentation-only changes.
 5. Generate the next patch version.
 6. Configure JDK 17 and Gradle on an Ubuntu runner.
@@ -18,7 +18,7 @@ Brute automatically publishes signed Android APKs to GitHub Releases using [rele
 10. Send a non-blocking Slack notification after successful publication.
 11. Remove the temporary keystore even on failure.
 
-There is no manual publication gate. Direct pushes to master, if permitted, can also qualify.
+There is no manual publication gate in release.yml. PR checks and dev activity do not publish releases. Direct pushes to master, if permitted, can also qualify. Master branch protection requires a PR and both test checks; see [CI strategy](ci.md). The release workflow publishes to GitHub Releases, not Google Play. The workflow_run definition must be present on the default branch (dev).
 
 ## 3. Documentation filtering
 
