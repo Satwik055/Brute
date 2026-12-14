@@ -5,9 +5,14 @@ Whenever creating or modifying tests for a component or screen, create or update
 Use the existing BruteButton test documentation as the reference for structure, formatting, terminology and level of detail.
 
 
-## CI Pipeline Protection
+## CI Pipeline and Branch Protection
 
 - NEVER modify the CI pipeline without explicit user approval.
+- NEVER modify branch protection rules, required status checks, repository rulesets, or bypass permissions without explicit user approval.
+- NEVER use the emergency break-glass mechanism without explicit user approval.
+- NEVER disable, skip, or weaken required tests to make a pull request mergeable.
+- NEVER directly push changes to the protected branch.
+- Do not hardcode individual test classes or components into CI workflows.
 - This restriction applies to all workflow files under `.github/workflows/`, CI-related scripts, configurations, triggers, jobs, runners, and reporting mechanisms.
 - Do not indirectly modify CI through automated refactoring or dependency updates.
 - Always read `docs/ci.md` before performing CI-related work.
