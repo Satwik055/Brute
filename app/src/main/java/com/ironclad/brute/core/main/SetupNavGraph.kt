@@ -5,7 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.ironclad.brute.features.detail.DetailScreen
+import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.portal.SakshamPortalScreen
 import com.ironclad.brute.features.search.SearchScreen
@@ -28,7 +28,7 @@ fun SetupNavGraph() {
         }
         composable<ScreenDetail>{
             val args = it.toRoute<ScreenDetail>()
-            DetailScreen(navController = navController, id = args.id)
+            DetailRoute(navController = navController, id = args.id)
         }
         composable<ScreenPortal> {
             SakshamPortalScreen()

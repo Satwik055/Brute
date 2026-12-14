@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -43,9 +44,24 @@ fun BruteListItem(
 
     ){
         Column {
-            Text(text = name, color = Color.White, fontFamily = fontFamily, fontWeight = FontWeight.Medium, fontSize = 16.sp)
+            Text(
+                text = name.ifEmpty { "-/-" },
+                color = Color.White,
+                fontFamily = fontFamily,
+                fontWeight = FontWeight.Medium,
+                fontSize = 16.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = roll, color = Color.White, fontFamily = fontFamily, fontSize = 10.sp)
+            Text(
+                text = roll.ifEmpty { "-/-" },
+                color = Color.White,
+                fontFamily = fontFamily,
+                fontSize = 10.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

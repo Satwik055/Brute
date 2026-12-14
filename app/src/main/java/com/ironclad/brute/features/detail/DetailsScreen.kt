@@ -27,39 +27,59 @@ import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
 @Composable
-fun DetailScreen(modifier: Modifier = Modifier, navController: NavController, id:Int) {
-    
-    val viewModel:DetailScreenViewModel = viewModel()
+fun DetailRoute(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+    id:Int
+){
+    val viewModel: DetailScreenViewModel = viewModel()
     val state = viewModel.detailScreenState.value
 
-    //TODO: This is sussy af
-    LaunchedEffect(Unit) {
+    LaunchedEffect(id) {
         viewModel.getStudentById(id)
     }
 
+    DetailScreen(
+        modifier = modifier,
+        navController = navController,
+        state = state
+    )
+}
+
+@Composable
+fun DetailScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+    state: DetailScreenState
+) {
     Box(
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp)
-    ){
+    ) {
         BruteTheme {
-            when{
-                state.isLoading->
-                    CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
+            when {
+                state.isLoading ->
+                    CircularProgressIndicator(
+                        color = Color.White,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
 
                 state.error.isNotBlank() -> {
                     Text(text = state.error, color = Color.Red)
                 }
 
                 else -> {
-                    if(state.student != null){
-                        Content(navController = navController, student = state.student)
+                    if (state.student != null) {
+                        Content(
+                            navController = navController,
+                            student = state.student
+                        )
                     }
                 }
             }
         }
     }
-
 }
 
 @Composable
@@ -71,8 +91,12 @@ private fun Content(navController: NavController, student: Student) {
     val phone = student.phone
     val address = student.address
     val gender = student.gender
-    val fatherName = student.fatherName?.capitalize(Locale.getDefault())
-    val mothersName = student.motherName?.capitalize(Locale.getDefault())
+    val fatherName = student.fatherName?.replaceFirstChar {
+        it.titlecase(Locale.ROOT)
+    }
+    val mothersName = student.motherName?.replaceFirstChar {
+        it.titlecase(Locale.ROOT)
+    }
     val admissionDate = student.admissionDate
     val dob = student.dob
     val sakshamPassword = student.password

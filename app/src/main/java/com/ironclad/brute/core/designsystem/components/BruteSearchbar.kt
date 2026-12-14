@@ -9,6 +9,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ironclad.brute.core.designsystem.theme.Hint
@@ -29,7 +30,15 @@ fun BruteSearchbar(
         value = foo,
         onValueChange = {foo = it },
         enabled = false,
-        placeholder = { Text(text = hint, fontFamily = fontFamily, color = Hint) },
+        placeholder = {
+            Text(
+                text = hint.ifEmpty { "-/-" },
+                fontFamily = fontFamily,
+                color = Hint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
         colors = TextFieldDefaults.colors( disabledContainerColor = onSurface, unfocusedIndicatorColor = Color.Transparent, focusedIndicatorColor = Color.Transparent),
     )
 }

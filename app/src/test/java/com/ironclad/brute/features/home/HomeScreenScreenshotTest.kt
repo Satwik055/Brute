@@ -76,8 +76,7 @@ class HomeScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/screenshots/home_${stateName}_${width}x${height}.png",
-            roborazziOptions = RoborazziOptions(
+            filePath = "src/test/screenshots/screens/home/$stateName/${width}x${height}.png",            roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
                     changeThreshold = 0.001f // 0.1% tolerance
                 )
