@@ -118,22 +118,21 @@ This document must be updated whenever an approved change alters the CI strategy
 
 ## 9. Branch Management and Merge Policy
 
-### Intended development and release flow
+### Development and release flow
 
 1. Create temporary feature or fix branches from `dev`.
-2. Open PRs targeting `dev`; Application Tests are the intended required test check.
+2. Open PRs targeting `dev`; Application Tests are the required test check.
 3. Review and merge manually after required checks pass.
-4. Open a release PR from `dev` to `master`; both test suites are intended required checks.
+4. Open a release PR from `dev` to `master`; both test suites are required checks.
 5. Merge manually after successful CI. Both suites run again on the resulting master push, and successful eligible CI leads to automatic release publication (see [CD strategy](cd.md)).
 
 ### Repository settings verified on 2026-12-14
 
 - `dev` is the default branch.
 - Development Branch Protection is active and explicitly targets `refs/heads/dev`. It requires PRs and Application Tests, blocks deletion and force pushes, and requires zero approving reviews.
-- **Configuration discrepancy:** Master Branch Protection is active but targets `~DEFAULT_BRANCH`, which now resolves to dev. It requires both test checks and also blocks deletion and force pushes. Consequently both rulesets apply to dev; this ruleset does not protect master. Skipped Design System Tests can satisfy the required check.
-- The maintainer should retarget Master Branch Protection to `refs/heads/master` to enforce the intended production protection. This documentation change does not modify settings.
+- Master Branch Protection is active and explicitly targets `refs/heads/master`. It requires PRs and both Application Tests and Design System Tests, blocks deletion and force pushes, and requires zero approving reviews.
 - Auto-merge is disabled and automatic head-branch deletion is enabled. Temporary branches are cleaned up where GitHub permits.
-- Retain both long-lived branches. Dev is protected against deletion; do not rely on the mis-targeted ruleset to protect master.
+- Retain both long-lived branches; both are protected against deletion.
 
 ## 10. Source of Truth
 
