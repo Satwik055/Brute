@@ -4,6 +4,19 @@ Whenever creating or modifying tests for a component or screen, create or update
 
 Use the existing BruteButton test documentation as the reference for structure, formatting, terminology and level of detail.
 
+
+## CI Pipeline Protection
+
+- NEVER modify the CI pipeline without explicit user approval.
+- This restriction applies to all workflow files under `.github/workflows/`, CI-related scripts, configurations, triggers, jobs, runners, and reporting mechanisms.
+- Do not indirectly modify CI through automated refactoring or dependency updates.
+- Always read `docs/ci.md` before performing CI-related work.
+- Reading, inspecting, and analysing CI configurations is permitted.
+- If a task requires CI changes, explain the proposed changes, their purpose, and their potential impact, then wait for explicit user approval.
+- Approval for one modification does not authorise subsequent modifications.
+- Update the CI documentation whenever an approved change affects the documented strategy.
+- This policy takes precedence over general implementation and refactoring instructions.
+
 ## Test Execution Policy
 
 - NEVER execute tests without explicit user approval.
