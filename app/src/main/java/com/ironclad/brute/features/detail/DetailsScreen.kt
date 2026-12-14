@@ -20,7 +20,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.core.main.ScreenPortal
 import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
@@ -70,6 +72,7 @@ fun DetailScreen(
                 else -> {
                     if (state.student != null) {
                         Content(
+                            navController = navController,
                             student = state.student
                         )
                     }
@@ -80,7 +83,7 @@ fun DetailScreen(
 }
 
 @Composable
-private fun Content(student: Student) {
+private fun Content(navController: NavController, student: Student) {
 
     val name = student.studentName?.uppercase()
     val roll= student.roll
@@ -137,6 +140,8 @@ private fun Content(student: Student) {
             Text(text = "Admission Date: $admissionDate", style = MaterialTheme.typography.bodySmall)
             Text(text = "Enrollment no: $enrollmentNo", style = MaterialTheme.typography.bodySmall)
 
+            Spacer(modifier = Modifier.weight(1f))
+            BruteButton(onClick = { navController.navigate(ScreenPortal) }, text = "Portal" )
         }
     }
 
