@@ -17,7 +17,7 @@ Each module has an independent CI job.
 | `:app` | Application Tests | Ubuntu |
 | `:designsystem` | Design System Tests | Ubuntu |
 
-Each job runs on an independent runner and can execute in parallel.
+Each test job runs on an independent runner and can execute in parallel after the lightweight Detect Changes job.
 
 ### Design rationale
 
@@ -34,9 +34,18 @@ CI runs automatically on:
 - Pull requests targeting the `master` branch.
 - Pushes to the `master` branch, including merged pull requests.
 
-All configured module tests run on every qualifying trigger, regardless of which files have changed.
+### Documentation-only filtering
 
-Change-based test execution is intentionally not implemented at this stage.
+The workflow starts on every qualifying trigger so required status checks remain available.
+
+- Detect Changes compares the pull request head against its merge base, or the before and after commits for a push.
+- If every changed path ends in `.md`, both test jobs are conditionally skipped. GitHub treats skipped jobs as successful for required status checks.
+- Any non-Markdown change, mixed change, or empty diff runs both test suites.
+- Renames are evaluated as deletions and additions so a non-documentation path cannot be hidden by renaming it.
+- If change detection fails, both required jobs fail rather than silently skipping tests.
+- Workflow-level path exclusions are not used.
+
+Module-level and individual-test filtering are intentionally not implemented.
 
 ## 4. Test Execution Strategy
 
@@ -105,7 +114,20 @@ Any changes to the CI architecture, workflow triggers, test execution strategy, 
 
 This document must be updated whenever an approved change alters the CI strategy.
 
-## 9. Source of Truth
+## 9. Branch Management and Merge Policy
+
+Current repository configuration (as confirmed by the maintainer):
+
+- `master` is the protected default branch. Normal changes require a pull request and both Application Tests and Design System Tests status checks to succeed (including intentional documentation-only skips).
+- `dev` is a permanent development branch but is currently unprotected.
+- Pull requests are merged manually after reviewing the changes and required checks. Auto-merge is disabled.
+- Independent reviewer approval is not mandatory at present.
+- Automatically delete head branches is enabled. Temporary source branches are cleaned up after merging where GitHub permits deletion.
+- Existing merged branches predating this setting may require manual cleanup.
+
+Retain `master` and `dev`; do not use `dev` as a disposable pull request branch. Because `dev` is unprotected, automatic deletion may remove it when it is the head of a merged pull request. Protecting it against deletion is a future recommendation, not an existing setting.
+
+## 10. Source of Truth
 
 - `.github/workflows/ci.yml` — CI implementation.
 - `docs/ci.md` — CI architecture, strategy, and design decisions.
