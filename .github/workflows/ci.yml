@@ -2,6 +2,7 @@
 name: Tests
 
 on:
+  # Validate development and production pull requests.
   pull_request:
     branches: [dev, master]
   push:
