@@ -17,7 +17,7 @@ Each module has an independent CI job.
 | `:app` | Application Tests | Ubuntu |
 | `:designsystem` | Design System Tests | Ubuntu |
 
-Each test job runs on an independent runner and can execute in parallel after the lightweight Detect Changes job.
+Each eligible test job runs on an independent runner. When both are eligible, they can execute in parallel after the lightweight Detect Changes job.
 
 ### Design rationale
 
@@ -29,23 +29,25 @@ Each test job runs on an independent runner and can execute in parallel after th
 
 ## 3. Workflow Triggers
 
-CI runs automatically on:
+| Event | Detect Changes | Application Tests | Design System Tests |
+|---|---|---|---|
+| PR targeting `dev` | Run | Run | Skip |
+| PR targeting `master` | Run | Run | Run |
+| Push to `master` (including merges) | Run | Run | Run |
+| Push to `dev` without a PR event | No run | No run | No run |
 
-- Pull requests targeting the `master` branch.
-- Pushes to the `master` branch, including merged pull requests.
+The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting dev regardless of changed files. Production PRs and post-merge CI retain both suites.
 
 ### Documentation-only filtering
 
-The workflow starts on every qualifying trigger so required status checks remain available.
-
-- Detect Changes compares the pull request head against its merge base, or the before and after commits for a push.
-- If every changed path ends in `.md`, both test jobs are conditionally skipped. GitHub treats skipped jobs as successful for required status checks.
-- Any non-Markdown change, mixed change, or empty diff runs both test suites.
-- Renames are evaluated as deletions and additions so a non-documentation path cannot be hidden by renaming it.
-- If change detection fails, both required jobs fail rather than silently skipping tests.
+- Detect Changes compares the PR head against its merge base, or the before and after commits for a push.
+- If every changed path ends in `.md`, both test jobs are skipped. GitHub treats skipped jobs as successful for required status checks.
+- Non-Markdown changes, mixed changes and empty diffs run the eligible suites shown above.
+- Renames are evaluated as deletions and additions.
+- If change detection fails, eligible test jobs fail rather than silently skipping; Design System Tests remain skipped on dev PRs.
 - Workflow-level path exclusions are not used.
 
-Module-level and individual-test filtering are intentionally not implemented.
+Changed-module and individual-test filtering are not implemented.
 
 ## 4. Test Execution Strategy
 
@@ -78,7 +80,7 @@ Test discovery must remain the responsibility of Gradle.
 ## 5. Failure Handling
 
 - Each module must report its test status independently.
-- Failure in one module must not prevent another module from executing.
+- Failure in one eligible module must not prevent another eligible module from executing.
 - A failed test must cause its corresponding CI job to fail.
 - Test failures must not be silently ignored.
 - Test reports and available screenshot differences must be uploaded even when tests fail.
@@ -116,16 +118,22 @@ This document must be updated whenever an approved change alters the CI strategy
 
 ## 9. Branch Management and Merge Policy
 
-Current repository configuration (as confirmed by the maintainer):
+### Intended development and release flow
 
-- `master` is the protected default branch. Normal changes require a pull request and both Application Tests and Design System Tests status checks to succeed (including intentional documentation-only skips).
-- `dev` is a permanent development branch but is currently unprotected.
-- Pull requests are merged manually after reviewing the changes and required checks. Auto-merge is disabled.
-- Independent reviewer approval is not mandatory at present.
-- Automatically delete head branches is enabled. Temporary source branches are cleaned up after merging where GitHub permits deletion.
-- Existing merged branches predating this setting may require manual cleanup.
+1. Create temporary feature or fix branches from `dev`.
+2. Open PRs targeting `dev`; Application Tests are the intended required test check.
+3. Review and merge manually after required checks pass.
+4. Open a release PR from `dev` to `master`; both test suites are intended required checks.
+5. Merge manually after successful CI. Both suites run again on the resulting master push, and successful eligible CI leads to automatic release publication (see [CD strategy](cd.md)).
 
-Retain `master` and `dev`; do not use `dev` as a disposable pull request branch. Because `dev` is unprotected, automatic deletion may remove it when it is the head of a merged pull request. Protecting it against deletion is a future recommendation, not an existing setting.
+### Repository settings verified on 2026-12-14
+
+- `dev` is the default branch.
+- Development Branch Protection is active and explicitly targets `refs/heads/dev`. It requires PRs and Application Tests, blocks deletion and force pushes, and requires zero approving reviews.
+- **Configuration discrepancy:** Master Branch Protection is active but targets `~DEFAULT_BRANCH`, which now resolves to dev. It requires both test checks and also blocks deletion and force pushes. Consequently both rulesets apply to dev; this ruleset does not protect master. Skipped Design System Tests can satisfy the required check.
+- The maintainer should retarget Master Branch Protection to `refs/heads/master` to enforce the intended production protection. This documentation change does not modify settings.
+- Auto-merge is disabled and automatic head-branch deletion is enabled. Temporary branches are cleaned up where GitHub permits.
+- Retain both long-lived branches. Dev is protected against deletion; do not rely on the mis-targeted ruleset to protect master.
 
 ## 10. Source of Truth
 
