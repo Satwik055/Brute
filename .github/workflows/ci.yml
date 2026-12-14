@@ -82,8 +82,12 @@ jobs:
       - name: Grant Gradle execution permission
         run: chmod +x gradlew
 
-      - name: Run design system tests
-        run: ./gradlew :designsystem:verifyRoborazziDebug
+      - name: Run design system test suites
+        run: |
+          ./gradlew :designsystem:testDebugUnitTest \
+            --tests "com.satwik.suites.FunctionalTestSuite" \
+            --tests "com.satwik.suites.ScreenshotTestSuite" \
+            -Proborazzi.test.verify=true
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
