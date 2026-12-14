@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
 
     needs: detect-changes
-    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref != 'dev') && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
 
     steps:
       - name: Require successful change detection
