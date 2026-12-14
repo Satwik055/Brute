@@ -18,7 +18,7 @@ Brute automatically publishes signed Android APKs to GitHub Releases using [rele
 10. Send a non-blocking Slack notification after successful publication.
 11. Remove the temporary keystore even on failure.
 
-There is no manual publication gate in release.yml. PR checks and dev activity do not publish releases. Direct pushes to master, if permitted, can also qualify. See the branch protection discrepancy in [CI strategy](ci.md). The release workflow publishes to GitHub Releases, not Google Play. The workflow_run definition must be present on the default branch (dev).
+There is no manual publication gate in release.yml. PR checks and dev activity do not publish releases. Direct pushes to master, if permitted, can also qualify. Master branch protection requires a PR and both test checks; see [CI strategy](ci.md). The release workflow publishes to GitHub Releases, not Google Play. The workflow_run definition must be present on the default branch (dev).
 
 ## 3. Documentation filtering
 
