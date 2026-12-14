@@ -1,9 +1,9 @@
 
-name: Brute CD
+name: Github Release
 
 on:
   workflow_run:
-    workflows: ["Brute CI"]
+    workflows: ["Tests"]
     types: [completed]
     branches: [master]
 
