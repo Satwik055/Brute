@@ -1,18 +1,18 @@
-name: Android CI
+
+name: Brute CI
 
 on:
   pull_request:
-    branches:
-      - master
-
+    branches: [master]
   push:
-    branches:
-      - master
+    branches: [master]
 
+permissions:
+  contents: read
 
 jobs:
-  screenshot-tests:
-    name: Screenshot Tests
+  designsystem-tests:
+    name: Design System Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -31,21 +31,70 @@ jobs:
       - name: Grant Gradle execution permission
         run: chmod +x gradlew
 
-      - name: Verify screenshots
-        run: ./gradlew :app:verifyRoborazziDebug :designsystem:verifyRoborazziDebug
+      - name: Run design system tests
+        run: ./gradlew :designsystem:verifyRoborazziDebug
 
-      - name: Upload screenshot test reports
+      - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screenshot-test-reports
+          name: designsystem-test-reports
           path: |
-            app/build/reports/
-            app/build/outputs/roborazzi/
-            app/src/test/golden/**/*_actual.png
-            app/src/test/golden/**/*_compare.png
             designsystem/build/reports/
-            designsystem/build/outputs/roborazzi/
+            designsystem/build/test-results/
+          retention-days: 14
+
+      - name: Upload screenshot differences
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: designsystem-screenshot-differences
+          path: |
             designsystem/src/test/golden/**/*_actual.png
             designsystem/src/test/golden/**/*_compare.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  app-tests:
+    name: Application Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run application tests
+        run: ./gradlew :app:verifyRoborazziDebug
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-test-reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          retention-days: 14
+
+      - name: Upload screenshot differences
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshot-differences
+          path: |
+            app/src/test/golden/**/*_actual.png
+            app/src/test/golden/**/*_compare.png
+          if-no-files-found: ignore
           retention-days: 14
