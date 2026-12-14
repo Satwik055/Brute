@@ -5,16 +5,16 @@ Whenever creating or modifying tests for a component or screen, create or update
 Use the existing BruteButton test documentation as the reference for structure, formatting, terminology and level of detail.
 
 
-## CI Pipeline Protection
+## CI/CD Pipeline Protection
 
-- NEVER modify the CI pipeline without explicit user approval.
-- This restriction applies to all workflow files under `.github/workflows/`, CI-related scripts, configurations, triggers, jobs, runners, and reporting mechanisms.
-- Do not indirectly modify CI through automated refactoring or dependency updates.
-- Always read `docs/ci.md` before performing CI-related work.
-- Reading, inspecting, and analysing CI configurations is permitted.
-- If a task requires CI changes, explain the proposed changes, their purpose, and their potential impact, then wait for explicit user approval.
-- Approval for one modification does not authorise subsequent modifications.
-- Update the CI documentation whenever an approved change affects the documented strategy.
+- NEVER modify, create, delete, rename, or move CI/CD workflows or pipeline configurations without explicit prior approval from the project maintainer.
+- This applies to all files under `.github/workflows/` and related scripts, triggers, jobs, runners, permissions, caching, reporting, release versioning, signing, secrets configuration, artifact retention, deployment, and notifications.
+- Do not indirectly alter CI/CD behaviour through refactoring, dependency updates, Gradle changes, or other configuration changes without approval.
+- Read `docs/ci.md` and, for deployment-related work, `docs/cd.md` before proposing changes.
+- Reading, inspecting, and analysing CI/CD configurations is permitted.
+- Explain the exact proposed changes, purpose, and potential impact, then wait for explicit approval before implementing them.
+- Approval is limited to the specific proposed change; it does not authorise subsequent modifications.
+- Update the relevant CI/CD documentation whenever an approved change affects the documented strategy.
 - This policy takes precedence over general implementation and refactoring instructions.
 
 ## Test Execution Policy
