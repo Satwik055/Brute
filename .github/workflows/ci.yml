@@ -32,7 +32,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Verify screenshots
-        run: ./gradlew :app:verifyRoborazziDebug
+        run: ./gradlew :app:verifyRoborazziDebug :designsystem:verifyRoborazziDebug
 
       - name: Upload screenshot test reports
         if: always()
@@ -42,6 +42,10 @@ jobs:
           path: |
             app/build/reports/
             app/build/outputs/roborazzi/
-            app/src/test/screenshots/**/*_actual.png
-            app/src/test/screenshots/**/*_compare.png
+            app/src/test/golden/**/*_actual.png
+            app/src/test/golden/**/*_compare.png
+            designsystem/build/reports/
+            designsystem/build/outputs/roborazzi/
+            designsystem/src/test/golden/**/*_actual.png
+            designsystem/src/test/golden/**/*_compare.png
           retention-days: 14

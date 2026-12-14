@@ -15,5 +15,7 @@
 local.properties
 
 # Roborazzi generated comparison artifacts
-/app/src/test/screenshots/**/*_actual.png
-/app/src/test/screenshots/**/*_compare.png
+/app/src/test/golden/**/*_actual.png
+/app/src/test/golden/**/*_compare.png
+/designsystem/src/test/golden/**/*_actual.png
+/designsystem/src/test/golden/**/*_compare.png

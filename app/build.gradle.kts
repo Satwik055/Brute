@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
@@ -44,11 +43,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
     buildFeatures {
         compose = true
+        resValues = true
     }
     packaging {
         resources {
@@ -86,6 +83,8 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.kotlinx.serialization.json)
+
+    implementation(project(":designsystem"))
 
     //Ktor
     implementation(libs.ktor.core)

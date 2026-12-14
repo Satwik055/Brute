@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteListItem
-import com.ironclad.brute.core.designsystem.components.BruteListItemDivider
+import com.ironclad.brute.components.BruteListItemDivider
 import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.ironclad.brute.core.main.ScreenDetail
 import com.ironclad.brute.data.students.domain.model.Student
