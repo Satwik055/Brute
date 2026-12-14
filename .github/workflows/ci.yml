@@ -11,11 +11,61 @@ permissions:
   contents: read
 
 jobs:
+  detect-changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      docs-only: ${{ steps.classify.outputs.docs-only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed files
+        id: classify
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base=$(git merge-base "$PR_BASE" "$PR_HEAD")
+            head="$PR_HEAD"
+          else
+            base="$PUSH_BEFORE"
+            head="$PUSH_AFTER"
+          fi
+
+          changes=$(mktemp)
+          git diff --no-renames --name-only -z "$base" "$head" -- > "$changes"
+          docs_only=true
+          if [[ ! -s "$changes" ]]; then
+            docs_only=false
+          fi
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              *.md) ;;
+              *) docs_only=false ;;
+            esac
+          done < "$changes"
+          echo "docs-only=$docs_only" >> "$GITHUB_OUTPUT"
+
   designsystem-tests:
     name: Design System Tests
     runs-on: ubuntu-latest
 
+    needs: detect-changes
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
     steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -35,7 +85,7 @@ jobs:
         run: ./gradlew :designsystem:verifyRoborazziDebug
 
       - name: Upload test reports
-        if: always()
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: designsystem-test-reports
@@ -45,7 +95,7 @@ jobs:
           retention-days: 14
 
       - name: Upload screenshot differences
-        if: always()
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: designsystem-screenshot-differences
@@ -59,7 +109,14 @@ jobs:
     name: Application Tests
     runs-on: ubuntu-latest
 
+    needs: detect-changes
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
     steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -79,7 +136,7 @@ jobs:
         run: ./gradlew :app:verifyRoborazziDebug
 
       - name: Upload test reports
-        if: always()
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: app-test-reports
@@ -89,7 +146,7 @@ jobs:
           retention-days: 14
 
       - name: Upload screenshot differences
-        if: always()
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: app-screenshot-differences
