@@ -1,5 +1,5 @@
 
-name: Brute CI
+name: Tests
 
 on:
   pull_request:

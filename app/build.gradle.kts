@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.android.application)
-    alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
 }
@@ -43,6 +42,12 @@ android {
     }
 
     buildTypes {
+
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -90,7 +95,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.firebase.firestore)
     implementation(libs.androidx.navigation.compose)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

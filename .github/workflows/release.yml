@@ -1,5 +1,5 @@
 
-name: Brute CD
+name: Github Release
 
 on:
   workflow_run:
