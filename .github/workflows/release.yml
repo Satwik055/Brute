@@ -148,6 +148,34 @@ jobs:
           fail_on_unmatched_files: true
           files: app/build/outputs/apk/release/Brute-v${{ env.VERSION_NAME }}.apk
 
+      - name: Notify Slack of successful release
+        if: success() && steps.changes.outputs.docs-only != 'true'
+        continue-on-error: true
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$SLACK_WEBHOOK_URL" ]]; then
+            echo "::warning::SLACK_WEBHOOK_URL is not configured; skipping Slack notification."
+            exit 0
+          fi
+
+          release_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION_NAME"
+          apk_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v$VERSION_NAME/Brute-v$VERSION_NAME.apk"
+          payload=$(jq -n --arg version "$VERSION_NAME" --arg release "$release_url" --arg apk "$apk_url" \
+            '{text: ("Brute v" + $version + " released successfully.\n<" + $apk + "|Download APK> · <" + $release + "|View release and notes>")}')
+
+          if ! response=$(curl --silent --fail --max-time 30 \
+            -H 'Content-Type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"); then
+            echo "::warning::Slack notification failed."
+            exit 1
+          fi
+          if [[ "$response" != "ok" ]]; then
+            echo "::warning::Slack did not acknowledge the notification."
+            exit 1
+          fi
+
       - name: Remove keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
