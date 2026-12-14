@@ -14,16 +14,13 @@ import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.satwik.designsystem.NoActionBarThemeRule
 import org.junit.Rule
 import org.junit.Test
+import org.junit.experimental.categories.Category
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Covers [BruteButton] layout at 200 dp and 360 dp with short and long labels.
- * The two icon-free baselines cover the default and most constrained layouts.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(

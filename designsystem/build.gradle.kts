@@ -6,6 +6,13 @@ plugins {
 
 android {
     namespace = "com.ironclad.brute.designsystem"
+
+    buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
+    }
+
     compileSdk {
         version = release(34)
     }
@@ -13,6 +20,12 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all { test ->
+                test.extensions.findByType(JacocoTaskExtension::class.java)?.apply {
+                    isIncludeNoLocationClasses = true
+                    excludes = listOf("jdk.internal.*")
+                }
+            }
         }
     }
 
