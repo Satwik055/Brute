@@ -15,7 +15,8 @@ Brute automatically publishes signed Android APKs to GitHub Releases using [rele
 7. Decode the signing keystore and build the release APK.
 8. Verify the APK signature and archive the R8 mapping.
 9. Rename the APK and publish a GitHub Release with generated release notes and a tag targeting the tested commit.
-10. Remove the temporary keystore even on failure.
+10. Send a non-blocking Slack notification after successful publication.
+11. Remove the temporary keystore even on failure.
 
 There is no manual publication gate. Direct pushes to master, if permitted, can also qualify.
 
@@ -64,8 +65,14 @@ The workflow runs `./gradlew :app:assembleRelease`. R8 code optimization and res
 - R8 mapping artifacts are retained for 90 days; maintain a secure permanent backup per published release for crash retracing.
 - The concurrency group prevents simultaneous release jobs but may replace pending runs and does not guarantee chronological ordering.
 - CI tests debug variants; automated smoke testing of the signed release APK is not currently implemented. Signature verification is not functional testing.
-- Slack release notifications are proposed, not implemented. A future integration should notify after successful publication, include version and download link, and store the webhook URL as an Actions secret.
+- Slack notification failures do not fail the deployment. A missing webhook skips notification with a warning.
 
-## 8. Maintenance
+## 8. Slack release notifications
+
+Create an Incoming Webhook for the desired Slack channel at https://api.slack.com/apps. Store its URL as the repository Actions secret `SLACK_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Never commit the URL.
+
+After successful publication, CD sends the version, direct APK download link and release notes link. Documentation-only changes and failed releases do not send notifications. Private repository links require appropriate GitHub access. Notification delivery must be verified on a subsequent successful release.
+
+## 9. Maintenance
 
 Keep this document aligned with the workflow and Gradle configuration. Obtain maintainer approval before modifying protected workflows, as described in [AGENTS.md](../AGENTS.md).
