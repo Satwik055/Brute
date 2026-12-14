@@ -114,7 +114,20 @@ Any changes to the CI architecture, workflow triggers, test execution strategy, 
 
 This document must be updated whenever an approved change alters the CI strategy.
 
-## 9. Source of Truth
+## 9. Branch Management and Merge Policy
+
+Current repository configuration (as confirmed by the maintainer):
+
+- `master` is the protected default branch. Normal changes require a pull request and both Application Tests and Design System Tests status checks to succeed (including intentional documentation-only skips).
+- `dev` is a permanent development branch but is currently unprotected.
+- Pull requests are merged manually after reviewing the changes and required checks. Auto-merge is disabled.
+- Independent reviewer approval is not mandatory at present.
+- Automatically delete head branches is enabled. Temporary source branches are cleaned up after merging where GitHub permits deletion.
+- Existing merged branches predating this setting may require manual cleanup.
+
+Retain `master` and `dev`; do not use `dev` as a disposable pull request branch. Because `dev` is unprotected, automatic deletion may remove it when it is the head of a merged pull request. Protecting it against deletion is a future recommendation, not an existing setting.
+
+## 10. Source of Truth
 
 - `.github/workflows/ci.yml` — CI implementation.
 - `docs/ci.md` — CI architecture, strategy, and design decisions.
