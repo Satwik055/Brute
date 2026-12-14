@@ -19,3 +19,7 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# SLF4J 1.7.x (transitive dependency of ktor-client-logging) references StaticLoggerBinder
+# dynamically when binding a logger implementation; no binding is required on Android.
+-dontwarn org.slf4j.impl.StaticLoggerBinder
