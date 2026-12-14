@@ -46,4 +46,4 @@ Release version overrides (`VERSION_NAME`, `VERSION_CODE`) and signing variables
 
 ## 6. Maintenance
 
-Keep this guide synchronized with committed build configuration. Use temporary branches and pull requests for changes; preserve protected CI/CD and design system configurations. See [CI strategy](ci.md), [CD strategy](cd.md), and [AGENTS.md](../AGENTS.md).
+Keep this guide synchronized with committed build configuration. Create temporary feature and fix branches from dev and open PRs targeting dev. Promote dev to master through a release PR; successful post-merge CI on master can publish a signed APK automatically. Preserve protected CI/CD and design system configurations. See [CI strategy](ci.md), [CD strategy](cd.md), and [AGENTS.md](../AGENTS.md).
