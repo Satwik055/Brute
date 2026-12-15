@@ -7,7 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.home.HomeRoute
-import com.ironclad.brute.features.search.SearchScreen
+import com.ironclad.brute.features.search.SearchRoute
 import kotlinx.serialization.Serializable
 
 
@@ -23,7 +23,7 @@ fun SetupNavGraph() {
             HomeRoute(navController =navController)
         }
         composable<ScreenSearch>{
-            SearchScreen(navController = navController)
+            SearchRoute(navController = navController)
         }
         composable<ScreenDetail>{
             val args = it.toRoute<ScreenDetail>()

@@ -3,21 +3,19 @@ package com.ironclad.brute.features.search
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ironclad.brute.core.exceptions.SearchQueryEmpty
 import com.ironclad.brute.core.exceptions.NoResultFound
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
-class SearchScreenViewModel:ViewModel() {
-
+class SearchScreenViewModel(
     private val repository: StudentRepository = RetrofitStudentRepositoryImpl()
+) : ViewModel() {
 
     private val _searchResultState = mutableStateOf(SearchResultState())
     val searchResultState = _searchResultState
@@ -25,36 +23,40 @@ class SearchScreenViewModel:ViewModel() {
     private val _searchText = MutableStateFlow("")
     val searchText = _searchText.asStateFlow()
 
-    fun onSearchTextChange(text:String){
-        _searchText.value = text
-        searchStudentByName(searchText)
+    init {
+        observeSearchText()
     }
 
+    fun onSearchTextChange(text: String) {
+        _searchText.value = text
+    }
 
     @OptIn(FlowPreview::class)
-    private fun searchStudentByName(searchText: StateFlow<String>) {
+    private fun observeSearchText() {
         viewModelScope.launch {
-            searchText.debounce(500).collectLatest { input->
-                _searchResultState.value = SearchResultState(isLoading = true)
-                try{
+            _searchText
+                .debounce(500)
+                .collectLatest { input ->
                     if (input.isBlank()) {
                         _searchResultState.value = SearchResultState()
                         return@collectLatest
                     }
 
-                    val student = repository.searchStudentByName(input)
-                    if (student.isEmpty()) {
-                        throw NoResultFound()
+                    _searchResultState.value = SearchResultState(isLoading = true)
+                    try {
+                        val student = repository.searchStudentByName(input)
+                        if (student.isEmpty()) {
+                            throw NoResultFound()
+                        }
+                        _searchResultState.value = SearchResultState(student = student)
+                    } catch (e: NoResultFound) {
+                        _searchResultState.value = SearchResultState(error = e.message.toString())
+                    } catch (e: Exception) {
+                        _searchResultState.value = SearchResultState(
+                            error = e.message ?: "An unknown error occurred"
+                        )
                     }
-                    _searchResultState.value = SearchResultState(student = student)
                 }
-                catch (e: NoResultFound) {
-                    _searchResultState.value = SearchResultState(error = e.message.toString())
-                }
-                catch (e: Exception) {
-                    _searchResultState.value = SearchResultState(error = e.message ?: "An unknown error occurred")
-                }
-            }
         }
     }
 }

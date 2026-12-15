@@ -6,6 +6,10 @@ import com.ironclad.brute.features.home.functionalTests.HomeRouteIntegrationTest
 import com.ironclad.brute.features.home.functionalTests.HomeScreenNavigationTest
 import com.ironclad.brute.features.home.functionalTests.HomeScreenScrollingTest
 import com.ironclad.brute.features.home.functionalTests.HomeViewModelTest
+import com.ironclad.brute.features.search.functionalTests.SearchRouteIntegrationTest
+import com.ironclad.brute.features.search.functionalTests.SearchScreenNavigationTest
+import com.ironclad.brute.features.search.functionalTests.SearchScreenScrollingTest
+import com.ironclad.brute.features.search.functionalTests.SearchScreenViewModelTest
 import org.junit.runner.RunWith
 import org.junit.runners.Suite
 
@@ -16,6 +20,10 @@ import org.junit.runners.Suite
     HomeScreenScrollingTest::class,
     HomeViewModelTest::class,
     DetailRouteIntegrationTest::class,
-    DetailScreenViewModelTest::class
+    DetailScreenViewModelTest::class,
+    SearchRouteIntegrationTest::class,
+    SearchScreenNavigationTest::class,
+    SearchScreenScrollingTest::class,
+    SearchScreenViewModelTest::class
 )
 class FunctionalTestSuite
