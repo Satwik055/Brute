@@ -19,7 +19,7 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 
 All repository-backed tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt).
 
-The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen`, `SakshamPortalScreen`, or `SearchScreenViewModel`.
+The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen` or `SearchScreenViewModel`.
 
 ## Running tests
 

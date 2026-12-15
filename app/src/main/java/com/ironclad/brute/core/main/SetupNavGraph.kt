@@ -7,7 +7,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.home.HomeRoute
-import com.ironclad.brute.features.portal.SakshamPortalScreen
 import com.ironclad.brute.features.search.SearchScreen
 import kotlinx.serialization.Serializable
 
@@ -30,9 +29,6 @@ fun SetupNavGraph() {
             val args = it.toRoute<ScreenDetail>()
             DetailRoute(id = args.id)
         }
-        composable<ScreenPortal> {
-            SakshamPortalScreen()
-        }
     }
 }
 
@@ -41,9 +37,6 @@ object ScreenHome
 
 @Serializable
 object ScreenSearch
-
-@Serializable
-object ScreenPortal
 
 
 @Serializable
