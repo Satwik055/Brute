@@ -16,16 +16,16 @@ The module also includes a template instrumented test at [ExampleInstrumentedTes
 
 ## Running tests
 
-From the repository root:
-
-```sh
-./gradlew :app:verifyRoborazziDebug
-```
-
-To run only the registered screenshot suite:
+From the repository root, to run the registered screenshot suite as CI does:
 
 ```sh
 ./gradlew :app:testDebugUnitTest --tests 'com.ironclad.brute.suite.ScreenshotTestSuite' -Proborazzi.test.verify=true
+```
+
+To run all `:app` unit and screenshot verification tests directly:
+
+```sh
+./gradlew :app:verifyRoborazziDebug
 ```
 
 To run instrumented tests on a connected device or emulator:
@@ -36,7 +36,7 @@ To run instrumented tests on a connected device or emulator:
 
 ## Reports and baselines
 
-Local reports are under `build/reports/` and `build/test-results/` within this module. CI executes `./gradlew :app:verifyRoborazziDebug` and uploads these together as `app-test-reports`, along with available actual/comparison images as `app-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
+Local reports are under `build/reports/` and `build/test-results/` within this module. CI executes the `ScreenshotTestSuite` command above and uploads these together as `app-test-reports`, along with available actual/comparison images as `app-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
 
 Golden images are stored alongside each feature's screenshot tests under `src/test/java/com/ironclad/brute/features/<feature>/screenshotTests/golden/`. Review visual differences before intentionally updating baselines with `./gradlew :app:recordRoborazziDebug`; never regenerate baselines merely to hide failures.
 
