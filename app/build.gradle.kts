@@ -1,9 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
 }
+
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun signingValue(key: String): String? =
+    System.getenv(key)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
 
 android {
 
@@ -13,14 +26,15 @@ android {
         }
     }
 
+    val releaseKeystorePath = signingValue("KEYSTORE_PATH")
+
     signingConfigs {
         create("release") {
-            val path = System.getenv("KEYSTORE_PATH")
-            if (!path.isNullOrBlank()) {
-                storeFile = file(path)
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("KEY_ALIAS")
-                keyPassword = System.getenv("KEY_PASSWORD")
+            if (!releaseKeystorePath.isNullOrBlank()) {
+                storeFile = file(releaseKeystorePath)
+                storePassword = signingValue("KEYSTORE_PASSWORD")
+                keyAlias = signingValue("KEY_ALIAS")
+                keyPassword = signingValue("KEY_PASSWORD")
             }
         }
     }
@@ -55,8 +69,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-
-            if (!System.getenv("KEYSTORE_PATH").isNullOrBlank()) {
+            if (!releaseKeystorePath.isNullOrBlank()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
