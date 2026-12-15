@@ -1,5 +1,6 @@
 package com.ironclad.brute.suite
 
+import com.ironclad.brute.data.StudentRepositoryIntegrationTest
 import com.ironclad.brute.features.detail.functionalTests.DetailRouteIntegrationTest
 import com.ironclad.brute.features.detail.functionalTests.DetailScreenViewModelTest
 import com.ironclad.brute.features.home.functionalTests.HomeRouteIntegrationTest
@@ -24,6 +25,7 @@ import org.junit.runners.Suite
     SearchRouteIntegrationTest::class,
     SearchScreenNavigationTest::class,
     SearchScreenScrollingTest::class,
-    SearchScreenViewModelTest::class
+    SearchScreenViewModelTest::class,
+    StudentRepositoryIntegrationTest::class
 )
 class FunctionalTestSuite

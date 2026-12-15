@@ -104,7 +104,7 @@ dependencies {
     // Compose UI testing on the JVM
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.ui.test.junit4)
-
+    testImplementation(libs.okhttp.mockwebserver)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

@@ -6,7 +6,7 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 
 | Suite | Responsibility |
 |---|---|
-| [FunctionalTestSuite](src/test/java/com/ironclad/brute/suite/FunctionalTestSuite.kt) | Route integration, navigation, scrolling, and ViewModel tests |
+| [FunctionalTestSuite](src/test/java/com/ironclad/brute/suite/FunctionalTestSuite.kt) | Route integration, navigation, scrolling, ViewModel, and repository integration tests |
 | [ScreenshotTestSuite](src/test/java/com/ironclad/brute/suite/ScreenshotTestSuite.kt) | Screen-level visual regression using Roborazzi |
 
 `ScreenshotTestSuite` currently registers:
@@ -18,10 +18,11 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 - `HomeScreen`: [HomeRouteIntegrationTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeRouteIntegrationTest.kt), [HomeScreenNavigationTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeScreenNavigationTest.kt), [HomeScreenScrollingTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeScreenScrollingTest.kt), [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeViewModelTest.kt).
 - `DetailsScreen`: [DetailRouteIntegrationTest](src/test/java/com/ironclad/brute/features/detail/functionalTests/DetailRouteIntegrationTest.kt), [DetailScreenViewModelTest](src/test/java/com/ironclad/brute/features/detail/functionalTests/DetailScreenViewModelTest.kt).
 - `SearchScreen`: [SearchRouteIntegrationTest](src/test/java/com/ironclad/brute/features/search/functionalTests/SearchRouteIntegrationTest.kt), [SearchScreenNavigationTest](src/test/java/com/ironclad/brute/features/search/functionalTests/SearchScreenNavigationTest.kt), [SearchScreenScrollingTest](src/test/java/com/ironclad/brute/features/search/functionalTests/SearchScreenScrollingTest.kt), [SearchScreenViewModelTest](src/test/java/com/ironclad/brute/features/search/functionalTests/SearchScreenViewModelTest.kt).
+- `Data`: [StudentRepositoryIntegrationTest](src/test/java/com/ironclad/brute/data/StudentRepositoryIntegrationTest.kt) (4 `MockWebServer` tests using [JsonFixtureLoader](src/test/java/com/ironclad/brute/fixture/JsonFixtureLoader.kt) and JSON fixtures under `src/test/resources/fixtures/students/`). See [StudentRepository tests](src/test/java/com/ironclad/brute/data/docs/README.md).
 
-All repository-backed tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt).
+All ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt).
 
-The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for the data/repository layer (`RetrofitStudentRepositoryImpl`).
+The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt).
 
 ## Running tests
 
