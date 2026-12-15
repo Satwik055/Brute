@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_searchbar.screenshotTests
+package com.satwik.designsystem.components.brute_searchbar.screenshotTests
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier

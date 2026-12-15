@@ -14,4 +14,4 @@ import org.junit.runners.Suite
     BruteSearchViewFunctionalTest::class,
     BruteSearchbarFunctionalTest::class
 )
-class FunctionalTestSuite
+class UnitTestSuite

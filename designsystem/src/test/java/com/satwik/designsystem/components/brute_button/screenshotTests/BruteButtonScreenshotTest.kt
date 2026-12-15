@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_button.screenshotTests
+package com.satwik.designsystem.components.brute_button.screenshotTests
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width

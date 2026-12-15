@@ -65,9 +65,9 @@ Executes the application's registered unit, integration, and screenshot suites i
 
 Command:
 
-`./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.FunctionalTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true`
+`./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.UnitTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the registered functional and screenshot suites in one CI step, with Roborazzi verification enabled. See [Design system testing](../designsystem/TESTING.md) for suite membership and local execution.
+Executes the registered unit and screenshot suites in one CI step, with Roborazzi verification enabled. See [Design system testing](../designsystem/TESTING.md) for suite membership and local execution.
 
 ### Automatic Test Discovery
 
