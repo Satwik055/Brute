@@ -6,7 +6,7 @@
 
 ### Route Integration Tests
 
-[HomeRouteIntegrationTest](../functionalTests/HomeRouteIntegrationTest.kt) hosts `HomeRoute` with an injected `HomeViewModel` backed by [FakeStudentRepository](../../../fake/FakeStudentRepository.kt).
+[HomeRouteIntegrationTest](../integrationTests/HomeRouteIntegrationTest.kt) hosts `HomeRoute` with an injected `HomeViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt).
 
 | Test | What is tested |
 |---|---|
@@ -16,7 +16,7 @@
 
 ### Navigation Tests
 
-[HomeScreenNavigationTest](../functionalTests/HomeScreenNavigationTest.kt) hosts `HomeScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
+[HomeScreenNavigationTest](../integrationTests/HomeScreenNavigationTest.kt) hosts `HomeScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
 
 | Test | What is tested |
 |---|---|
@@ -26,7 +26,7 @@
 
 ### Scrolling Tests
 
-[HomeScreenScrollingTest](../functionalTests/HomeScreenScrollingTest.kt) renders `HomeScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`home_student_list`) scrolling.
+[HomeScreenScrollingTest](../integrationTests/HomeScreenScrollingTest.kt) renders `HomeScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`home_student_list`) scrolling.
 
 | Test | What is tested |
 |---|---|
@@ -35,7 +35,7 @@
 
 ### ViewModel Tests
 
-[HomeViewModelTest](../functionalTests/HomeViewModelTest.kt) tests [HomeViewModel](../../../../../../../main/java/com/ironclad/brute/features/home/HomeViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
+[HomeViewModelTest](../unitTests/HomeViewModelTest.kt) tests [HomeViewModel](../../../../../../../main/java/com/ironclad/brute/features/home/HomeViewModel.kt) against [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
 
 | Test | What is tested |
 |---|---|

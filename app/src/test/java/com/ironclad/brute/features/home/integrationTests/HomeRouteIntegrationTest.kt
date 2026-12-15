@@ -1,0 +1,135 @@
+package com.ironclad.brute.features.home.integrationTests
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.navigation.compose.rememberNavController
+import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeStudentRepository
+import com.ironclad.brute.features.home.HomeRoute
+import com.ironclad.brute.features.home.HomeViewModel
+import com.ironclad.brute.support.fixture.StudentFixtures
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class HomeRouteIntegrationTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    private lateinit var fakeRepository: FakeStudentRepository
+
+    @Before
+    fun setup() {
+        fakeRepository = FakeStudentRepository()
+    }
+
+
+
+    @Test
+    fun fetchingStudents_displaysStudentsOnHomeScreen() {
+
+        // Arrange
+        fakeRepository.students = StudentFixtures.students
+        val expectedStudent = StudentFixtures.students.first()
+        val studentTag = "home_student_${expectedStudent.id}"
+
+        // Act
+        composeTestRule.setContent {
+            val viewModel = androidx.compose.runtime.remember {
+                HomeViewModel(fakeRepository)
+            }
+
+            BruteTheme {
+                HomeRoute(
+                    navController = rememberNavController(),
+                    homeViewModel = viewModel
+                )
+            }
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(hasTestTag(studentTag))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        // Assert
+        composeTestRule
+            .onNodeWithTag(studentTag)
+            .assertIsDisplayed()
+            .assertTextContains(
+                expectedStudent.studentName.toString().uppercase()
+            )
+    }
+
+    @Test
+    fun fetchingStudents_onFailure_displaysError() {
+
+        // Arrange
+        val errorMessage = "Network error"
+        fakeRepository.exception = Exception(errorMessage)
+
+        // Act
+        composeTestRule.setContent {
+            val viewModel = androidx.compose.runtime.remember {
+                HomeViewModel(fakeRepository)
+            }
+
+            BruteTheme {
+                HomeRoute(
+                    navController = rememberNavController(),
+                    homeViewModel = viewModel
+                )
+            }
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(androidx.compose.ui.test.hasText(errorMessage))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        // Assert
+        composeTestRule
+            .onNodeWithText(errorMessage)
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun fetchingStudents_displaysLoadingIndicator() {
+
+        // Arrange
+        fakeRepository.delayMillis = 60_000L
+
+        // Act
+        composeTestRule.setContent {
+            val viewModel = androidx.compose.runtime.remember {
+                HomeViewModel(fakeRepository)
+            }
+
+            BruteTheme {
+                HomeRoute(
+                    navController = rememberNavController(),
+                    homeViewModel = viewModel
+                )
+            }
+        }
+
+        // Assert
+        composeTestRule
+            .onNodeWithTag("home_loading_indicator")
+            .assertIsDisplayed()
+    }
+}

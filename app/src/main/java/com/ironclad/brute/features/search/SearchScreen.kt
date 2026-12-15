@@ -8,53 +8,77 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteSearchView
 import com.ironclad.brute.core.designsystem.theme.Black
 
 @Composable
-fun SearchScreen(
+fun SearchRoute(
     modifier: Modifier = Modifier,
-    navController: NavController
+    navController: NavController,
+    viewModel: SearchScreenViewModel = viewModel()
 ) {
-    Box (
-        modifier = modifier
-            .fillMaxSize()
-            .background(Black)
-    ){
-        Content(navController = navController)
-    }
+    val state = viewModel.searchResultState.value
+    val searchText by viewModel.searchText.collectAsState()
+
+    SearchScreen(
+        modifier = modifier,
+        navController = navController,
+        state = state,
+        searchText = searchText,
+        onSearchTextChange = viewModel::onSearchTextChange
+    )
 }
 
 @Composable
-private fun Content(navController: NavController) {
+fun SearchScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+    state: SearchResultState,
+    searchText: String,
+    onSearchTextChange: (String) -> Unit,
+    autoFocus: Boolean = true
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Black)
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            BruteSearchView(
+                modifier = Modifier.testTag("search_input"),
+                value = searchText,
+                onValueChange = onSearchTextChange,
+                hint = "Search students",
+                autoFocus = autoFocus
+            )
+            Box(modifier = Modifier.fillMaxSize()) {
+                when {
+                    state.isLoading -> CircularProgressIndicator(
+                        color = Color.White,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .testTag("search_loading_indicator")
+                    )
 
-    val viewModel:SearchScreenViewModel = viewModel()
-    val state = viewModel.searchResultState.value
-    var searchText = viewModel.searchText.collectAsState().value
+                    state.error.isNotEmpty() -> Text(
+                        text = state.error,
+                        color = Color.Red,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
 
-
-    Column(modifier = Modifier.fillMaxSize()) {
-        BruteSearchView(
-            value = searchText,
-            onValueChange = {
-                searchText = it
-                viewModel.onSearchTextChange(searchText)
-            },
-            hint = "Search students",
-            autoFocus = true
-        )
-        Box(modifier = Modifier.fillMaxSize()){
-            when {
-                state.isLoading -> CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
-                state.error.isNotEmpty() -> Text(text = state.error, color = Color.Red, modifier = Modifier.align(Alignment.Center))
-                state.student.isNotEmpty() -> SearchResultsSection(searchResult = state.student, navController = navController)
+                    state.student.isNotEmpty() -> SearchResultsSection(
+                        searchResult = state.student,
+                        navController = navController
+                    )
+                }
             }
         }
     }
 }
-

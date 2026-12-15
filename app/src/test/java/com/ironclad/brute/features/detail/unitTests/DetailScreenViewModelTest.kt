@@ -1,0 +1,95 @@
+package com.ironclad.brute.features.detail.unitTests
+
+import com.ironclad.brute.support.fake.FakeStudentRepository
+import com.ironclad.brute.features.detail.DetailScreenViewModel
+import com.ironclad.brute.support.fixture.StudentFixtures
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertFalse
+import junit.framework.TestCase.assertNull
+import junit.framework.TestCase.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class DetailScreenViewModelTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+
+    private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var viewModel: DetailScreenViewModel
+
+    @Before
+    fun setup() {
+        Dispatchers.setMain(testDispatcher)
+        fakeRepository = FakeStudentRepository()
+        viewModel = DetailScreenViewModel(fakeRepository)
+    }
+
+    @Test
+    fun getStudentById_onSuccess_updatesStudentState() = runTest {
+        val expectedStudent = StudentFixtures.normalDetailStudent
+        fakeRepository.students = listOf(expectedStudent)
+
+        viewModel.getStudentById(expectedStudent.id)
+        advanceUntilIdle()
+
+        val state = viewModel.detailScreenState.value
+        assertEquals(expectedStudent, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
+    }
+
+    @Test
+    fun getStudentById_onFailure_updatesErrorState() = runTest {
+        val expectedError = "Network error"
+        fakeRepository.exception = Exception(expectedError)
+
+        viewModel.getStudentById(1)
+        advanceUntilIdle()
+
+        val state = viewModel.detailScreenState.value
+        assertEquals(expectedError, state.error)
+        assertFalse(state.isLoading)
+        assertNull(state.student)
+    }
+
+    @Test
+    fun getStudentById_onNullMessageException_usesFallbackError() = runTest {
+        fakeRepository.exception = Exception()
+
+        viewModel.getStudentById(1)
+        advanceUntilIdle()
+
+        val state = viewModel.detailScreenState.value
+        assertEquals("Failed to load student details", state.error)
+        assertFalse(state.isLoading)
+        assertNull(state.student)
+    }
+
+    @Test
+    fun getStudentById_setsLoadingState() = runTest {
+        fakeRepository.delayMillis = 1000
+        fakeRepository.students = listOf(StudentFixtures.normalDetailStudent)
+
+        viewModel.getStudentById(StudentFixtures.normalDetailStudent.id)
+        runCurrent()
+
+        assertTrue(viewModel.detailScreenState.value.isLoading)
+
+        advanceUntilIdle()
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+}

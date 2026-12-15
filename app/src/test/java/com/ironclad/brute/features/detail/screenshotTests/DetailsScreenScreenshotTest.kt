@@ -7,7 +7,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.features.detail.DetailScreen
 import com.ironclad.brute.features.detail.DetailScreenState
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.support.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test

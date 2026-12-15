@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.components.BruteListItemDivider
@@ -21,9 +22,11 @@ fun SearchResultsSection(
     LazyColumn(
         modifier = modifier
             .background(color = onSurface)
+            .testTag("search_student_list")
     ) {
         itemsIndexed(searchResult){index, student->
             BruteListItem(
+                modifier = Modifier.testTag("search_student_${student.id}"),
                 name = student.studentName?.uppercase() ?: "",
                 roll = student.roll.toString(),
                 onClick = { navController.navigate(ScreenDetail(student.id))}
