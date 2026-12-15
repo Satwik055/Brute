@@ -54,7 +54,7 @@ class BruteListItemScreenshotTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("student").captureRoboImage(
-            filePath = "src/test/java/com/satwik/designsystem/brute_list_item/screenshotTests/golden/${width}dp_$scenario.png",
+            filePath = "src/test/java/com/satwik/designsystem/components/brute_list_item/screenshotTests/golden/${width}dp_$scenario.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f)
             )

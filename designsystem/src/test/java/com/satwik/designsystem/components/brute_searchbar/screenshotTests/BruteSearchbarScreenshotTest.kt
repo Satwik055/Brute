@@ -51,7 +51,7 @@ class BruteSearchbarScreenshotTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("searchbar").captureRoboImage(
-            filePath = "src/test/java/com/satwik/designsystem/brute_searchbar/screenshotTests/golden/${width}dp_$scenario.png",
+            filePath = "src/test/java/com/satwik/designsystem/components/brute_searchbar/screenshotTests/golden/${width}dp_$scenario.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f)
             )
