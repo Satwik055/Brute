@@ -30,9 +30,9 @@ import com.ironclad.brute.features.home.sections.AllStudentSection
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
-    navController: NavController
+    navController: NavController,
+    homeViewModel: HomeViewModel = viewModel()
 ) {
-    val homeViewModel: HomeViewModel = viewModel()
     val state = homeViewModel.allStudentState.value
 
     HomeScreen(
@@ -87,7 +87,8 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = Color.White
+                        color = Color.White,
+                        modifier = Modifier.testTag("home_loading_indicator")
                     )
                 }
             }

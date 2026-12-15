@@ -9,9 +9,9 @@ import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.launch
 
-class DetailScreenViewModel:ViewModel() {
-
+class DetailScreenViewModel(
     private val repository: StudentRepository = RetrofitStudentRepositoryImpl()
+) : ViewModel() {
 
     private val _detailScreenState = mutableStateOf(DetailScreenState())
     val detailScreenState:State<DetailScreenState> = _detailScreenState

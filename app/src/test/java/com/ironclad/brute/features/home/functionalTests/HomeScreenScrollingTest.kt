@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.home.scrollingTests
+package com.ironclad.brute.features.home.functionalTests
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed

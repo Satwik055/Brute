@@ -1,47 +1,68 @@
 # DetailsScreen Tests
 
-**Total tests:** 25 (25 screenshot)
+**Total tests:** 32 (3 integration, 4 ViewModel, 25 screenshot)
 
-## 1. Screenshot Tests
+## 1. Functional & Unit Tests
+
+### Route Integration Tests
+
+[DetailRouteIntegrationTest](../functionalTests/DetailRouteIntegrationTest.kt) hosts `DetailRoute` with an injected `DetailScreenViewModel` backed by [FakeStudentRepository](../../../fake/FakeStudentRepository.kt).
+
+| Test | What is tested |
+|---|---|
+| `fetchingStudent_displaysStudentDetailsOnScreen` | Verifies `DetailRoute` triggers `getStudentById(id)` via `LaunchedEffect` and renders the student's uppercase name and roll number. |
+| `fetchingStudent_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the error message is displayed. |
+| `fetchingStudent_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository` and verifies `detail_loading_indicator` is displayed while loading. |
+
+### ViewModel Tests
+
+[DetailScreenViewModelTest](../functionalTests/DetailScreenViewModelTest.kt) tests [DetailScreenViewModel](../../../../../../../main/java/com/ironclad/brute/features/detail/DetailScreenViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
+
+| Test | What is tested |
+|---|---|
+| `getStudentById_onSuccess_updatesStudentState` | Populates `FakeStudentRepository` with `StudentFixtures.normalDetailStudent`, calls `getStudentById`, and verifies `student` matches with `isLoading = false` and an empty `error`. |
+| `getStudentById_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error == "Network error"`, `isLoading = false`, and `student == null`. |
+| `getStudentById_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Failed to load student details"` is set. |
+| `getStudentById_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `isLoading` is `true` before completion. |
+
+## 2. Screenshot Tests
 
 [DetailsScreenScreenshotTest](../screenshotTests/DetailsScreenScreenshotTest.kt) runs each parameterized test method across five portrait `mdpi` screen sizes (`320x640`, `360x800`, `412x915`, `600x960`, `800x1280` dp) and compares the captured root node against the approved baselines.
 
 | Test | 320×640 | 360×800 | 412×915 | 600×960 | 800×1280 | What is tested |
 |---|---|---|---|---|---|---|
-| `detailScreen_shortContentSuccess` | [Baseline](../screenshotTests/golden/short_content_success/320x640.png) | [Baseline](../screenshotTests/golden/short_content_success/360x800.png) | [Baseline](../screenshotTests/golden/short_content_success/412x915.png) | [Baseline](../screenshotTests/golden/short_content_success/600x960.png) | [Baseline](../screenshotTests/golden/short_content_success/800x1280.png) | Verifies `DetailScreen` with `StudentFixtures.shortDetailStudent` (minimal-length values across all 14 fields), ensuring the header, divider, three detail groups, and bottom `"Portal"` button render cleanly without excess collapse. |
+| `detailScreen_shortContentSuccess` | [Baseline](../screenshotTests/golden/short_content_success/320x640.png) | [Baseline](../screenshotTests/golden/short_content_success/360x800.png) | [Baseline](../screenshotTests/golden/short_content_success/412x915.png) | [Baseline](../screenshotTests/golden/short_content_success/600x960.png) | [Baseline](../screenshotTests/golden/short_content_success/800x1280.png) | Verifies `DetailScreen` with `StudentFixtures.shortDetailStudent` (minimal-length values across all 14 fields), ensuring the header, divider, and three detail groups render cleanly. |
 | `detailScreen_normalContentSuccess` | [Baseline](../screenshotTests/golden/normal_content_success/320x640.png) | [Baseline](../screenshotTests/golden/normal_content_success/360x800.png) | [Baseline](../screenshotTests/golden/normal_content_success/412x915.png) | [Baseline](../screenshotTests/golden/normal_content_success/600x960.png) | [Baseline](../screenshotTests/golden/normal_content_success/800x1280.png) | Verifies `DetailScreen` with `StudentFixtures.normalDetailStudent` (typical-length student values) across all five screen sizes. |
-| `detailScreen_longContentSuccess` | [Baseline](../screenshotTests/golden/long_content_success/320x640.png) | [Baseline](../screenshotTests/golden/long_content_success/360x800.png) | [Baseline](../screenshotTests/golden/long_content_success/412x915.png) | [Baseline](../screenshotTests/golden/long_content_success/600x960.png) | [Baseline](../screenshotTests/golden/long_content_success/800x1280.png) | Verifies `DetailScreen` with `StudentFixtures.longDetailStudent` (very long student details), exposing multi-line text wrapping and potential vertical crowding or clipping of the bottom `"Portal"` button on smaller screens. |
+| `detailScreen_longContentSuccess` | [Baseline](../screenshotTests/golden/long_content_success/320x640.png) | [Baseline](../screenshotTests/golden/long_content_success/360x800.png) | [Baseline](../screenshotTests/golden/long_content_success/412x915.png) | [Baseline](../screenshotTests/golden/long_content_success/600x960.png) | [Baseline](../screenshotTests/golden/long_content_success/800x1280.png) | Verifies `DetailScreen` with `StudentFixtures.longDetailStudent` (very long student details), exposing multi-line text wrapping across all five screen sizes. |
 | `detailScreen_loading` | [Baseline](../screenshotTests/golden/loading/320x640.png) | [Baseline](../screenshotTests/golden/loading/360x800.png) | [Baseline](../screenshotTests/golden/loading/412x915.png) | [Baseline](../screenshotTests/golden/loading/600x960.png) | [Baseline](../screenshotTests/golden/loading/800x1280.png) | Verifies the loading state layout (`isLoading = true`) with automatic clock advancement disabled and the progress indicator captured at `500 ms`. |
 | `detailScreen_error` | [Baseline](../screenshotTests/golden/error/320x640.png) | [Baseline](../screenshotTests/golden/error/360x800.png) | [Baseline](../screenshotTests/golden/error/412x915.png) | [Baseline](../screenshotTests/golden/error/600x960.png) | [Baseline](../screenshotTests/golden/error/800x1280.png) | Verifies the error state (`error = "Failed to load student details"`) rendering the error text inside the `DetailScreen` container. |
 
 ### Common visual expectations
 
-Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify `16 dp` outer padding, the uppercase `headlineLarge` student name above the white hairline `Divider`, `50 dp` vertical spacing between the three metadata groups (`4 dp` item spacing within each group), `BruteButton("Portal")` anchored at the bottom without overlapping or clipping, centered loading indicator, and readable red error text.
+Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify `16 dp` outer padding, the uppercase `headlineLarge` student name above the white hairline `Divider`, `50 dp` vertical spacing between the three metadata groups (`4 dp` item spacing within each group), centered loading indicator, and readable red error text.
 
-## 2. Test Environment
+## 3. Test Environment
 
 | Configuration | Value |
 |---|---|
-| Test framework | `ParameterizedRobolectricTestRunner` + Compose UI Test |
-| Screenshot framework | Roborazzi |
-| Android API | 34 |
-| Screen sizes | 320×640, 360×800, 412×915, 600×960, 800×1280 dp |
-| Density | mdpi |
-| Orientation | Portrait |
-| Theme | BruteTheme |
-| Graphics mode | Native |
+| Route integration | `RobolectricTestRunner`, Compose UI Test, `FakeStudentRepository`, API 34, `BruteTheme` |
+| ViewModel unit tests | JUnit 4, `kotlinx-coroutines-test` (`StandardTestDispatcher`), `FakeStudentRepository` |
+| Screenshot framework | `ParameterizedRobolectricTestRunner`, Roborazzi, Native graphics |
+| Screenshot viewport | `320×640`, `360×800`, `412×915`, `600×960`, `800×1280` dp, portrait `mdpi` |
 | Screenshot tolerance | 0.1% (`0.001f`) |
 | Loading clock | `mainClock.autoAdvance = false`, advanced `500 ms` |
 
-## 3. Running Tests
+## 4. Running Tests
 
-From the project root in PowerShell, verify `DetailsScreen` screenshots:
+From the project root in PowerShell:
 
 ```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests "*DetailRouteIntegrationTest"
+.\gradlew.bat :app:testDebugUnitTest --tests "*DetailScreenViewModelTest"
 .\gradlew.bat :app:verifyRoborazziDebug --tests "*DetailsScreenScreenshotTest"
 ```
 
-## 4. Baseline Update Policy
+## 5. Baseline Update Policy
 
 Only record intentional visual changes:
 
@@ -51,6 +72,6 @@ Only record intentional visual changes:
 
 Review every changed PNG against the expectations above, resolve unexpected differences, and rerun verification before committing.
 
-## 5. Coverage Limitations
+## 6. Coverage Limitations
 
-The suite omits functional/navigation tests (clicking `BruteButton("Portal")` to navigate to `ScreenPortal`), `DetailRoute` / `DetailScreenViewModel` data fetching (`getStudentById`), `student == null` empty-state rendering, nullable field rendering (`null` values), landscape orientation, enlarged font scales, RTL layouts, and physical device rendering.
+The suites omit `student == null` empty-state rendering, nullable field rendering (`null` values), `DetailRoute` default `ViewModel` instantiation, landscape orientation, enlarged font scales, RTL layouts, and physical device rendering.

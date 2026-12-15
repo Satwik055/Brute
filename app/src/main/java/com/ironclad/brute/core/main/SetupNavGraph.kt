@@ -28,7 +28,7 @@ fun SetupNavGraph() {
         }
         composable<ScreenDetail>{
             val args = it.toRoute<ScreenDetail>()
-            DetailRoute(navController = navController, id = args.id)
+            DetailRoute(id = args.id)
         }
         composable<ScreenPortal> {
             SakshamPortalScreen()

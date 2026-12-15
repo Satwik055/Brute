@@ -6,25 +6,33 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 
 | Suite | Responsibility |
 |---|---|
+| [FunctionalTestSuite](src/test/java/com/ironclad/brute/suite/FunctionalTestSuite.kt) | Route integration, navigation, scrolling, and ViewModel tests |
 | [ScreenshotTestSuite](src/test/java/com/ironclad/brute/suite/ScreenshotTestSuite.kt) | Screen-level visual regression using Roborazzi |
 
 `ScreenshotTestSuite` currently registers:
 - [HomeScreenScreenshotTest](src/test/java/com/ironclad/brute/features/home/screenshotTests/HomeScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [HomeScreen tests](src/test/java/com/ironclad/brute/features/home/docs/README.md).
 - [DetailsScreenScreenshotTest](src/test/java/com/ironclad/brute/features/detail/screenshotTests/DetailsScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [DetailsScreen tests](src/test/java/com/ironclad/brute/features/detail/docs/README.md).
 
-`HomeScreen` also has local navigation, scrolling, and ViewModel tests (not yet registered in a suite under `com.ironclad.brute.suite`):
-- [HomeScreenNavigationTest](src/test/java/com/ironclad/brute/features/home/navigationTests/HomeScreenNavigationTest.kt) (3 tests)
-- [HomeScreenScrollingTest](src/test/java/com/ironclad/brute/features/home/scrollingTests/HomeScreenScrollingTest.kt) (2 tests)
-- [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/viewModelTests/HomeViewModelTest.kt) (3 tests, using [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt))
+`FunctionalTestSuite` currently registers:
+- `HomeScreen`: [HomeRouteIntegrationTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeRouteIntegrationTest.kt), [HomeScreenNavigationTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeScreenNavigationTest.kt), [HomeScreenScrollingTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeScreenScrollingTest.kt), [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/functionalTests/HomeViewModelTest.kt).
+- `DetailsScreen`: [DetailRouteIntegrationTest](src/test/java/com/ironclad/brute/features/detail/functionalTests/DetailRouteIntegrationTest.kt), [DetailScreenViewModelTest](src/test/java/com/ironclad/brute/features/detail/functionalTests/DetailScreenViewModelTest.kt).
 
-The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen`, `SakshamPortalScreen`, `DetailScreenViewModel`, or `SearchScreenViewModel`.
+All repository-backed tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt).
+
+The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen`, `SakshamPortalScreen`, or `SearchScreenViewModel`.
 
 ## Running tests
 
-From the repository root, to run the registered screenshot suite as CI does:
+From the repository root, to run both registered suites as CI does:
 
 ```sh
-./gradlew :app:testDebugUnitTest --tests 'com.ironclad.brute.suite.ScreenshotTestSuite' -Proborazzi.test.verify=true
+./gradlew :app:testDebugUnitTest --tests 'com.ironclad.brute.suite.FunctionalTestSuite' --tests 'com.ironclad.brute.suite.ScreenshotTestSuite' -Proborazzi.test.verify=true
+```
+
+To run only the functional suite:
+
+```sh
+./gradlew :app:testDebugUnitTest --tests 'com.ironclad.brute.suite.FunctionalTestSuite'
 ```
 
 To run all `:app` unit and screenshot verification tests directly:
@@ -41,7 +49,7 @@ To run instrumented tests on a connected device or emulator:
 
 ## Reports and baselines
 
-Local reports are under `build/reports/` and `build/test-results/` within this module. CI executes the `ScreenshotTestSuite` command above and uploads these together as `app-test-reports`, along with available actual/comparison images as `app-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
+Local reports are under `build/reports/` and `build/test-results/` within this module. CI executes the combined `FunctionalTestSuite` and `ScreenshotTestSuite` command above and uploads these together as `app-test-reports`, along with available actual/comparison images as `app-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
 
 Golden images are stored alongside each feature's screenshot tests under `src/test/java/com/ironclad/brute/features/<feature>/screenshotTests/golden/`. Review visual differences before intentionally updating baselines with `./gradlew :app:recordRoborazziDebug`; never regenerate baselines merely to hide failures.
 

@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.home.viewModelTests
+package com.ironclad.brute.features.home.functionalTests
 
 import com.ironclad.brute.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeViewModel

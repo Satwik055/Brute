@@ -1,12 +1,22 @@
 # HomeScreen Tests
 
-**Total tests:** 33 (3 navigation, 2 scrolling, 3 ViewModel, 25 screenshot)
+**Total tests:** 36 (3 integration, 3 navigation, 2 scrolling, 3 ViewModel, 25 screenshot)
 
 ## 1. Functional & Unit Tests
 
+### Route Integration Tests
+
+[HomeRouteIntegrationTest](../functionalTests/HomeRouteIntegrationTest.kt) hosts `HomeRoute` with an injected `HomeViewModel` backed by [FakeStudentRepository](../../../fake/FakeStudentRepository.kt).
+
+| Test | What is tested |
+|---|---|
+| `fetchingStudents_displaysStudentsOnHomeScreen` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies the first student's uppercase name renders in `home_student_1`. |
+| `fetchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the error message is displayed. |
+| `fetchingStudents_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository` and verifies `home_loading_indicator` is displayed while loading. |
+
 ### Navigation Tests
 
-[HomeScreenNavigationTest](../navigationTests/HomeScreenNavigationTest.kt) hosts `HomeScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
+[HomeScreenNavigationTest](../functionalTests/HomeScreenNavigationTest.kt) hosts `HomeScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
 
 | Test | What is tested |
 |---|---|
@@ -16,7 +26,7 @@
 
 ### Scrolling Tests
 
-[HomeScreenScrollingTest](../scrollingTests/HomeScreenScrollingTest.kt) renders `HomeScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`home_student_list`) scrolling.
+[HomeScreenScrollingTest](../functionalTests/HomeScreenScrollingTest.kt) renders `HomeScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`home_student_list`) scrolling.
 
 | Test | What is tested |
 |---|---|
@@ -25,7 +35,7 @@
 
 ### ViewModel Tests
 
-[HomeViewModelTest](../viewModelTests/HomeViewModelTest.kt) tests [HomeViewModel](../../../../../../../main/java/com/ironclad/brute/features/home/HomeViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
+[HomeViewModelTest](../functionalTests/HomeViewModelTest.kt) tests [HomeViewModel](../../../../../../../main/java/com/ironclad/brute/features/home/HomeViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
 
 | Test | What is tested |
 |---|---|
@@ -65,6 +75,7 @@ Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) thresh
 From the project root in PowerShell:
 
 ```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests "*HomeRouteIntegrationTest"
 .\gradlew.bat :app:testDebugUnitTest --tests "*HomeScreenNavigationTest"
 .\gradlew.bat :app:testDebugUnitTest --tests "*HomeScreenScrollingTest"
 .\gradlew.bat :app:testDebugUnitTest --tests "*HomeViewModelTest"
@@ -83,4 +94,4 @@ Review every changed PNG against the expectations above, resolve unexpected diff
 
 ## 6. Coverage Limitations
 
-The suites omit tapping the `"Brute."` header text, `HomeRoute` ViewModel wiring, long student names or roll numbers on `HomeScreen`, landscape orientation, enlarged font scales, RTL layouts, and physical device rendering.
+The suites omit tapping the `"Brute."` header text, `HomeRoute` default `ViewModel` instantiation, long student names or roll numbers on `HomeScreen`, landscape orientation, enlarged font scales, RTL layouts, and physical device rendering.

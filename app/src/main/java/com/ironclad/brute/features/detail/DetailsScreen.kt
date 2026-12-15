@@ -16,23 +16,20 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
-import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.core.main.ScreenPortal
 import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
 @Composable
 fun DetailRoute(
     modifier: Modifier = Modifier,
-    navController: NavController,
-    id:Int
-){
-    val viewModel: DetailScreenViewModel = viewModel()
+    id: Int,
+    viewModel: DetailScreenViewModel = viewModel()
+) {
     val state = viewModel.detailScreenState.value
 
     LaunchedEffect(id) {
@@ -41,7 +38,6 @@ fun DetailRoute(
 
     DetailScreen(
         modifier = modifier,
-        navController = navController,
         state = state
     )
 }
@@ -49,7 +45,6 @@ fun DetailRoute(
 @Composable
 fun DetailScreen(
     modifier: Modifier = Modifier,
-    navController: NavController,
     state: DetailScreenState
 ) {
     Box(
@@ -62,7 +57,9 @@ fun DetailScreen(
                 state.isLoading ->
                     CircularProgressIndicator(
                         color = Color.White,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .testTag("detail_loading_indicator")
                     )
 
                 state.error.isNotBlank() -> {
@@ -72,7 +69,6 @@ fun DetailScreen(
                 else -> {
                     if (state.student != null) {
                         Content(
-                            navController = navController,
                             student = state.student
                         )
                     }
@@ -83,7 +79,7 @@ fun DetailScreen(
 }
 
 @Composable
-private fun Content(navController: NavController, student: Student) {
+private fun Content(student: Student) {
 
     val name = student.studentName?.uppercase()
     val roll= student.roll
@@ -139,9 +135,6 @@ private fun Content(navController: NavController, student: Student) {
             Text(text = "Student type: $studentType", style = MaterialTheme.typography.bodySmall)
             Text(text = "Admission Date: $admissionDate", style = MaterialTheme.typography.bodySmall)
             Text(text = "Enrollment no: $enrollmentNo", style = MaterialTheme.typography.bodySmall)
-
-            Spacer(modifier = Modifier.weight(1f))
-            BruteButton(onClick = { navController.navigate(ScreenPortal) }, text = "Portal" )
         }
     }
 
