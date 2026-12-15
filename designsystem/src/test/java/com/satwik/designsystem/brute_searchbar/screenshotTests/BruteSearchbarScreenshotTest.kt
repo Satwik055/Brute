@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_searchbar
+package com.satwik.designsystem.brute_searchbar.screenshotTests
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
@@ -51,7 +51,7 @@ class BruteSearchbarScreenshotTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("searchbar").captureRoboImage(
-            filePath = "src/test/golden/components/searchbar/${width}dp_$scenario.png",
+            filePath = "src/test/java/com/satwik/designsystem/brute_searchbar/screenshotTests/golden/${width}dp_$scenario.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f)
             )

@@ -4,7 +4,7 @@
 
 ## 1. Functional Tests
 
-[BruteListItemFunctionalTest](../BruteListItemFunctionalTest.kt) invokes the row's Compose click action and counts calls to `onClick` after Compose becomes idle.
+[BruteListItemFunctionalTest](../functionalTests/BruteListItemFunctionalTest.kt) invokes the row's Compose click action and counts calls to `onClick` after Compose becomes idle.
 
 | Test | Expected behaviour |
 |---|---|
@@ -13,13 +13,13 @@
 
 ## 2. Screenshot Tests
 
-[BruteListItemScreenshotTest](../BruteListItemScreenshotTest.kt) captures the full row, including padding. Each scenario runs at two row widths on the same device.
+[BruteListItemScreenshotTest](../screenshotTests/BruteListItemScreenshotTest.kt) captures the full row, including padding. Each scenario runs at two row widths on the same device.
 
 | Content | 360 dp | 200 dp | Expected visual behaviour |
 |---|---|---|---|
-| Default | [Baseline](../../../../../../golden/components/list_item/360dp_default.png) | [Baseline](../../../../../../golden/components/list_item/200dp_default.png) | Each field fits on one line with no truncation. |
-| Long name and roll | [Baseline](../../../../../../golden/components/list_item/360dp_long_name_and_roll.png) | [Baseline](../../../../../../golden/components/list_item/200dp_long_name_and_roll.png) | Each field stays on a single line and truncates with an ellipsis when it exceeds the row width. |
-| Empty name and roll | [Baseline](../../../../../../golden/components/list_item/360dp_empty_name_and_roll.png) | [Baseline](../../../../../../golden/components/list_item/200dp_empty_name_and_roll.png) | Both name and roll display `"-/-"` with normal typography and padding. |
+| Default | [Baseline](../screenshotTests/golden/360dp_default.png) | [Baseline](../screenshotTests/golden/200dp_default.png) | Each field fits on one line with no truncation. |
+| Long name and roll | [Baseline](../screenshotTests/golden/360dp_long_name_and_roll.png) | [Baseline](../screenshotTests/golden/200dp_long_name_and_roll.png) | Each field stays on a single line and truncates with an ellipsis when it exceeds the row width. |
+| Empty name and roll | [Baseline](../screenshotTests/golden/360dp_empty_name_and_roll.png) | [Baseline](../screenshotTests/golden/200dp_empty_name_and_roll.png) | Both name and roll display `"-/-"` with normal typography and padding. |
 
 ### Common visual expectations
 

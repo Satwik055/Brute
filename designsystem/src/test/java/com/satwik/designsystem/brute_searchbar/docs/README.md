@@ -4,7 +4,7 @@
 
 ## 1. Functional Tests
 
-[BruteSearchbarFunctionalTest](../BruteSearchbarFunctionalTest.kt) checks placeholder visibility and counts calls to `onClick` after Compose becomes idle. Because `BruteSearchbar` disables the underlying `TextField`, clicks are dispatched via touch input (`performTouchInput { click() }`).
+[BruteSearchbarFunctionalTest](../functionalTests/BruteSearchbarFunctionalTest.kt) checks placeholder visibility and counts calls to `onClick` after Compose becomes idle. Because `BruteSearchbar` disables the underlying `TextField`, clicks are dispatched via touch input (`performTouchInput { click() }`).
 
 | Test | Expected behaviour |
 |---|---|
@@ -15,13 +15,13 @@
 
 ## 2. Screenshot Tests
 
-[BruteSearchbarScreenshotTest](../BruteSearchbarScreenshotTest.kt) captures the `BruteSearchbar` node at 360 dp and 200 dp widths.
+[BruteSearchbarScreenshotTest](../screenshotTests/BruteSearchbarScreenshotTest.kt) captures the `BruteSearchbar` node at 360 dp and 200 dp widths.
 
 | Scenario | 360 dp | 200 dp | Expected visual behaviour |
 |---|---|---|---|
-| Default hint | [Baseline](../../../../../../golden/components/searchbar/360dp_default.png) | [Baseline](../../../../../../golden/components/searchbar/200dp_default.png) | `"Search"` fits on one line with normal padding. |
-| Long hint | [Baseline](../../../../../../golden/components/searchbar/360dp_long_hint.png) | [Baseline](../../../../../../golden/components/searchbar/200dp_long_hint.png) | Placeholder stays on a single line and truncates with an ellipsis at both widths. |
-| Empty hint | [Baseline](../../../../../../golden/components/searchbar/360dp_empty_hint.png) | [Baseline](../../../../../../golden/components/searchbar/200dp_empty_hint.png) | Displays `"-/-"` placeholder on one line with normal padding. |
+| Default hint | [Baseline](../screenshotTests/golden/360dp_default.png) | [Baseline](../screenshotTests/golden/200dp_default.png) | `"Search"` fits on one line with normal padding. |
+| Long hint | [Baseline](../screenshotTests/golden/360dp_long_hint.png) | [Baseline](../screenshotTests/golden/200dp_long_hint.png) | Placeholder stays on a single line and truncates with an ellipsis at both widths. |
+| Empty hint | [Baseline](../screenshotTests/golden/360dp_empty_hint.png) | [Baseline](../screenshotTests/golden/200dp_empty_hint.png) | Displays `"-/-"` placeholder on one line with normal padding. |
 
 ### Common visual expectations
 

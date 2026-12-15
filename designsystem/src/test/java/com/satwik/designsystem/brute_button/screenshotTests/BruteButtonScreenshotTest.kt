@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_button
+package com.satwik.designsystem.brute_button.screenshotTests
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -61,7 +61,7 @@ class BruteButtonScreenshotTest {
         val iconState = if (iconRes != null) "with_icon" else "without_icon"
         composeTestRule.onNodeWithText(text.ifEmpty { "-/-" })
             .captureRoboImage(
-                filePath = "src/test/golden/components/button/$iconState/${width}dp_$stateName.png",
+                filePath = "src/test/java/com/satwik/designsystem/brute_button/screenshotTests/golden/$iconState/${width}dp_$stateName.png",
                 roborazziOptions = RoborazziOptions(
                     compareOptions = RoborazziOptions.CompareOptions(
                         changeThreshold = 0.001f

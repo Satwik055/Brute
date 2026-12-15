@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_searchbar
+package com.satwik.designsystem.brute_searchbar.functionalTests
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag

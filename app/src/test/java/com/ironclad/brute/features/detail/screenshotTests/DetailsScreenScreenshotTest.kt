@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.home
+package com.ironclad.brute.features.detail.screenshotTests
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -6,6 +6,8 @@ import androidx.navigation.compose.rememberNavController
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.features.detail.DetailScreen
+import com.ironclad.brute.features.detail.DetailScreenState
 import com.ironclad.brute.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
@@ -19,9 +21,9 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
-class HomeScreenScreenshotTest(
+class DetailsScreenScreenshotTest(
     private val width: Int,
-    private val height: Int
+    private val height: Int,
 ) {
 
     @get:Rule
@@ -31,43 +33,41 @@ class HomeScreenScreenshotTest(
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(
-            name = "{0}x{1}"
+            name = "{0}x{1}",
         )
         fun screenSizes(): List<Array<Int>> = listOf(
             arrayOf(320, 640),
             arrayOf(360, 800),
             arrayOf(412, 915),
             arrayOf(600, 960),
-            arrayOf(800, 1280)
+            arrayOf(800, 1280),
         )
     }
 
     @Before
     fun setup() {
         RuntimeEnvironment.setQualifiers(
-            "w${width}dp-h${height}dp-port-mdpi"
+            "w${width}dp-h${height}dp-port-mdpi",
         )
     }
 
     private fun captureScreen(
-        state: AllStudentState,
-        stateName: String
+        state: DetailScreenState,
+        stateName: String,
     ) {
-        // Disable automatic animation advancement for loading
         if (state.isLoading) {
             composeTestRule.mainClock.autoAdvance = false
         }
 
         composeTestRule.setContent {
             BruteTheme {
-                HomeScreen(
+                DetailScreen(
                     navController = rememberNavController(),
-                    state = state
+                    state = state,
                 )
             }
         }
 
-        // Capture the loading animation at a fixed time
         if (state.isLoading) {
             composeTestRule.mainClock.advanceTimeBy(500L)
         }
@@ -75,58 +75,60 @@ class HomeScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/golden/screens/home/$stateName/${width}x${height}.png",            roborazziOptions = RoborazziOptions(
+            filePath = "src/test/java/com/ironclad/brute/features/detail/screenshotTests/golden/$stateName/${width}x$height.png",
+            roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
-                    changeThreshold = 0.001f // 0.1% tolerance
-                )
-            )
-        )
-    }
-
-    @Test
-    fun homeScreen_shortListSuccess() {
-        captureScreen(
-            state = AllStudentState(
-                student = StudentFixtures.students
+                    changeThreshold = 0.001f, // 0.1% tolerance
+                ),
             ),
-            stateName = "short_list_success"
         )
     }
 
     @Test
-    fun homeScreen_longListSuccess() {
+    fun detailScreen_shortContentSuccess() {
         captureScreen(
-            state = AllStudentState(
-                student = StudentFixtures.manyStudents
+            state = DetailScreenState(
+                student = StudentFixtures.shortDetailStudent,
             ),
-            stateName = "long_list_success"
+            stateName = "short_content_success",
         )
     }
 
     @Test
-    fun homeScreen_loading() {
+    fun detailScreen_normalContentSuccess() {
         captureScreen(
-            state = AllStudentState(isLoading = true),
-            stateName = "loading"
-        )
-    }
-
-    @Test
-    fun homeScreen_empty() {
-        captureScreen(
-            state = AllStudentState(student = emptyList()),
-            stateName = "empty"
-        )
-    }
-
-    @Test
-    fun homeScreen_error() {
-        captureScreen(
-            state = AllStudentState(
-                error = "Failed to load students"
+            state = DetailScreenState(
+                student = StudentFixtures.normalDetailStudent,
             ),
-            stateName = "error"
+            stateName = "normal_content_success",
+        )
+    }
+
+    @Test
+    fun detailScreen_longContentSuccess() {
+        captureScreen(
+            state = DetailScreenState(
+                student = StudentFixtures.longDetailStudent,
+            ),
+            stateName = "long_content_success",
+        )
+    }
+
+    @Test
+    fun detailScreen_loading() {
+        captureScreen(
+            state = DetailScreenState(isLoading = true),
+            stateName = "loading",
+        )
+    }
+
+    @Test
+    fun detailScreen_error() {
+        captureScreen(
+            state = DetailScreenState(
+                error = "Failed to load student details",
+            ),
+            stateName = "error",
         )
     }
 }
-

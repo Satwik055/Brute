@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_button
+package com.satwik.designsystem.brute_button.functionalTests
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule

@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_search_view
+package com.satwik.designsystem.brute_search_view.functionalTests
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

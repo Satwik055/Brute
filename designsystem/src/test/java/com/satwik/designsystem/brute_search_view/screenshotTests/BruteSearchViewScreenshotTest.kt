@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_search_view
+package com.satwik.designsystem.brute_search_view.screenshotTests
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.width
@@ -59,7 +59,7 @@ class BruteSearchViewScreenshotTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("search_view").captureRoboImage(
-            filePath = "src/test/golden/components/search_view/${width}dp_$scenario.png",
+            filePath = "src/test/java/com/satwik/designsystem/brute_search_view/screenshotTests/golden/${width}dp_$scenario.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f)
             )

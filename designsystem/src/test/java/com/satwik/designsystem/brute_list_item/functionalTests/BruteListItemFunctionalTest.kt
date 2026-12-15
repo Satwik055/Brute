@@ -1,4 +1,4 @@
-package com.satwik.designsystem.brute_list_item
+package com.satwik.designsystem.brute_list_item.functionalTests
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
