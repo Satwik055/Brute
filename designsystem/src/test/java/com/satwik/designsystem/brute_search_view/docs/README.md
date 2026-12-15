@@ -4,7 +4,7 @@
 
 ## 1. Functional Tests
 
-[BruteSearchViewFunctionalTest](../BruteSearchViewFunctionalTest.kt) verifies placeholder visibility, initial value rendering without spurious callbacks, and focus requests driven by `autoFocus`.
+[BruteSearchViewFunctionalTest](../functionalTests/BruteSearchViewFunctionalTest.kt) verifies placeholder visibility, initial value rendering without spurious callbacks, and focus requests driven by `autoFocus`.
 
 | Test | Expected behaviour |
 |---|---|
@@ -15,14 +15,14 @@
 
 ## 2. Screenshot Tests
 
-[BruteSearchViewScreenshotTest](../BruteSearchViewScreenshotTest.kt) captures `BruteSearchView` in an unfocused state (`autoFocus = false`) on a `Black` background at `360 dp` and `200 dp` widths.
+[BruteSearchViewScreenshotTest](../screenshotTests/BruteSearchViewScreenshotTest.kt) captures `BruteSearchView` in an unfocused state (`autoFocus = false`) on a `Black` background at `360 dp` and `200 dp` widths.
 
 | Scenario | 360 dp | 200 dp | Expected visual behaviour |
 |---|---|---|---|
-| Default hint | [Baseline](../../../../../../golden/components/search_view/360dp_default_hint.png) | [Baseline](../../../../../../golden/components/search_view/200dp_default_hint.png) | `"Search students"` placeholder fits on one line above the white indicator line. |
-| Default value | [Baseline](../../../../../../golden/components/search_view/360dp_default_value.png) | [Baseline](../../../../../../golden/components/search_view/200dp_default_value.png) | `"Aarav Sharma"` renders in white `16 sp` text with the placeholder hidden. |
-| Long value | [Baseline](../../../../../../golden/components/search_view/360dp_long_value.png) | [Baseline](../../../../../../golden/components/search_view/200dp_long_value.png) | Text stays on a single horizontal line (`singleLine = true`) and clips at the field boundary without wrapping. |
-| Long hint | [Baseline](../../../../../../golden/components/search_view/360dp_long_hint.png) | [Baseline](../../../../../../golden/components/search_view/200dp_long_hint.png) | Placeholder stays on a single line and truncates with an ellipsis at both widths. |
+| Default hint | [Baseline](../screenshotTests/golden/360dp_default_hint.png) | [Baseline](../screenshotTests/golden/200dp_default_hint.png) | `"Search students"` placeholder fits on one line above the white indicator line. |
+| Default value | [Baseline](../screenshotTests/golden/360dp_default_value.png) | [Baseline](../screenshotTests/golden/200dp_default_value.png) | `"Aarav Sharma"` renders in white `16 sp` text with the placeholder hidden. |
+| Long value | [Baseline](../screenshotTests/golden/360dp_long_value.png) | [Baseline](../screenshotTests/golden/200dp_long_value.png) | Text stays on a single horizontal line (`singleLine = true`) and clips at the field boundary without wrapping. |
+| Long hint | [Baseline](../screenshotTests/golden/360dp_long_hint.png) | [Baseline](../screenshotTests/golden/200dp_long_hint.png) | Placeholder stays on a single line and truncates with an ellipsis at both widths. |
 
 ### Common visual expectations
 

@@ -32,7 +32,7 @@ A composite `DesignSystemTestSuite` is a proposed convenience for local executio
 
 Local reports are under `build/reports/` and `build/test-results/` within this module. CI uploads these together as `designsystem-test-reports`, and available actual/comparison images as `designsystem-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
 
-Golden images are under `src/test/golden/`. Review visual differences before intentionally updating baselines; never regenerate baselines merely to hide failures.
+Golden images are stored alongside each component's screenshot tests under `src/test/java/com/satwik/designsystem/<component>/screenshotTests/golden/`. Review visual differences before intentionally updating baselines; never regenerate baselines merely to hide failures.
 
 ## Adding tests
 
