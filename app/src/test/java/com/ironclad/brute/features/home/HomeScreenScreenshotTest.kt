@@ -84,12 +84,22 @@ class HomeScreenScreenshotTest(
     }
 
     @Test
-    fun homeScreen_success() {
+    fun homeScreen_shortListSuccess() {
         captureScreen(
             state = AllStudentState(
                 student = StudentFixtures.students
             ),
-            stateName = "success"
+            stateName = "short_list_success"
+        )
+    }
+
+    @Test
+    fun homeScreen_longListSuccess() {
+        captureScreen(
+            state = AllStudentState(
+                student = StudentFixtures.manyStudents
+            ),
+            stateName = "long_list_success"
         )
     }
 
