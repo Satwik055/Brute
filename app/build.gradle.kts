@@ -96,6 +96,11 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
 
+    //screenshot testing
+    testImplementation(libs.androidx.navigation.testing)
+
+    //coroutine testing
+    testImplementation(libs.kotlinx.coroutines.test)
     // Compose UI testing on the JVM
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.ui.test.junit4)

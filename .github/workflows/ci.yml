@@ -140,6 +140,7 @@ jobs:
       - name: Run application tests
         run: |
           ./gradlew :app:testDebugUnitTest \
+            --tests "com.ironclad.brute.suite.FunctionalTestSuite" \
             --tests "com.ironclad.brute.suite.ScreenshotTestSuite" \
             -Proborazzi.test.verify=true
 

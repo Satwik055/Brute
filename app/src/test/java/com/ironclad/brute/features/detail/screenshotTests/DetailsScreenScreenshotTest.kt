@@ -2,7 +2,6 @@ package com.ironclad.brute.features.detail.screenshotTests
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.navigation.compose.rememberNavController
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
@@ -62,7 +61,6 @@ class DetailsScreenScreenshotTest(
         composeTestRule.setContent {
             BruteTheme {
                 DetailScreen(
-                    navController = rememberNavController(),
                     state = state,
                 )
             }

@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,9 +30,9 @@ import com.ironclad.brute.features.home.sections.AllStudentSection
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
-    navController: NavController
+    navController: NavController,
+    homeViewModel: HomeViewModel = viewModel()
 ) {
-    val homeViewModel: HomeViewModel = viewModel()
     val state = homeViewModel.allStudentState.value
 
     HomeScreen(
@@ -68,6 +69,7 @@ fun HomeScreen(
 
         BruteSearchbar(
             hint = "Search",
+            modifier = Modifier.testTag("home_search_bar"),
             onClick = {
                 navController.navigate(ScreenSearch)
             }
@@ -85,7 +87,8 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = Color.White
+                        color = Color.White,
+                        modifier = Modifier.testTag("home_loading_indicator")
                     )
                 }
             }

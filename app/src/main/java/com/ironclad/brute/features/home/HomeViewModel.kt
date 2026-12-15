@@ -8,10 +8,9 @@ import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.launch
 
-class HomeViewModel:ViewModel(){
-
-    //TODO: Add Dependency Injection
-    private val studentRepository: StudentRepository = RetrofitStudentRepositoryImpl()
+class HomeViewModel(
+        private val studentRepository: StudentRepository = RetrofitStudentRepositoryImpl()
+    ):ViewModel() {
 
     private val _allStudentState = mutableStateOf(AllStudentState())
     val allStudentState:State<AllStudentState> = _allStudentState

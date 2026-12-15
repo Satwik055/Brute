@@ -1,0 +1,94 @@
+package com.ironclad.brute.features.home.functionalTests
+
+import com.ironclad.brute.fake.FakeStudentRepository
+import com.ironclad.brute.features.home.HomeViewModel
+import com.ironclad.brute.fixture.StudentFixtures
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertFalse
+import junit.framework.TestCase.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Before
+import org.junit.After
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class HomeViewModelTest {
+
+    private val testDispatcher = StandardTestDispatcher()
+
+    private lateinit var fakeRepository: FakeStudentRepository
+
+    @Before
+    fun setup() {
+        Dispatchers.setMain(testDispatcher)
+        fakeRepository = FakeStudentRepository()
+    }
+
+    @Test
+    fun fetchStudents_onSuccess_updatesStudentList() = runTest {
+
+        // Arrange
+        val expectedStudents = StudentFixtures.students
+        fakeRepository.students = expectedStudents
+
+        // Act
+        val viewModel = HomeViewModel(fakeRepository)
+        advanceUntilIdle()
+
+        // Assert
+        val state = viewModel.allStudentState.value
+
+        assertEquals(expectedStudents, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
+    }
+
+    @Test
+    fun fetchStudents_onFailure_updatesErrorState() = runTest {
+
+        // Arrange
+        val expectedError = "Network error"
+        fakeRepository.exception = Exception(expectedError)
+
+        // Act
+        val viewModel = HomeViewModel(fakeRepository)
+        advanceUntilIdle()
+
+        // Assert
+        val state = viewModel.allStudentState.value
+
+        assertEquals(expectedError, state.error)
+        assertFalse(state.isLoading)
+        assertTrue(state.student.isEmpty())
+    }
+
+
+    @Test
+    fun fetchStudents_setsLoadingState() = runTest {
+
+        // Arrange
+        fakeRepository.delayMillis = 1000
+
+        // Act
+        val viewModel = HomeViewModel(fakeRepository)
+        runCurrent()
+
+        // Assert
+        assertTrue(viewModel.allStudentState.value.isLoading)
+
+        // Complete pending coroutine work
+        advanceUntilIdle()
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+}
