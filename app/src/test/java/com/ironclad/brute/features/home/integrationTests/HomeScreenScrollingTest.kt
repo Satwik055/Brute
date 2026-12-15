@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.search.functionalTests
+package com.ironclad.brute.features.home.integrationTests
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -7,9 +7,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.features.search.SearchResultState
-import com.ironclad.brute.features.search.SearchScreen
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.features.home.AllStudentState
+import com.ironclad.brute.features.home.HomeScreen
+import com.ironclad.brute.support.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class SearchScreenScrollingTest {
+class HomeScreenScrollingTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -28,14 +28,11 @@ class SearchScreenScrollingTest {
     fun setup() {
         composeTestRule.setContent {
             BruteTheme {
-                SearchScreen(
+                HomeScreen(
                     navController = rememberNavController(),
-                    state = SearchResultState(
+                    state = AllStudentState(
                         student = StudentFixtures.manyStudents
-                    ),
-                    searchText = "a",
-                    onSearchTextChange = {},
-                    autoFocus = false
+                    )
                 )
             }
         }
@@ -43,31 +40,38 @@ class SearchScreenScrollingTest {
 
     @Test
     fun scrollingDown_displaysMoreStudents() {
+
+        // Arrange
         val lastStudent = StudentFixtures.manyStudents.last()
-        val studentTag = "search_student_${lastStudent.id}"
+        val studentTag = "home_student_${lastStudent.id}"
 
         composeTestRule
             .onNodeWithTag(studentTag)
             .assertIsNotDisplayed()
 
+        // Act
         composeTestRule
-            .onNodeWithTag("search_student_list")
+            .onNodeWithTag("home_student_list")
             .performScrollToIndex(
                 StudentFixtures.manyStudents.lastIndex
             )
 
+        // Assert
         composeTestRule
             .onNodeWithTag(studentTag)
             .assertIsDisplayed()
     }
 
+
     @Test
     fun scrollingToTop_displaysInitialStudents() {
+
+        // Arrange
         val firstStudent = StudentFixtures.manyStudents.first()
-        val studentTag = "search_student_${firstStudent.id}"
+        val studentTag = "home_student_${firstStudent.id}"
 
         val studentList = composeTestRule
-            .onNodeWithTag("search_student_list")
+            .onNodeWithTag("home_student_list")
 
         studentList.performScrollToIndex(
             StudentFixtures.manyStudents.lastIndex
@@ -77,8 +81,10 @@ class SearchScreenScrollingTest {
             .onNodeWithTag(studentTag)
             .assertIsNotDisplayed()
 
+        // Act
         studentList.performScrollToIndex(0)
 
+        // Assert
         composeTestRule
             .onNodeWithTag(studentTag)
             .assertIsDisplayed()

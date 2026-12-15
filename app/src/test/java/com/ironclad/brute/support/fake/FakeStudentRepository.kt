@@ -1,4 +1,4 @@
-package com.ironclad.brute.fake
+package com.ironclad.brute.support.fake
 
 import com.ironclad.brute.data.students.domain.model.Student
 import com.ironclad.brute.data.students.domain.repository.StudentRepository

@@ -4,7 +4,7 @@
 
 ## 1. Functional Tests
 
-[StudentRepositoryIntegrationTest](../StudentRepositoryIntegrationTest.kt) tests [RetrofitStudentRepositoryImpl](../../../../../../main/java/com/ironclad/brute/data/students/data/RetrofitStudentRepositoryImpl.kt) against a local `MockWebServer` instance using JSON fixtures loaded through [JsonFixtureLoader](../../fixture/JsonFixtureLoader.kt).
+[StudentRepositoryIntegrationTest](integrationTest/StudentRepositoryIntegrationTest.kt) tests [RetrofitStudentRepositoryImpl](../../../../../../main/java/com/ironclad/brute/data/students/data/RetrofitStudentRepositoryImpl.kt) against a local `MockWebServer` instance using JSON fixtures loaded through [JsonFixtureLoader](../../support/fixture/JsonFixtureLoader.kt).
 
 | Test | What is tested |
 |---|---|
@@ -31,10 +31,10 @@ From the project root in PowerShell:
 .\gradlew.bat :app:testDebugUnitTest --tests "*StudentRepositoryIntegrationTest"
 ```
 
-Or run the full `:app` functional suite (which includes `StudentRepositoryIntegrationTest`):
+Or run the full `:app` integration suite (which includes `StudentRepositoryIntegrationTest`):
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest --tests "com.ironclad.brute.suite.FunctionalTestSuite"
+.\gradlew.bat :app:testDebugUnitTest --tests "com.ironclad.brute.suite.IntegrationTestSuite"
 ```
 
 ## 4. Coverage Limitations

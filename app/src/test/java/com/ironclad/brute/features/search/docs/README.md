@@ -6,7 +6,7 @@
 
 ### Route Integration Tests
 
-[SearchRouteIntegrationTest](../functionalTests/SearchRouteIntegrationTest.kt) hosts `SearchRoute` with an injected `SearchScreenViewModel` backed by [FakeStudentRepository](../../../fake/FakeStudentRepository.kt).
+[SearchRouteIntegrationTest](../integrationTests/SearchRouteIntegrationTest.kt) hosts `SearchRoute` with an injected `SearchScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt).
 
 | Test | What is tested |
 |---|---|
@@ -17,7 +17,7 @@
 
 ### Navigation Tests
 
-[SearchScreenNavigationTest](../functionalTests/SearchScreenNavigationTest.kt) hosts `SearchScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
+[SearchScreenNavigationTest](../integrationTests/SearchScreenNavigationTest.kt) hosts `SearchScreen` inside a `NavHost` with `TestNavHostController` and `StudentFixtures.students` to verify route transitions and arguments.
 
 | Test | What is tested |
 |---|---|
@@ -26,7 +26,7 @@
 
 ### Scrolling Tests
 
-[SearchScreenScrollingTest](../functionalTests/SearchScreenScrollingTest.kt) renders `SearchScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`search_student_list`) scrolling.
+[SearchScreenScrollingTest](../integrationTests/SearchScreenScrollingTest.kt) renders `SearchScreen` with `StudentFixtures.manyStudents` (24 entries) and verifies `LazyColumn` (`search_student_list`) scrolling.
 
 | Test | What is tested |
 |---|---|
@@ -35,7 +35,7 @@
 
 ### ViewModel Tests
 
-[SearchScreenViewModelTest](../functionalTests/SearchScreenViewModelTest.kt) tests [SearchScreenViewModel](../../../../../../../main/java/com/ironclad/brute/features/search/SearchScreenViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
+[SearchScreenViewModelTest](../unitTests/SearchScreenViewModelTest.kt) tests [SearchScreenViewModel](../../../../../../../main/java/com/ironclad/brute/features/search/SearchScreenViewModel.kt) against [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
 
 | Test | What is tested |
 |---|---|

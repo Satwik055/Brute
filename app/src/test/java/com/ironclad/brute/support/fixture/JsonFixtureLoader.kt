@@ -1,4 +1,4 @@
-package com.ironclad.brute.fixture
+package com.ironclad.brute.support.fixture
 
 object JsonFixtureLoader {
 

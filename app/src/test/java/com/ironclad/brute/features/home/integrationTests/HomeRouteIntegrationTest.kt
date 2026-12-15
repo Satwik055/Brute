@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.home.functionalTests
+package com.ironclad.brute.features.home.integrationTests
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -8,10 +8,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.fake.FakeStudentRepository
+import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.home.HomeViewModel
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.support.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test

@@ -1,4 +1,4 @@
-package com.ironclad.brute.fixture
+package com.ironclad.brute.support.fixture
 
 import com.ironclad.brute.data.students.domain.model.Student
 

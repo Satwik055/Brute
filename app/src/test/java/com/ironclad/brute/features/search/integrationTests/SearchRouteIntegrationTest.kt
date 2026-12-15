@@ -1,20 +1,24 @@
-package com.ironclad.brute.features.search.functionalTests
+package com.ironclad.brute.features.search.integrationTests
 
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.fake.FakeStudentRepository
 import com.ironclad.brute.features.search.SearchRoute
 import com.ironclad.brute.features.search.SearchScreenViewModel
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.support.fake.FakeStudentRepository
+import com.ironclad.brute.support.fixture.StudentFixtures
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -22,6 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class SearchRouteIntegrationTest {
@@ -29,11 +34,18 @@ class SearchRouteIntegrationTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
+    private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeRepository: FakeStudentRepository
 
     @Before
     fun setup() {
+        Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
     }
 
     @Test
@@ -59,12 +71,9 @@ class SearchRouteIntegrationTest {
             .onNodeWithTag("search_input")
             .performTextInput("Aarav")
 
-        composeTestRule.waitUntil(timeoutMillis = 5000) {
-            composeTestRule
-                .onAllNodes(hasTestTag(studentTag))
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
 
         composeTestRule
             .onNodeWithTag(studentTag)
@@ -96,12 +105,9 @@ class SearchRouteIntegrationTest {
             .onNodeWithTag("search_input")
             .performTextInput("Unknown")
 
-        composeTestRule.waitUntil(timeoutMillis = 5000) {
-            composeTestRule
-                .onAllNodes(hasText(expectedError))
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
 
         composeTestRule
             .onNodeWithText(expectedError)
@@ -130,12 +136,9 @@ class SearchRouteIntegrationTest {
             .onNodeWithTag("search_input")
             .performTextInput("Aarav")
 
-        composeTestRule.waitUntil(timeoutMillis = 5000) {
-            composeTestRule
-                .onAllNodes(hasText(errorMessage))
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
 
         composeTestRule
             .onNodeWithText(errorMessage)
@@ -163,12 +166,9 @@ class SearchRouteIntegrationTest {
             .onNodeWithTag("search_input")
             .performTextInput("Aarav")
 
-        composeTestRule.waitUntil(timeoutMillis = 5000) {
-            composeTestRule
-                .onAllNodes(hasTestTag("search_loading_indicator"))
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.runCurrent()
+        composeTestRule.waitForIdle()
 
         composeTestRule
             .onNodeWithTag("search_loading_indicator")

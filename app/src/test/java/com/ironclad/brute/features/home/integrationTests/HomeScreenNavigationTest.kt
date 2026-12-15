@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.search.functionalTests
+package com.ironclad.brute.features.home.integrationTests
 
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,10 +12,11 @@ import androidx.navigation.testing.TestNavHostController
 import androidx.navigation.toRoute
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.main.ScreenDetail
+import com.ironclad.brute.core.main.ScreenHome
 import com.ironclad.brute.core.main.ScreenSearch
-import com.ironclad.brute.features.search.SearchResultState
-import com.ironclad.brute.features.search.SearchScreen
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.features.home.AllStudentState
+import com.ironclad.brute.features.home.HomeScreen
+import com.ironclad.brute.support.fixture.StudentFixtures
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import org.junit.Before
@@ -27,7 +28,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class SearchScreenNavigationTest {
+class HomeScreenNavigationTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -37,25 +38,30 @@ class SearchScreenNavigationTest {
     @Before
     fun setup() {
         composeTestRule.setContent {
-            navController = TestNavHostController(LocalContext.current)
-            navController.navigatorProvider.addNavigator(ComposeNavigator())
+
+            navController = TestNavHostController(
+                LocalContext.current
+            )
+
+            navController.navigatorProvider.addNavigator(
+                ComposeNavigator()
+            )
 
             BruteTheme {
                 NavHost(
                     navController = navController,
-                    startDestination = ScreenSearch
+                    startDestination = ScreenHome
                 ) {
-                    composable<ScreenSearch> {
-                        SearchScreen(
+                    composable<ScreenHome> {
+                        HomeScreen(
                             navController = navController,
-                            state = SearchResultState(
+                            state = AllStudentState(
                                 student = StudentFixtures.students
-                            ),
-                            searchText = "Aarav",
-                            onSearchTextChange = {},
-                            autoFocus = false
+                            )
                         )
                     }
+
+                    composable<ScreenSearch> { }
 
                     composable<ScreenDetail> { }
                 }
@@ -64,11 +70,31 @@ class SearchScreenNavigationTest {
     }
 
     @Test
-    fun clickingStudent_navigatesToDetails() {
+    fun clickingSearchBar_navigatesToSearch() {
+
+        // Act
         composeTestRule
-            .onNodeWithTag("search_student_1")
+            .onNodeWithTag("home_search_bar")
             .performClick()
 
+        // Assert
+        composeTestRule.runOnIdle {
+            assertTrue(
+                navController.currentDestination
+                    ?.hasRoute<ScreenSearch>() == true
+            )
+        }
+    }
+
+    @Test
+    fun clickingStudent_navigatesToDetails() {
+
+        // Act
+        composeTestRule
+            .onNodeWithTag("home_student_1")
+            .performClick()
+
+        // Assert
         composeTestRule.runOnIdle {
             assertTrue(
                 navController.currentDestination
@@ -79,12 +105,16 @@ class SearchScreenNavigationTest {
 
     @Test
     fun clickingStudent_passesCorrectStudentId() {
+
+        // Arrange
         val expectedStudentId = 2
 
+        // Act
         composeTestRule
-            .onNodeWithTag("search_student_$expectedStudentId")
+            .onNodeWithTag("home_student_$expectedStudentId")
             .performClick()
 
+        // Assert
         composeTestRule.runOnIdle {
             val route = navController
                 .currentBackStackEntry!!
@@ -93,4 +123,5 @@ class SearchScreenNavigationTest {
             assertEquals(expectedStudentId, route.id)
         }
     }
+
 }

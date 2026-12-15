@@ -1,7 +1,7 @@
-package com.ironclad.brute.data
+package com.ironclad.brute.data.docs.integrationTest
 
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
-import com.ironclad.brute.fixture.JsonFixtureLoader
+import com.ironclad.brute.support.fixture.JsonFixtureLoader
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.fail
 import kotlinx.coroutines.test.runTest

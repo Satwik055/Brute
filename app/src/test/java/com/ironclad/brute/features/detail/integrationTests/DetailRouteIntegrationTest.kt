@@ -1,4 +1,4 @@
-package com.ironclad.brute.features.detail.functionalTests
+package com.ironclad.brute.features.detail.integrationTests
 
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.assertIsDisplayed
@@ -7,10 +7,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.fake.FakeStudentRepository
+import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.detail.DetailScreenViewModel
-import com.ironclad.brute.fixture.StudentFixtures
+import com.ironclad.brute.support.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test

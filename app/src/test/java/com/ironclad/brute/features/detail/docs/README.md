@@ -6,7 +6,7 @@
 
 ### Route Integration Tests
 
-[DetailRouteIntegrationTest](../functionalTests/DetailRouteIntegrationTest.kt) hosts `DetailRoute` with an injected `DetailScreenViewModel` backed by [FakeStudentRepository](../../../fake/FakeStudentRepository.kt).
+[DetailRouteIntegrationTest](../integrationTests/DetailRouteIntegrationTest.kt) hosts `DetailRoute` with an injected `DetailScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt).
 
 | Test | What is tested |
 |---|---|
@@ -16,7 +16,7 @@
 
 ### ViewModel Tests
 
-[DetailScreenViewModelTest](../functionalTests/DetailScreenViewModelTest.kt) tests [DetailScreenViewModel](../../../../../../../main/java/com/ironclad/brute/features/detail/DetailScreenViewModel.kt) against [FakeStudentRepository](../../../fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
+[DetailScreenViewModelTest](../unitTests/DetailScreenViewModelTest.kt) tests [DetailScreenViewModel](../../../../../../../main/java/com/ironclad/brute/features/detail/DetailScreenViewModel.kt) against [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt) using `StandardTestDispatcher`.
 
 | Test | What is tested |
 |---|---|
