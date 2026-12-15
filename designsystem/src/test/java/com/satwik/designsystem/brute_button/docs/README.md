@@ -14,15 +14,15 @@
 
 ## 2. Screenshot Tests
 
-[BruteButtonScreenshotTest](../BruteButtonScreenshotTest.kt) captures the labeled button node at 360 dp and 200 dp widths.
+[BruteButtonScreenshotTest](../screenshotTests/BruteButtonScreenshotTest.kt) captures the labeled button node at 360 dp and 200 dp widths.
 
 | Scenario | 360 dp | 200 dp | Expected visual behaviour |
 |---|---|---|---|
-| Default button with icon | [Baseline](../../../../../../golden/components/button/with_icon/360dp_default.png) | [Baseline](../../../../../../golden/components/button/with_icon/200dp_narrow.png) | Label and icon remain correctly aligned. |
-| Long label with icon | [Baseline](../../../../../../golden/components/button/with_icon/360dp_long_text.png) | [Baseline](../../../../../../golden/components/button/with_icon/200dp_narrow_long_text.png) | Fits at 360 dp without overflowing; truncates with an ellipsis at 200 dp while preserving the icon. |
-| Default button without icon | [Baseline](../../../../../../golden/components/button/without_icon/360dp_without_icon.png) | [Baseline](../../../../../../golden/components/button/without_icon/200dp_narrow_without_icon.png) | Label is centred without unnecessary icon spacing. |
-| Long label without icon | [Baseline](../../../../../../golden/components/button/without_icon/360dp_long_text_without_icon.png) | [Baseline](../../../../../../golden/components/button/without_icon/200dp_narrow_long_text_without_icon.png) | Fits at 360 dp without overflowing; truncates with an ellipsis at 200 dp. |
-| Empty label without icon | [Baseline](../../../../../../golden/components/button/without_icon/360dp_empty_without_icon.png) | [Baseline](../../../../../../golden/components/button/without_icon/200dp_narrow_empty_without_icon.png) | Displays `"-/-"` centred without unnecessary icon spacing. |
+| Default button with icon | [Baseline](../screenshotTests/golden/with_icon/360dp_default.png) | [Baseline](../screenshotTests/golden/with_icon/200dp_narrow.png) | Label and icon remain correctly aligned. |
+| Long label with icon | [Baseline](../screenshotTests/golden/with_icon/360dp_long_text.png) | [Baseline](../screenshotTests/golden/with_icon/200dp_narrow_long_text.png) | Fits at 360 dp without overflowing; truncates with an ellipsis at 200 dp while preserving the icon. |
+| Default button without icon | [Baseline](../screenshotTests/golden/without_icon/360dp_without_icon.png) | [Baseline](../screenshotTests/golden/without_icon/200dp_narrow_without_icon.png) | Label is centred without unnecessary icon spacing. |
+| Long label without icon | [Baseline](../screenshotTests/golden/without_icon/360dp_long_text_without_icon.png) | [Baseline](../screenshotTests/golden/without_icon/200dp_narrow_long_text_without_icon.png) | Fits at 360 dp without overflowing; truncates with an ellipsis at 200 dp. |
+| Empty label without icon | [Baseline](../screenshotTests/golden/without_icon/360dp_empty_without_icon.png) | [Baseline](../screenshotTests/golden/without_icon/200dp_narrow_empty_without_icon.png) | Displays `"-/-"` centred without unnecessary icon spacing. |
 
 ### Common visual expectations
 

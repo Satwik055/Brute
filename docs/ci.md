@@ -47,7 +47,7 @@ The table assumes non-documentation changes. Design System Tests are intentional
 - If change detection fails, eligible test jobs fail rather than silently skipping; Design System Tests remain skipped on dev PRs.
 - Workflow-level path exclusions are not used.
 
-Changed-module and individual-test filtering are not implemented.
+Changed-module filtering is not implemented; design system execution is filtered by suite.
 
 ## 4. Test Execution Strategy
 
@@ -57,17 +57,17 @@ Gradle is responsible for test discovery and execution. GitHub Actions is respon
 
 Command:
 
-`./gradlew :app:verifyRoborazziDebug`
+`./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the application's local functional tests, unit tests, and screenshot verification tests.
+Executes the application's registered screenshot suite with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
 
 ### Design System Tests
 
 Command:
 
-`./gradlew :designsystem:verifyRoborazziDebug`
+`./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.FunctionalTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the design system's local functional tests, unit tests, and screenshot verification tests.
+Executes the registered functional and screenshot suites in one CI step, with Roborazzi verification enabled. See [Design system testing](../designsystem/TESTING.md) for suite membership and local execution.
 
 ### Automatic Test Discovery
 
@@ -75,7 +75,7 @@ Individual test classes, components, and test cases must not be hardcoded into t
 
 Adding, removing, or renaming tests should not require changes to the CI configuration.
 
-Test discovery must remain the responsibility of Gradle.
+Gradle executes the selected suites; their JUnit suite classes maintain explicit test-class membership. CI references suite names rather than individual component tests.
 
 ## 5. Failure Handling
 

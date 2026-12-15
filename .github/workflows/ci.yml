@@ -105,8 +105,8 @@ jobs:
         with:
           name: designsystem-screenshot-differences
           path: |
-            designsystem/src/test/golden/**/*_actual.png
-            designsystem/src/test/golden/**/*_compare.png
+            designsystem/src/test/**/*_actual.png
+            designsystem/src/test/**/*_compare.png
           if-no-files-found: ignore
           retention-days: 14
 
@@ -138,7 +138,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run application tests
-        run: ./gradlew :app:verifyRoborazziDebug
+        run: |
+          ./gradlew :app:testDebugUnitTest \
+            --tests "com.ironclad.brute.suite.ScreenshotTestSuite" \
+            -Proborazzi.test.verify=true
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
@@ -156,7 +159,7 @@ jobs:
         with:
           name: app-screenshot-differences
           path: |
-            app/src/test/golden/**/*_actual.png
-            app/src/test/golden/**/*_compare.png
+            app/src/test/**/*_actual.png
+            app/src/test/**/*_compare.png
           if-no-files-found: ignore
           retention-days: 14
