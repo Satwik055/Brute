@@ -2,14 +2,16 @@
 
 ## Test suites
 
-The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
+The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local JVM tests, and the suites under `src/androidTest/java/com/ironclad/brute/suite/` group instrumented device tests:
 
-| Suite | Responsibility |
-|---|---|
-| [UnitTestSuite](src/test/java/com/ironclad/brute/suite/UnitTestSuite.kt) | ViewModel unit tests |
-| [IntegrationTestSuite](src/test/java/com/ironclad/brute/suite/IntegrationTestSuite.kt) | Route integration, navigation, scrolling, and repository integration tests |
-| [ScreenshotTestSuite](src/test/java/com/ironclad/brute/suite/ScreenshotTestSuite.kt) | Screen-level visual regression using Roborazzi |
-| [AppTestSuite](src/test/java/com/ironclad/brute/suite/AppTestSuite.kt) | Composite suite running `UnitTestSuite`, `IntegrationTestSuite`, and `ScreenshotTestSuite` |
+| Suite | Scope | Responsibility |
+|---|---|---|
+| [UnitTestSuite](src/test/java/com/ironclad/brute/suite/UnitTestSuite.kt) | Local JVM | ViewModel unit tests |
+| [IntegrationTestSuite](src/test/java/com/ironclad/brute/suite/IntegrationTestSuite.kt) | Local JVM | Route integration, navigation, scrolling, and repository integration tests |
+| [ScreenshotTestSuite](src/test/java/com/ironclad/brute/suite/ScreenshotTestSuite.kt) | Local JVM | Screen-level visual regression using Roborazzi |
+| [AppTestSuite](src/test/java/com/ironclad/brute/suite/AppTestSuite.kt) | Local JVM | Composite suite running `UnitTestSuite`, `IntegrationTestSuite`, and `ScreenshotTestSuite` |
+| [E2ETestSuite](src/androidTest/java/com/ironclad/brute/suite/E2ETestSuite.kt) | Instrumented | Device end-to-end user flows against live backend |
+| [NetworkResilienceTestSuite](src/androidTest/java/com/ironclad/brute/suite/NetworkResilienceTestSuite.kt) | Instrumented | Offline error handling and network recovery flows |
 
 `ScreenshotTestSuite` currently registers:
 - [HomeScreenScreenshotTest](src/test/java/com/ironclad/brute/features/home/screenshotTests/HomeScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [HomeScreen tests](src/test/java/com/ironclad/brute/features/home/docs/README.md).
@@ -27,9 +29,15 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 - `SearchScreen`: [SearchRouteIntegrationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchRouteIntegrationTest.kt), [SearchScreenNavigationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenNavigationTest.kt), [SearchScreenScrollingTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenScrollingTest.kt).
 - `Data`: [StudentRepositoryIntegrationTest](src/test/java/com/ironclad/brute/data/docs/integrationTest/StudentRepositoryIntegrationTest.kt) (4 `MockWebServer` tests using [JsonFixtureLoader](src/test/java/com/ironclad/brute/support/fixture/JsonFixtureLoader.kt) and JSON fixtures under `src/test/resources/fixtures/students/`). See [StudentRepository tests](src/test/java/com/ironclad/brute/data/docs/README.md).
 
-All ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt).
+All local ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt).
 
-The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt).
+`E2ETestSuite` currently registers:
+- `HomeScreen`: [HomeScreenE2ETest](src/androidTest/java/com/ironclad/brute/e2e/HomeScreenE2ETest.kt) (2 tests).
+- `SearchScreen`: [SearchScreenE2ETest](src/androidTest/java/com/ironclad/brute/e2e/SearchScreenE2ETest.kt) (3 tests).
+- See [E2E tests](src/androidTest/java/com/ironclad/brute/e2e/docs/README.md).
+
+`NetworkResilienceTestSuite` currently registers:
+- [NetworkResilienceTest](src/androidTest/java/com/ironclad/brute/resilience/NetworkResilienceTest.kt) (2 tests). See [Network resilience tests](src/androidTest/java/com/ironclad/brute/resilience/docs/README.md).
 
 ## Running tests
 
@@ -63,10 +71,17 @@ To run all `:app` unit and screenshot verification tests directly:
 ./gradlew :app:verifyRoborazziDebug
 ```
 
-To run instrumented tests on a connected device or emulator:
+To run all instrumented tests on a connected device or emulator:
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest
+```
+
+To run only the instrumented E2E or network resilience suite:
+
+```sh
+./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.ironclad.brute.suite.E2ETestSuite
+./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.ironclad.brute.suite.NetworkResilienceTestSuite
 ```
 
 ## Reports and baselines
