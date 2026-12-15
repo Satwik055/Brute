@@ -19,3 +19,6 @@ local.properties
 /app/src/test/golden/**/*_compare.png
 /designsystem/src/test/golden/**/*_actual.png
 /designsystem/src/test/golden/**/*_compare.png
+
+# Local release signing config
+/keystore.properties
