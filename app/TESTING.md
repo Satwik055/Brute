@@ -12,7 +12,12 @@ The JUnit 4 suite in `com.ironclad.brute.suite` groups local tests in `:app`:
 - [HomeScreenScreenshotTest](src/test/java/com/ironclad/brute/features/home/screenshotTests/HomeScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [HomeScreen tests](src/test/java/com/ironclad/brute/features/home/docs/README.md).
 - [DetailsScreenScreenshotTest](src/test/java/com/ironclad/brute/features/detail/screenshotTests/DetailsScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [DetailsScreen tests](src/test/java/com/ironclad/brute/features/detail/docs/README.md).
 
-The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen`, `SakshamPortalScreen`, or ViewModels.
+`HomeScreen` also has local navigation, scrolling, and ViewModel tests (not yet registered in a suite under `com.ironclad.brute.suite`):
+- [HomeScreenNavigationTest](src/test/java/com/ironclad/brute/features/home/navigationTests/HomeScreenNavigationTest.kt) (3 tests)
+- [HomeScreenScrollingTest](src/test/java/com/ironclad/brute/features/home/scrollingTests/HomeScreenScrollingTest.kt) (2 tests)
+- [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/viewModelTests/HomeViewModelTest.kt) (3 tests, using [FakeStudentRepository](src/test/java/com/ironclad/brute/fake/FakeStudentRepository.kt))
+
+The module also includes a template instrumented test at [ExampleInstrumentedTest](src/androidTest/java/com/ironclad/brute/ExampleInstrumentedTest.kt). Local tests do not yet exist for `SearchScreen`, `SakshamPortalScreen`, `DetailScreenViewModel`, or `SearchScreenViewModel`.
 
 ## Running tests
 
