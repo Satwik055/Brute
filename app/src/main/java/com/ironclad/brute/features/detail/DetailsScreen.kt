@@ -102,7 +102,9 @@ private fun Content(student: Student) {
 
 
 
-    Column{
+    Column(
+        modifier = Modifier.testTag("detail_student_content")
+    ) {
         Text(text = "$name", style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(15.dp))
         Divider(thickness = Dp.Hairline, color = Color.White)

@@ -104,7 +104,9 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = state.error,
-                        color = Color.Red
+                        color = Color.Red,
+                        modifier = Modifier.testTag("home_error_message")
+
                     )
                 }
             }
