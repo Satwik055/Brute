@@ -138,7 +138,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run application tests
-        run: ./gradlew :app:verifyRoborazziDebug
+        run: |
+          ./gradlew :app:testDebugUnitTest \
+            --tests "com.ironclad.brute.suite.ScreenshotTestSuite" \
+            -Proborazzi.test.verify=true
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}

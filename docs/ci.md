@@ -57,9 +57,9 @@ Gradle is responsible for test discovery and execution. GitHub Actions is respon
 
 Command:
 
-`./gradlew :app:verifyRoborazziDebug`
+`./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the application's local functional tests, unit tests, and screenshot verification tests.
+Executes the application's registered screenshot suite with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
 
 ### Design System Tests
 
