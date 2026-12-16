@@ -24,6 +24,8 @@ class DetailScreenViewModel(
 
             _detailScreenState.value = DetailScreenState(isLoading = true)
             try {
+                crashReporter.setCustomKey("student_id", id.toString())
+                crashReporter.log("Fetching student detail (id=$id)")
                 val student = repository.getStudentById(id)
                 _detailScreenState.value = DetailScreenState(student = student)
             }

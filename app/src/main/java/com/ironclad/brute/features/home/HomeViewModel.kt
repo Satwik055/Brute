@@ -28,7 +28,9 @@ class HomeViewModel(
         viewModelScope.launch {
             _allStudentState.value = AllStudentState(isLoading = true)
             try{
+                crashReporter.log("Fetching all students")
                 val allStudent = studentRepository.getAllStudent()
+                crashReporter.setCustomKey("home_student_count", allStudent.size.toString())
                 _allStudentState.value = _allStudentState.value.copy(student = allStudent, isLoading = false) }
             catch (e: CancellationException) {
                 throw e

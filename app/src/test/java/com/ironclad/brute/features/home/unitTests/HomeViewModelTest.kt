@@ -52,6 +52,8 @@ class HomeViewModelTest {
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals(listOf("Fetching all students"), fakeCrashReporter.logs)
+        assertEquals(expectedStudents.size.toString(), fakeCrashReporter.customKeys["home_student_count"])
     }
 
     @Test

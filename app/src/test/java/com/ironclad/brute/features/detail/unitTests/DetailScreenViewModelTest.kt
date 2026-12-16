@@ -50,6 +50,8 @@ class DetailScreenViewModelTest {
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals(listOf("Fetching student detail (id=${expectedStudent.id})"), fakeCrashReporter.logs)
+        assertEquals(expectedStudent.id.toString(), fakeCrashReporter.customKeys["student_id"])
     }
 
     @Test

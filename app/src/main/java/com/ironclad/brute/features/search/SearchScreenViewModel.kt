@@ -48,14 +48,19 @@ class SearchScreenViewModel(
 
                     _searchResultState.value = SearchResultState(isLoading = true)
                     try {
+                        crashReporter.setCustomKey("search_query_length", input.length.toString())
+                        crashReporter.log("Searching students (queryLength=${input.length})")
                         val student = repository.searchStudentByName(input)
                         if (student.isEmpty()) {
                             throw NoResultFound()
                         }
+                        crashReporter.setCustomKey("search_result_count", student.size.toString())
                         _searchResultState.value = SearchResultState(student = student)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: NoResultFound) {
+                        crashReporter.setCustomKey("search_result_count", "0")
+                        crashReporter.log("Search returned no results (queryLength=${input.length})")
                         _searchResultState.value = SearchResultState(error = e.message.toString())
                     } catch (e: Exception) {
                         crashReporter.recordException(e)

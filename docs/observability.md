@@ -39,8 +39,11 @@ Firebase Crashlytics is integrated with Slack so build-specific alerts route to 
 
 Because ViewModels catch repository/serialization exceptions to render UI error states, caught exceptions are explicitly forwarded through [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt):
 
-- **Interface:** [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`recordException(throwable: Throwable)`).
-- **Production implementation:** [FirebaseCrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs the stack trace to Logcat (`Log.e("FirebaseCrashReporter", ...)`) and calls `FirebaseCrashlytics.getInstance().recordException(throwable)`.
+- **Interface:** [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
+- **Production implementation:** [FirebaseCrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs breadcrumbs/keys/errors to Logcat (`FirebaseCrashReporter` tag) and forwards them to `FirebaseCrashlytics.getInstance()`.
+- **Breadcrumbs and custom keys:**
+  - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/core/main/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
+  - ViewModels record action breadcrumbs and state keys (`home_student_count`, `student_id`, `search_query_length`, `search_result_count`) without logging student PII (names, emails, phone numbers, addresses, or passwords).
 - **ViewModel boundaries:**
   - [HomeViewModel](../app/src/main/java/com/ironclad/brute/features/home/HomeViewModel.kt)
   - [DetailScreenViewModel](../app/src/main/java/com/ironclad/brute/features/detail/DetailScreenViewModel.kt)

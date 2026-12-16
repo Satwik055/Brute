@@ -66,6 +66,9 @@ class SearchScreenViewModelTest {
         assertEquals(listOf(StudentFixtures.students.first()), state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertEquals("5", fakeCrashReporter.customKeys["search_query_length"])
+        assertEquals("1", fakeCrashReporter.customKeys["search_result_count"])
+        assertEquals(listOf("Searching students (queryLength=5)"), fakeCrashReporter.logs)
     }
 
     @Test
@@ -101,6 +104,8 @@ class SearchScreenViewModelTest {
         assertFalse(state.isLoading)
         assertTrue(state.student.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals("0", fakeCrashReporter.customKeys["search_result_count"])
+        assertTrue(fakeCrashReporter.logs.contains("Search returned no results (queryLength=7)"))
     }
 
     @Test
