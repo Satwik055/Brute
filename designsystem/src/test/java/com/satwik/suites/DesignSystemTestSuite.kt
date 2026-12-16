@@ -5,7 +5,7 @@ import org.junit.runners.Suite
 
 @RunWith(Suite::class)
 @Suite.SuiteClasses(
-    FunctionalTestSuite::class,
+    UnitTestSuite::class,
     ScreenshotTestSuite::class
 )
 class DesignSystemTestSuite

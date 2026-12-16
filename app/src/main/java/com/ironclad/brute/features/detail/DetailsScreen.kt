@@ -7,50 +7,74 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
+import com.ironclad.brute.core.analytics.AnalyticsConstants
+import com.ironclad.brute.core.analytics.AnalyticsTracker
+import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
 import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.core.main.ScreenPortal
+import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
 @Composable
 fun DetailRoute(
     modifier: Modifier = Modifier,
-    navController: NavController,
-    id:Int
-){
-    val viewModel: DetailScreenViewModel = viewModel()
+    id: Int,
+    source: String = AnalyticsConstants.SOURCE_UNKNOWN,
+    viewModel: DetailScreenViewModel = viewModel(),
+    analyticsTracker: AnalyticsTracker? = null
+) {
     val state = viewModel.detailScreenState.value
+    val context = LocalContext.current
+    val tracker = analyticsTracker ?: remember(context) { FirebaseAnalyticsTracker(context) }
+    val normalizedSource = AnalyticsConstants.normalizeProfileSource(source)
+    var hasLoggedProfileOpen by rememberSaveable(id, normalizedSource) { mutableStateOf(false) }
 
     LaunchedEffect(id) {
         viewModel.getStudentById(id)
     }
 
+    LaunchedEffect(id, state.student, state.isLoading, state.error) {
+        if (!hasLoggedProfileOpen && !state.isLoading && state.error.isEmpty() && state.student != null) {
+            hasLoggedProfileOpen = true
+            tracker.logProfileOpened(normalizedSource)
+        }
+    }
+
     DetailScreen(
         modifier = modifier,
-        navController = navController,
-        state = state
+        state = state,
+        onRetry = viewModel::retry
     )
 }
 
 @Composable
 fun DetailScreen(
     modifier: Modifier = Modifier,
-    navController: NavController,
-    state: DetailScreenState
+    state: DetailScreenState,
+    onRetry: () -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -62,17 +86,38 @@ fun DetailScreen(
                 state.isLoading ->
                     CircularProgressIndicator(
                         color = Color.White,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .testTag("detail_loading_indicator")
                     )
 
                 state.error.isNotBlank() -> {
-                    Text(text = state.error, color = Color.Red)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        modifier = Modifier.align(Alignment.Center)
+                    ) {
+                        Text(
+                            text = state.error,
+                            color = Color.Red,
+                            fontFamily = fontFamily,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center
+                        )
+                        BruteButton(
+                            text = "RETRY",
+                            onClick = onRetry,
+                            modifier = Modifier
+                                .height(50.dp)
+                                .widthIn(max = 140.dp)
+                                .testTag("detail_retry_button")
+                        )
+                    }
                 }
 
                 else -> {
                     if (state.student != null) {
                         Content(
-                            navController = navController,
                             student = state.student
                         )
                     }
@@ -83,7 +128,7 @@ fun DetailScreen(
 }
 
 @Composable
-private fun Content(navController: NavController, student: Student) {
+private fun Content(student: Student) {
 
     val name = student.studentName?.uppercase()
     val roll= student.roll
@@ -106,7 +151,9 @@ private fun Content(navController: NavController, student: Student) {
 
 
 
-    Column{
+    Column(
+        modifier = Modifier.testTag("detail_student_content")
+    ) {
         Text(text = "$name", style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(15.dp))
         Divider(thickness = Dp.Hairline, color = Color.White)
@@ -139,9 +186,6 @@ private fun Content(navController: NavController, student: Student) {
             Text(text = "Student type: $studentType", style = MaterialTheme.typography.bodySmall)
             Text(text = "Admission Date: $admissionDate", style = MaterialTheme.typography.bodySmall)
             Text(text = "Enrollment no: $enrollmentNo", style = MaterialTheme.typography.bodySmall)
-
-            Spacer(modifier = Modifier.weight(1f))
-            BruteButton(onClick = { navController.navigate(ScreenPortal) }, text = "Portal" )
         }
     }
 

@@ -6,7 +6,7 @@ The JUnit 4 suites in `com.satwik.suites` group local tests by purpose.
 
 | Suite | Responsibility |
 |---|---|
-| [FunctionalTestSuite](src/test/java/com/satwik/suites/FunctionalTestSuite.kt) | Component behavior and interactions |
+| [UnitTestSuite](src/test/java/com/satwik/suites/UnitTestSuite.kt) | Component behavior and interactions |
 | [ScreenshotTestSuite](src/test/java/com/satwik/suites/ScreenshotTestSuite.kt) | Visual regression using Roborazzi |
 
 Both suites currently register tests for BruteButton, BruteListItem, BruteSearchView and BruteSearchbar. Divider tests are not explicitly registered in these suites. See the component-level documentation under `src/test/java/com/satwik/designsystem/` for individual scenarios.
@@ -16,14 +16,14 @@ Both suites currently register tests for BruteButton, BruteListItem, BruteSearch
 From the repository root:
 
 ```sh
-./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.FunctionalTestSuite'
+./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.UnitTestSuite'
 ./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.ScreenshotTestSuite' -Proborazzi.test.verify=true
 ```
 
 To run both suites together, as CI currently does:
 
 ```sh
-./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.FunctionalTestSuite' --tests 'com.satwik.suites.ScreenshotTestSuite' -Proborazzi.test.verify=true
+./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.UnitTestSuite' --tests 'com.satwik.suites.ScreenshotTestSuite' -Proborazzi.test.verify=true
 ```
 
 A composite `DesignSystemTestSuite` is a proposed convenience for local execution; it is not present on the documented branch. If introduced, avoid running it alongside its child suites in the same invocation to prevent duplicate execution.

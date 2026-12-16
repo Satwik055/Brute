@@ -85,7 +85,7 @@ jobs:
       - name: Run design system test suites
         run: |
           ./gradlew :designsystem:testDebugUnitTest \
-            --tests "com.satwik.suites.FunctionalTestSuite" \
+            --tests "com.satwik.suites.UnitTestSuite" \
             --tests "com.satwik.suites.ScreenshotTestSuite" \
             -Proborazzi.test.verify=true
 
@@ -140,6 +140,8 @@ jobs:
       - name: Run application tests
         run: |
           ./gradlew :app:testDebugUnitTest \
+            --tests "com.ironclad.brute.suite.UnitTestSuite" \
+            --tests "com.ironclad.brute.suite.IntegrationTestSuite" \
             --tests "com.ironclad.brute.suite.ScreenshotTestSuite" \
             -Proborazzi.test.verify=true
 

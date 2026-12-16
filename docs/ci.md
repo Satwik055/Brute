@@ -57,17 +57,17 @@ Gradle is responsible for test discovery and execution. GitHub Actions is respon
 
 Command:
 
-`./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
+`./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.UnitTestSuite" --tests "com.ironclad.brute.suite.IntegrationTestSuite" --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the application's registered screenshot suite with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
+Executes the application's registered unit, integration, and screenshot suites in one CI step, with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
 
 ### Design System Tests
 
 Command:
 
-`./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.FunctionalTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true`
+`./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.UnitTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
-Executes the registered functional and screenshot suites in one CI step, with Roborazzi verification enabled. See [Design system testing](../designsystem/TESTING.md) for suite membership and local execution.
+Executes the registered unit and screenshot suites in one CI step, with Roborazzi verification enabled. See [Design system testing](../designsystem/TESTING.md) for suite membership and local execution.
 
 ### Automatic Test Discovery
 

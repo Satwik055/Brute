@@ -5,7 +5,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.navigation.NavController
+import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.components.BruteListItemDivider
 import com.ironclad.brute.core.designsystem.theme.onSurface
@@ -21,12 +23,19 @@ fun AllStudentSection(
     LazyColumn(
         modifier = modifier
             .background(color = onSurface)
+            .testTag("home_student_list")
+
     ) {
         itemsIndexed(allStudents){index, student->
             BruteListItem(
+                modifier = Modifier.testTag("home_student_${student.id}"),
                 name = student.studentName.toString().uppercase(),
                 roll = student.roll.toString(),
-                onClick = { navController.navigate(ScreenDetail(student.id))}
+                onClick = {
+                    navController.navigate(
+                        ScreenDetail(id = student.id, source = AnalyticsConstants.SOURCE_HOME)
+                    )
+                }
             )
             if (index < allStudents.lastIndex)
                 BruteListItemDivider()
