@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
@@ -117,6 +118,10 @@ class SearchRouteIntegrationTest {
         composeTestRule
             .onNodeWithText(expectedError)
             .assertIsDisplayed()
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .assertDoesNotExist()
     }
 
     @Test
@@ -179,6 +184,53 @@ class SearchRouteIntegrationTest {
 
         composeTestRule
             .onNodeWithTag("search_loading_indicator")
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun clickingRetryButton_afterFailure_displaysSearchResults() {
+        val expectedStudent = StudentFixtures.students.first()
+        val studentTag = "search_student_${expectedStudent.id}"
+        fakeRepository.exception = Exception("Network error")
+
+        composeTestRule.setContent {
+            val viewModel = remember {
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
+            }
+
+            BruteTheme {
+                SearchRoute(
+                    navController = rememberNavController(),
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
+                )
+            }
+        }
+
+        composeTestRule
+            .onNodeWithTag("search_input")
+            .performTextInput("Aarav")
+
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .assertIsDisplayed()
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .performClick()
+
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
+
+        composeTestRule
+            .onNodeWithTag(studentTag)
             .assertIsDisplayed()
     }
 }

@@ -120,4 +120,34 @@ class NetworkResilienceTest {
                 .assertIsDisplayed()
         }
     }
+
+    @Test
+    fun restoringNetwork_clickingRetryDisplaysStudentList() {
+        disableNetwork()
+
+        ActivityScenario.launch(MainActivity::class.java).use {
+            composeTestRule.waitUntil(timeoutMillis = 60_000) {
+                composeTestRule
+                    .onAllNodesWithTag("home_retry_button")
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+
+            enableNetwork()
+            waitForNetwork()
+
+            composeTestRule
+                .onNodeWithTag("home_retry_button")
+                .performClick()
+
+            composeTestRule.waitUntil(timeoutMillis = 60_000) {
+                composeTestRule
+                    .onAllNodesWithTag("home_student_list")
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+
+            composeTestRule
+                .onNodeWithTag("home_student_list")
+                .assertIsDisplayed()
+        }
+    }
 }

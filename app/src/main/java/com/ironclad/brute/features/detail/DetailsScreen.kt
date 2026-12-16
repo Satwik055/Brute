@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
+import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.data.students.domain.model.Student
@@ -63,14 +65,16 @@ fun DetailRoute(
 
     DetailScreen(
         modifier = modifier,
-        state = state
+        state = state,
+        onRetry = viewModel::retry
     )
 }
 
 @Composable
 fun DetailScreen(
     modifier: Modifier = Modifier,
-    state: DetailScreenState
+    state: DetailScreenState,
+    onRetry: () -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -88,14 +92,26 @@ fun DetailScreen(
                     )
 
                 state.error.isNotBlank() -> {
-                    Text(
-                        text = state.error,
-                        color = Color.Red,
-                        fontFamily = fontFamily,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center,
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.align(Alignment.Center)
-                    )
+                    ) {
+                        Text(
+                            text = state.error,
+                            color = Color.Red,
+                            fontFamily = fontFamily,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center
+                        )
+                        BruteButton(
+                            text = "RETRY",
+                            onClick = onRetry,
+                            modifier = Modifier
+                                .widthIn(max = 200.dp)
+                                .testTag("detail_retry_button")
+                        )
+                    }
                 }
 
                 else -> {

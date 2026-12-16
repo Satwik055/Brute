@@ -138,4 +138,16 @@ class SearchScreenScreenshotTest(
             stateName = "error",
         )
     }
+
+    @Test
+    fun searchScreen_retryableError() {
+        captureScreen(
+            searchText = "Aarav",
+            state = SearchResultState(
+                error = "No internet connection",
+                canRetry = true,
+            ),
+            stateName = "retryable_error",
+        )
+    }
 }

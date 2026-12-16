@@ -16,7 +16,7 @@ The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local J
 `ScreenshotTestSuite` currently registers:
 - [HomeScreenScreenshotTest](src/test/java/com/ironclad/brute/features/home/screenshotTests/HomeScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [HomeScreen tests](src/test/java/com/ironclad/brute/features/home/docs/README.md).
 - [DetailsScreenScreenshotTest](src/test/java/com/ironclad/brute/features/detail/screenshotTests/DetailsScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [DetailsScreen tests](src/test/java/com/ironclad/brute/features/detail/docs/README.md).
-- [SearchScreenScreenshotTest](src/test/java/com/ironclad/brute/features/search/screenshotTests/SearchScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [SearchScreen tests](src/test/java/com/ironclad/brute/features/search/docs/README.md).
+- [SearchScreenScreenshotTest](src/test/java/com/ironclad/brute/features/search/screenshotTests/SearchScreenScreenshotTest.kt) (30 parameterized screenshot tests across 6 test scenarios and 5 screen sizes). See [SearchScreen tests](src/test/java/com/ironclad/brute/features/search/docs/README.md).
 
 `UnitTestSuite` currently registers:
 - `Core`: [ErrorMapperTest](src/test/java/com/ironclad/brute/core/errors/unitTests/ErrorMapperTest.kt) (8 tests). See [ErrorMapper tests](src/test/java/com/ironclad/brute/core/errors/docs/README.md).
@@ -38,7 +38,7 @@ All local ViewModel and route tests use [FakeStudentRepository](src/test/java/co
 - See [E2E tests](src/androidTest/java/com/ironclad/brute/e2e/docs/README.md).
 
 `NetworkResilienceTestSuite` currently registers:
-- [NetworkResilienceTest](src/androidTest/java/com/ironclad/brute/resilience/NetworkResilienceTest.kt) (2 tests). See [Network resilience tests](src/androidTest/java/com/ironclad/brute/resilience/docs/README.md).
+- [NetworkResilienceTest](src/androidTest/java/com/ironclad/brute/resilience/NetworkResilienceTest.kt) (3 tests). See [Network resilience tests](src/androidTest/java/com/ironclad/brute/resilience/docs/README.md).
 
 ## Running tests
 

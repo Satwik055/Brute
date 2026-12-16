@@ -25,6 +25,11 @@ class HomeViewModel(
         getAllStudents()
     }
 
+    fun retry() {
+        if (_allStudentState.value.isLoading) return
+        getAllStudents()
+    }
+
     private fun getAllStudents(){
         viewModelScope.launch {
             _allStudentState.value = AllStudentState(isLoading = true)

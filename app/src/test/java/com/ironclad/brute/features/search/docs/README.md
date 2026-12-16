@@ -1,6 +1,6 @@
 # SearchScreen Tests
 
-**Total tests:** 41 (4 integration, 2 navigation, 2 scrolling, 8 ViewModel, 25 screenshot)
+**Total tests:** 48 (5 integration, 2 navigation, 2 scrolling, 9 ViewModel, 30 screenshot)
 
 ## 1. Functional & Unit Tests
 
@@ -11,9 +11,10 @@
 | Test | What is tested |
 |---|---|
 | `typingQuery_displaysMatchingStudentsOnSearchScreen` | Types `"Aarav"` into `search_input`, waits through the `500 ms` debounce, and verifies the matching student's uppercase name renders in `search_student_1`. |
-| `typingUnmatchedQuery_displaysNoResultFoundError` | Types `"Unknown"` into `search_input` and verifies `"No result found"` is displayed after the debounce completes. |
+| `typingUnmatchedQuery_displaysNoResultFoundError` | Types `"Unknown"` into `search_input`, verifies `"No result found"` is displayed after the debounce completes, and asserts `search_retry_button` does not exist. |
 | `searchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"`, types `"Aarav"`, and verifies the mapped fallback error message (`"Something went wrong. Please try again."`) is displayed. |
 | `searchingStudents_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository`, types `"Aarav"`, and verifies `search_loading_indicator` is displayed while searching. |
+| `clickingRetryButton_afterFailure_displaysSearchResults` | Simulates an initial failure, clears the exception, clicks `search_retry_button`, and verifies matching search results are displayed. |
 
 ### Navigation Tests
 
@@ -42,11 +43,12 @@
 | `initialState_isEmptyAndIdle` | Verifies initial `searchText` is empty and `searchResultState` starts with an empty list, `isLoading = false`, and an empty `error`. |
 | `onSearchTextChange_updatesTextAndDebouncesSearch` | Verifies `searchText` updates immediately, no repository search fires at `499 ms`, and matching results populate after the `500 ms` debounce completes. |
 | `onSearchTextChange_rapidTyping_usesLatestQuery` | Emits two queries within `300 ms` and verifies only the latest query executes once its `500 ms` debounce window completes. |
-| `onSearchTextChange_onNoResults_setsNoResultFoundError` | Verifies an empty repository result sets `error = "No result found"`, `isLoading = false`, an empty `student` list, and does not record `NoResultFound` in `FakeCrashReporter`. |
+| `onSearchTextChange_onNoResults_setsNoResultFoundError` | Verifies an empty repository result sets `error = "No result found"`, `isLoading = false`, `canRetry = false`, an empty `student` list, and does not record `NoResultFound` in `FakeCrashReporter`. |
 | `onSearchTextChange_onBlankQuery_resetsStateToEmpty` | Populates search results, passes a blank query `"   "`, and verifies `searchResultState` resets to the idle empty state. |
-| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Something went wrong. Please try again."`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
+| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Something went wrong. Please try again."`, `isLoading = false`, `canRetry = true`, an empty `student` list, and `FakeCrashReporter` records the exception. |
 | `onSearchTextChange_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Something went wrong. Please try again."` is set. |
 | `onSearchTextChange_setsLoadingStateWhileFetching` | Configures `delayMillis = 1000`, advances past the `500 ms` debounce, verifies `isLoading` is `true`, and verifies `isLoading` returns to `false` on completion. |
+| `retry_afterFailure_retriesLatestQueryWithoutDebounce` | Simulates an initial failure, clears the exception, calls `retry()`, and verifies the latest query executes immediately without waiting for the `500 ms` debounce. |
 
 ## 2. Screenshot Tests
 
@@ -58,7 +60,8 @@
 | `searchScreen_shortListSuccess` | [Baseline](../screenshotTests/golden/short_list_success/320x640.png) | [Baseline](../screenshotTests/golden/short_list_success/360x800.png) | [Baseline](../screenshotTests/golden/short_list_success/412x915.png) | [Baseline](../screenshotTests/golden/short_list_success/600x960.png) | [Baseline](../screenshotTests/golden/short_list_success/800x1280.png) | Verifies the populated results layout (`searchText = "Aarav"`, `StudentFixtures.students`) rendering `SearchResultsSection` with four `BruteListItem` rows and dividers on `onSurface`. |
 | `searchScreen_longListSuccess` | [Baseline](../screenshotTests/golden/long_list_success/320x640.png) | [Baseline](../screenshotTests/golden/long_list_success/360x800.png) | [Baseline](../screenshotTests/golden/long_list_success/412x915.png) | [Baseline](../screenshotTests/golden/long_list_success/600x960.png) | [Baseline](../screenshotTests/golden/long_list_success/800x1280.png) | Verifies the populated results layout (`searchText = "a"`, `StudentFixtures.manyStudents`) filling and overflowing the list viewport across all five screen sizes. |
 | `searchScreen_loading` | [Baseline](../screenshotTests/golden/loading/320x640.png) | [Baseline](../screenshotTests/golden/loading/360x800.png) | [Baseline](../screenshotTests/golden/loading/412x915.png) | [Baseline](../screenshotTests/golden/loading/600x960.png) | [Baseline](../screenshotTests/golden/loading/800x1280.png) | Verifies the loading state layout (`searchText = "Aarav"`, `isLoading = true`) with automatic clock advancement disabled and the progress indicator captured at `500 ms`. |
-| `searchScreen_error` | [Baseline](../screenshotTests/golden/error/320x640.png) | [Baseline](../screenshotTests/golden/error/360x800.png) | [Baseline](../screenshotTests/golden/error/412x915.png) | [Baseline](../screenshotTests/golden/error/600x960.png) | [Baseline](../screenshotTests/golden/error/800x1280.png) | Verifies the error/no-results state (`searchText = "Unknown"`, `error = "No result found"`) rendering centered red text in the results container. |
+| `searchScreen_error` | [Baseline](../screenshotTests/golden/error/320x640.png) | [Baseline](../screenshotTests/golden/error/360x800.png) | [Baseline](../screenshotTests/golden/error/412x915.png) | [Baseline](../screenshotTests/golden/error/600x960.png) | [Baseline](../screenshotTests/golden/error/800x1280.png) | Verifies the error/no-results state (`searchText = "Unknown"`, `error = "No result found"`, `canRetry = false`) rendering centered red text in the results container without a `RETRY` button. |
+| `searchScreen_retryableError` | [Baseline](../screenshotTests/golden/retryable_error/320x640.png) | [Baseline](../screenshotTests/golden/retryable_error/360x800.png) | [Baseline](../screenshotTests/golden/retryable_error/412x915.png) | [Baseline](../screenshotTests/golden/retryable_error/600x960.png) | [Baseline](../screenshotTests/golden/retryable_error/800x1280.png) | Verifies the retryable error state (`searchText = "Aarav"`, `error = "No internet connection"`, `canRetry = true`) rendering centered red text above the `RETRY` button. |
 
 ### Common visual expectations
 

@@ -95,6 +95,25 @@ class HomeViewModelTest {
         advanceUntilIdle()
     }
 
+    @Test
+    fun retry_afterFailure_fetchesStudentsAndClearsError() = runTest {
+        fakeRepository.exception = Exception("Network error")
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
+        advanceUntilIdle()
+        assertFalse(viewModel.allStudentState.value.error.isEmpty())
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        viewModel.retry()
+        advanceUntilIdle()
+
+        val state = viewModel.allStudentState.value
+        assertEquals(StudentFixtures.students, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
+    }
+
     @After
     fun tearDown() {
         Dispatchers.resetMain()

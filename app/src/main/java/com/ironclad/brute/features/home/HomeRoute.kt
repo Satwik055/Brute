@@ -1,6 +1,7 @@
 package com.ironclad.brute.features.home
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchbar
 import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.core.main.ScreenDetail
@@ -39,7 +42,8 @@ fun HomeRoute(
     HomeScreen(
         modifier = modifier,
         navController = navController,
-        state = state
+        state = state,
+        onRetry = homeViewModel::retry
     )
 }
 
@@ -48,7 +52,8 @@ fun HomeRoute(
 fun HomeScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    state: AllStudentState
+    state: AllStudentState,
+    onRetry: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -103,14 +108,26 @@ fun HomeScreen(
                         .weight(1f),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = state.error,
-                        color = Color.Red,
-                        fontFamily = fontFamily,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.testTag("home_error_message")
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Text(
+                            text = state.error,
+                            color = Color.Red,
+                            fontFamily = fontFamily,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.testTag("home_error_message")
+                        )
+                        BruteButton(
+                            text = "RETRY",
+                            onClick = onRetry,
+                            modifier = Modifier
+                                .widthIn(max = 200.dp)
+                                .testTag("home_retry_button")
+                        )
+                    }
                 }
             }
 

@@ -20,7 +20,16 @@ class DetailScreenViewModel(
     private val _detailScreenState = mutableStateOf(DetailScreenState())
     val detailScreenState:State<DetailScreenState> = _detailScreenState
 
+    private var lastStudentId: Int? = null
+
+    fun retry() {
+        val studentId = lastStudentId ?: return
+        if (_detailScreenState.value.isLoading) return
+        getStudentById(studentId)
+    }
+
     fun getStudentById(id:Int){
+        lastStudentId = id
         viewModelScope.launch {
 
             _detailScreenState.value = DetailScreenState(isLoading = true)

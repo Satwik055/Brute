@@ -96,6 +96,27 @@ class DetailScreenViewModelTest {
         advanceUntilIdle()
     }
 
+    @Test
+    fun retry_afterFailure_fetchesStudentAndClearsError() = runTest {
+        val expectedStudent = StudentFixtures.normalDetailStudent
+        fakeRepository.exception = Exception("Network error")
+
+        viewModel.getStudentById(expectedStudent.id)
+        advanceUntilIdle()
+        assertFalse(viewModel.detailScreenState.value.error.isEmpty())
+
+        fakeRepository.exception = null
+        fakeRepository.students = listOf(expectedStudent)
+
+        viewModel.retry()
+        advanceUntilIdle()
+
+        val state = viewModel.detailScreenState.value
+        assertEquals(expectedStudent, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
+    }
+
     @After
     fun tearDown() {
         Dispatchers.resetMain()

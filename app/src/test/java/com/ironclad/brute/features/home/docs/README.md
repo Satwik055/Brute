@@ -1,6 +1,6 @@
 # HomeScreen Tests
 
-**Total tests:** 36 (3 integration, 3 navigation, 2 scrolling, 3 ViewModel, 25 screenshot)
+**Total tests:** 38 (4 integration, 3 navigation, 2 scrolling, 4 ViewModel, 25 screenshot)
 
 ## 1. Functional & Unit Tests
 
@@ -13,6 +13,7 @@
 | `fetchingStudents_displaysStudentsOnHomeScreen` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies the first student's uppercase name renders in `home_student_1`. |
 | `fetchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the mapped fallback error message (`"Something went wrong. Please try again."`) is displayed. |
 | `fetchingStudents_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository` and verifies `home_loading_indicator` is displayed while loading. |
+| `clickingRetryButton_afterFailure_displaysStudents` | Simulates an initial failure, clears the exception, clicks `home_retry_button`, and verifies the student list is displayed. |
 
 ### Navigation Tests
 
@@ -42,6 +43,7 @@
 | `fetchStudents_onSuccess_updatesStudentList` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies `allStudentState` holds the list with `isLoading = false`, an empty `error`, and no recorded exceptions in `FakeCrashReporter`. |
 | `fetchStudents_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `allStudentState` exposes `error = "Something went wrong. Please try again."`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
 | `fetchStudents_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `allStudentState.value.isLoading` is `true` before completion. |
+| `retry_afterFailure_fetchesStudentsAndClearsError` | Simulates an initial failure, clears the exception, calls `retry()`, and verifies `allStudentState` updates with students and clears `error`. |
 
 ## 2. Screenshot Tests
 
@@ -53,7 +55,7 @@
 | `homeScreen_longListSuccess` | [Baseline](../screenshotTests/golden/long_list_success/320x640.png) | [Baseline](../screenshotTests/golden/long_list_success/360x800.png) | [Baseline](../screenshotTests/golden/long_list_success/412x915.png) | [Baseline](../screenshotTests/golden/long_list_success/600x960.png) | [Baseline](../screenshotTests/golden/long_list_success/800x1280.png) | Verifies the populated `HomeScreen` layout with `StudentFixtures.manyStudents` (24 entries), filling and overflowing the list viewport across all five screen sizes. |
 | `homeScreen_loading` | [Baseline](../screenshotTests/golden/loading/320x640.png) | [Baseline](../screenshotTests/golden/loading/360x800.png) | [Baseline](../screenshotTests/golden/loading/412x915.png) | [Baseline](../screenshotTests/golden/loading/600x960.png) | [Baseline](../screenshotTests/golden/loading/800x1280.png) | Verifies the loading state layout (`isLoading = true`) with automatic clock advancement disabled and the progress indicator captured at `500 ms`. |
 | `homeScreen_empty` | [Baseline](../screenshotTests/golden/empty/320x640.png) | [Baseline](../screenshotTests/golden/empty/360x800.png) | [Baseline](../screenshotTests/golden/empty/412x915.png) | [Baseline](../screenshotTests/golden/empty/600x960.png) | [Baseline](../screenshotTests/golden/empty/800x1280.png) | Verifies the empty state fallback (`student = emptyList()`) rendering the `"No students found"` message below the header and search bar. |
-| `homeScreen_error` | [Baseline](../screenshotTests/golden/error/320x640.png) | [Baseline](../screenshotTests/golden/error/360x800.png) | [Baseline](../screenshotTests/golden/error/412x915.png) | [Baseline](../screenshotTests/golden/error/600x960.png) | [Baseline](../screenshotTests/golden/error/800x1280.png) | Verifies the error state (`error = "Failed to load students"`) rendering the error message below the header and search bar. |
+| `homeScreen_error` | [Baseline](../screenshotTests/golden/error/320x640.png) | [Baseline](../screenshotTests/golden/error/360x800.png) | [Baseline](../screenshotTests/golden/error/412x915.png) | [Baseline](../screenshotTests/golden/error/600x960.png) | [Baseline](../screenshotTests/golden/error/800x1280.png) | Verifies the error state (`error = "Failed to load students"`) rendering the error message and `RETRY` button below the header and search bar. |
 
 ### Common visual expectations
 

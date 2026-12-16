@@ -102,6 +102,7 @@ class SearchScreenViewModelTest {
         val state = viewModel.searchResultState.value
         assertEquals("No result found", state.error)
         assertFalse(state.isLoading)
+        assertFalse(state.canRetry)
         assertTrue(state.student.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
         assertEquals("0", fakeCrashReporter.customKeys["search_result_count"])
@@ -137,6 +138,7 @@ class SearchScreenViewModelTest {
         val state = viewModel.searchResultState.value
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
+        assertTrue(state.canRetry)
         assertTrue(state.student.isEmpty())
         assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
@@ -167,6 +169,26 @@ class SearchScreenViewModelTest {
 
         advanceUntilIdle()
         assertFalse(viewModel.searchResultState.value.isLoading)
+    }
+
+    @Test
+    fun retry_afterFailure_retriesLatestQueryWithoutDebounce() = runTest(testDispatcher) {
+        fakeRepository.exception = Exception("Network error")
+        viewModel.onSearchTextChange("Aarav")
+        advanceUntilIdle()
+        assertTrue(viewModel.searchResultState.value.canRetry)
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        viewModel.retry()
+        runCurrent()
+
+        val state = viewModel.searchResultState.value
+        assertEquals(listOf(StudentFixtures.students.first()), state.student)
+        assertFalse(state.isLoading)
+        assertFalse(state.canRetry)
+        assertTrue(state.error.isEmpty())
     }
 
     @After

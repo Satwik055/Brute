@@ -1,6 +1,6 @@
 # Network Resilience Instrumented Tests
 
-**Total tests:** 2 (2 instrumented resilience)
+**Total tests:** 3 (3 instrumented resilience)
 
 ## 1. Functional Tests
 
@@ -10,6 +10,7 @@
 |---|---|
 | `launchingOffline_displaysError` | Disables Wi-Fi and mobile data, launches `MainActivity`, waits up to `60_000 ms` for `home_error_message`, verifies the error is displayed, and asserts `home_loading_indicator` does not exist. |
 | `restoringNetwork_relaunchDisplaysStudentList` | Launches `MainActivity` offline and verifies `home_error_message`, closes the activity, re-enables Wi-Fi and mobile data, waits up to `30_000 ms` via `waitForNetwork()` for TCP socket reachability on `Constants.STUDENT_SERVICE_BASE_URL`, relaunches `MainActivity`, and verifies `home_student_list` displays. |
+| `restoringNetwork_clickingRetryDisplaysStudentList` | Launches `MainActivity` offline, waits for `home_retry_button`, re-enables Wi-Fi and mobile data, waits for `waitForNetwork()`, clicks `home_retry_button` without relaunching `MainActivity`, and verifies `home_student_list` displays. |
 
 ## 2. Test Environment
 

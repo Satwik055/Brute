@@ -1,10 +1,12 @@
 package com.ironclad.brute.features.search
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import androidx.navigation.NavController
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
+import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchView
 import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.fontFamily
@@ -58,7 +61,8 @@ fun SearchRoute(
         navController = navController,
         state = state,
         searchText = searchText,
-        onSearchTextChange = viewModel::onSearchTextChange
+        onSearchTextChange = viewModel::onSearchTextChange,
+        onRetry = viewModel::retry
     )
 }
 
@@ -69,6 +73,7 @@ fun SearchScreen(
     state: SearchResultState,
     searchText: String,
     onSearchTextChange: (String) -> Unit,
+    onRetry: () -> Unit = {},
     autoFocus: Boolean = true
 ) {
     Box(
@@ -93,16 +98,30 @@ fun SearchScreen(
                             .testTag("search_loading_indicator")
                     )
 
-                    state.error.isNotEmpty() -> Text(
-                        text = state.error,
-                        color = Color.Red,
-                        fontFamily = fontFamily,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center,
+                    state.error.isNotEmpty() -> Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier
                             .align(Alignment.Center)
                             .padding(horizontal = 16.dp)
-                    )
+                    ) {
+                        Text(
+                            text = state.error,
+                            color = Color.Red,
+                            fontFamily = fontFamily,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center
+                        )
+                        if (state.canRetry) {
+                            BruteButton(
+                                text = "RETRY",
+                                onClick = onRetry,
+                                modifier = Modifier
+                                    .widthIn(max = 200.dp)
+                                    .testTag("search_retry_button")
+                            )
+                        }
+                    }
 
                     state.student.isNotEmpty() -> SearchResultsSection(
                         searchResult = state.student,
