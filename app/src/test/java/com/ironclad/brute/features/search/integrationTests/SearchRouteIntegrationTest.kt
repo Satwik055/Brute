@@ -6,11 +6,14 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.features.search.SearchRoute
 import com.ironclad.brute.features.search.SearchScreenViewModel
+import com.ironclad.brute.support.fake.FakeAnalyticsTracker
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.support.fixture.StudentFixtures
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +39,7 @@ class SearchRouteIntegrationTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeRepository: FakeStudentRepository
+    private val fakeAnalyticsTracker = FakeAnalyticsTracker()
 
     @Before
     fun setup() {
@@ -56,13 +60,14 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -90,13 +95,14 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -112,22 +118,27 @@ class SearchRouteIntegrationTest {
         composeTestRule
             .onNodeWithText(expectedError)
             .assertIsDisplayed()
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .assertDoesNotExist()
     }
 
     @Test
     fun searchingStudents_onFailure_displaysError() {
-        val errorMessage = "Network error"
-        fakeRepository.exception = Exception(errorMessage)
+        val errorMessage = "Something went wrong. Please try again."
+        fakeRepository.exception = Exception("Network error")
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -151,13 +162,14 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -172,6 +184,53 @@ class SearchRouteIntegrationTest {
 
         composeTestRule
             .onNodeWithTag("search_loading_indicator")
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun clickingRetryButton_afterFailure_displaysSearchResults() {
+        val expectedStudent = StudentFixtures.students.first()
+        val studentTag = "search_student_${expectedStudent.id}"
+        fakeRepository.exception = Exception("Network error")
+
+        composeTestRule.setContent {
+            val viewModel = remember {
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
+            }
+
+            BruteTheme {
+                SearchRoute(
+                    navController = rememberNavController(),
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
+                )
+            }
+        }
+
+        composeTestRule
+            .onNodeWithTag("search_input")
+            .performTextInput("Aarav")
+
+        testDispatcher.scheduler.advanceTimeBy(500)
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .assertIsDisplayed()
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        composeTestRule
+            .onNodeWithTag("search_retry_button")
+            .performClick()
+
+        testDispatcher.scheduler.advanceUntilIdle()
+        composeTestRule.waitForIdle()
+
+        composeTestRule
+            .onNodeWithTag(studentTag)
             .assertIsDisplayed()
     }
 }

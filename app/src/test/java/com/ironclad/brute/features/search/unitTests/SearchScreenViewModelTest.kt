@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.search.unitTests
 
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.search.SearchScreenViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -25,13 +26,15 @@ class SearchScreenViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var fakeCrashReporter: FakeCrashReporter
     private lateinit var viewModel: SearchScreenViewModel
 
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
-        viewModel = SearchScreenViewModel(fakeRepository)
+        fakeCrashReporter = FakeCrashReporter()
+        viewModel = SearchScreenViewModel(fakeRepository, fakeCrashReporter)
     }
 
     @Test
@@ -63,6 +66,9 @@ class SearchScreenViewModelTest {
         assertEquals(listOf(StudentFixtures.students.first()), state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertEquals("5", fakeCrashReporter.customKeys["search_query_length"])
+        assertEquals("1", fakeCrashReporter.customKeys["search_result_count"])
+        assertEquals(listOf("Searching students (queryLength=5)"), fakeCrashReporter.logs)
     }
 
     @Test
@@ -96,7 +102,11 @@ class SearchScreenViewModelTest {
         val state = viewModel.searchResultState.value
         assertEquals("No result found", state.error)
         assertFalse(state.isLoading)
+        assertFalse(state.canRetry)
         assertTrue(state.student.isEmpty())
+        assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals("0", fakeCrashReporter.customKeys["search_result_count"])
+        assertTrue(fakeCrashReporter.logs.contains("Search returned no results (queryLength=7)"))
     }
 
     @Test
@@ -118,8 +128,9 @@ class SearchScreenViewModelTest {
 
     @Test
     fun onSearchTextChange_onFailure_updatesErrorState() = runTest(testDispatcher) {
-        val expectedError = "Network error"
-        fakeRepository.exception = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
+        fakeRepository.exception = expectedException
 
         viewModel.onSearchTextChange("Aarav")
         advanceUntilIdle()
@@ -127,7 +138,9 @@ class SearchScreenViewModelTest {
         val state = viewModel.searchResultState.value
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
+        assertTrue(state.canRetry)
         assertTrue(state.student.isEmpty())
+        assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
     @Test
@@ -138,7 +151,7 @@ class SearchScreenViewModelTest {
         advanceUntilIdle()
 
         val state = viewModel.searchResultState.value
-        assertEquals("An unknown error occurred", state.error)
+        assertEquals("Something went wrong. Please try again.", state.error)
         assertFalse(state.isLoading)
         assertTrue(state.student.isEmpty())
     }
@@ -156,6 +169,26 @@ class SearchScreenViewModelTest {
 
         advanceUntilIdle()
         assertFalse(viewModel.searchResultState.value.isLoading)
+    }
+
+    @Test
+    fun retry_afterFailure_retriesLatestQueryWithoutDebounce() = runTest(testDispatcher) {
+        fakeRepository.exception = Exception("Network error")
+        viewModel.onSearchTextChange("Aarav")
+        advanceUntilIdle()
+        assertTrue(viewModel.searchResultState.value.canRetry)
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        viewModel.retry()
+        runCurrent()
+
+        val state = viewModel.searchResultState.value
+        assertEquals(listOf(StudentFixtures.students.first()), state.student)
+        assertFalse(state.isLoading)
+        assertFalse(state.canRetry)
+        assertTrue(state.error.isEmpty())
     }
 
     @After

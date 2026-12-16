@@ -16,9 +16,10 @@ The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local J
 `ScreenshotTestSuite` currently registers:
 - [HomeScreenScreenshotTest](src/test/java/com/ironclad/brute/features/home/screenshotTests/HomeScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [HomeScreen tests](src/test/java/com/ironclad/brute/features/home/docs/README.md).
 - [DetailsScreenScreenshotTest](src/test/java/com/ironclad/brute/features/detail/screenshotTests/DetailsScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [DetailsScreen tests](src/test/java/com/ironclad/brute/features/detail/docs/README.md).
-- [SearchScreenScreenshotTest](src/test/java/com/ironclad/brute/features/search/screenshotTests/SearchScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [SearchScreen tests](src/test/java/com/ironclad/brute/features/search/docs/README.md).
+- [SearchScreenScreenshotTest](src/test/java/com/ironclad/brute/features/search/screenshotTests/SearchScreenScreenshotTest.kt) (30 parameterized screenshot tests across 6 test scenarios and 5 screen sizes). See [SearchScreen tests](src/test/java/com/ironclad/brute/features/search/docs/README.md).
 
 `UnitTestSuite` currently registers:
+- `Core`: [ErrorMapperTest](src/test/java/com/ironclad/brute/core/errors/unitTests/ErrorMapperTest.kt) (8 tests). See [ErrorMapper tests](src/test/java/com/ironclad/brute/core/errors/docs/README.md).
 - `HomeScreen`: [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/unitTests/HomeViewModelTest.kt).
 - `DetailsScreen`: [DetailScreenViewModelTest](src/test/java/com/ironclad/brute/features/detail/unitTests/DetailScreenViewModelTest.kt).
 - `SearchScreen`: [SearchScreenViewModelTest](src/test/java/com/ironclad/brute/features/search/unitTests/SearchScreenViewModelTest.kt).
@@ -29,7 +30,7 @@ The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local J
 - `SearchScreen`: [SearchRouteIntegrationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchRouteIntegrationTest.kt), [SearchScreenNavigationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenNavigationTest.kt), [SearchScreenScrollingTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenScrollingTest.kt).
 - `Data`: [StudentRepositoryIntegrationTest](src/test/java/com/ironclad/brute/data/docs/integrationTest/StudentRepositoryIntegrationTest.kt) (4 `MockWebServer` tests using [JsonFixtureLoader](src/test/java/com/ironclad/brute/support/fixture/JsonFixtureLoader.kt) and JSON fixtures under `src/test/resources/fixtures/students/`). See [StudentRepository tests](src/test/java/com/ironclad/brute/data/docs/README.md).
 
-All local ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt).
+All local ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt), [FakeCrashReporter](src/test/java/com/ironclad/brute/support/fake/FakeCrashReporter.kt), and [FakeAnalyticsTracker](src/test/java/com/ironclad/brute/support/fake/FakeAnalyticsTracker.kt).
 
 `E2ETestSuite` currently registers:
 - `HomeScreen`: [HomeScreenE2ETest](src/androidTest/java/com/ironclad/brute/e2e/HomeScreenE2ETest.kt) (2 tests).
@@ -37,7 +38,7 @@ All local ViewModel and route tests use [FakeStudentRepository](src/test/java/co
 - See [E2E tests](src/androidTest/java/com/ironclad/brute/e2e/docs/README.md).
 
 `NetworkResilienceTestSuite` currently registers:
-- [NetworkResilienceTest](src/androidTest/java/com/ironclad/brute/resilience/NetworkResilienceTest.kt) (2 tests). See [Network resilience tests](src/androidTest/java/com/ironclad/brute/resilience/docs/README.md).
+- [NetworkResilienceTest](src/androidTest/java/com/ironclad/brute/resilience/NetworkResilienceTest.kt) (3 tests). See [Network resilience tests](src/androidTest/java/com/ironclad/brute/resilience/docs/README.md).
 
 ## Running tests
 

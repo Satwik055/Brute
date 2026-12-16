@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.home.unitTests
 
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -24,11 +25,13 @@ class HomeViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var fakeCrashReporter: FakeCrashReporter
 
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
+        fakeCrashReporter = FakeCrashReporter()
     }
 
     @Test
@@ -39,7 +42,7 @@ class HomeViewModelTest {
         fakeRepository.students = expectedStudents
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         advanceUntilIdle()
 
         // Assert
@@ -48,17 +51,21 @@ class HomeViewModelTest {
         assertEquals(expectedStudents, state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals(listOf("Fetching all students"), fakeCrashReporter.logs)
+        assertEquals(expectedStudents.size.toString(), fakeCrashReporter.customKeys["home_student_count"])
     }
 
     @Test
     fun fetchStudents_onFailure_updatesErrorState() = runTest {
 
         // Arrange
-        val expectedError = "Network error"
-        fakeRepository.exception = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
+        fakeRepository.exception = expectedException
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         advanceUntilIdle()
 
         // Assert
@@ -67,6 +74,7 @@ class HomeViewModelTest {
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
         assertTrue(state.student.isEmpty())
+        assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
 
@@ -77,7 +85,7 @@ class HomeViewModelTest {
         fakeRepository.delayMillis = 1000
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         runCurrent()
 
         // Assert
@@ -85,6 +93,25 @@ class HomeViewModelTest {
 
         // Complete pending coroutine work
         advanceUntilIdle()
+    }
+
+    @Test
+    fun retry_afterFailure_fetchesStudentsAndClearsError() = runTest {
+        fakeRepository.exception = Exception("Network error")
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
+        advanceUntilIdle()
+        assertFalse(viewModel.allStudentState.value.error.isEmpty())
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        viewModel.retry()
+        advanceUntilIdle()
+
+        val state = viewModel.allStudentState.value
+        assertEquals(StudentFixtures.students, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
     }
 
     @After

@@ -6,8 +6,10 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.home.HomeViewModel
@@ -46,7 +48,7 @@ class HomeRouteIntegrationTest {
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -77,13 +79,13 @@ class HomeRouteIntegrationTest {
     fun fetchingStudents_onFailure_displaysError() {
 
         // Arrange
-        val errorMessage = "Network error"
-        fakeRepository.exception = Exception(errorMessage)
+        val errorMessage = "Something went wrong. Please try again."
+        fakeRepository.exception = Exception("Network error")
 
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -116,7 +118,7 @@ class HomeRouteIntegrationTest {
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -130,6 +132,51 @@ class HomeRouteIntegrationTest {
         // Assert
         composeTestRule
             .onNodeWithTag("home_loading_indicator")
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun clickingRetryButton_afterFailure_displaysStudents() {
+        fakeRepository.exception = Exception("Network error")
+        val expectedStudent = StudentFixtures.students.first()
+        val studentTag = "home_student_${expectedStudent.id}"
+
+        composeTestRule.setContent {
+            val viewModel = androidx.compose.runtime.remember {
+                HomeViewModel(fakeRepository, FakeCrashReporter())
+            }
+
+            BruteTheme {
+                HomeRoute(
+                    navController = rememberNavController(),
+                    homeViewModel = viewModel
+                )
+            }
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(hasTestTag("home_retry_button"))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        fakeRepository.exception = null
+        fakeRepository.students = StudentFixtures.students
+
+        composeTestRule
+            .onNodeWithTag("home_retry_button")
+            .performClick()
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(hasTestTag(studentTag))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        composeTestRule
+            .onNodeWithTag(studentTag)
             .assertIsDisplayed()
     }
 }

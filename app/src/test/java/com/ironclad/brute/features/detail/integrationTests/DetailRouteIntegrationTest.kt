@@ -2,11 +2,15 @@ package com.ironclad.brute.features.detail.integrationTests
 
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeAnalyticsTracker
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.detail.DetailScreenViewModel
@@ -26,6 +30,7 @@ class DetailRouteIntegrationTest {
     val composeTestRule = createComposeRule()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private val fakeAnalyticsTracker = FakeAnalyticsTracker()
 
     @Before
     fun setup() {
@@ -40,13 +45,14 @@ class DetailRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 DetailRoute(
                     id = expectedStudent.id,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -69,18 +75,19 @@ class DetailRouteIntegrationTest {
 
     @Test
     fun fetchingStudent_onFailure_displaysError() {
-        val errorMessage = "Network error"
-        fakeRepository.exception = Exception(errorMessage)
+        val errorMessage = "Something went wrong. Please try again."
+        fakeRepository.exception = Exception("Network error")
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 DetailRoute(
                     id = 1,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -103,19 +110,66 @@ class DetailRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
                 DetailRoute(
                     id = 1,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
 
         composeTestRule
             .onNodeWithTag("detail_loading_indicator")
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun clickingRetryButton_afterFailure_displaysStudentDetails() {
+        val expectedStudent = StudentFixtures.normalDetailStudent
+        val expectedName = expectedStudent.studentName.orEmpty().uppercase()
+        fakeRepository.exception = Exception("Network error")
+
+        composeTestRule.setContent {
+            val viewModel = remember {
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
+            }
+
+            BruteTheme {
+                DetailRoute(
+                    id = expectedStudent.id,
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
+                )
+            }
+        }
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(hasTestTag("detail_retry_button"))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        fakeRepository.exception = null
+        fakeRepository.students = listOf(expectedStudent)
+
+        composeTestRule
+            .onNodeWithTag("detail_retry_button")
+            .performClick()
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule
+                .onAllNodes(hasText(expectedName))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        composeTestRule
+            .onNodeWithText(expectedName)
             .assertIsDisplayed()
     }
 }

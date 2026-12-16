@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.detail.unitTests
 
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailScreenViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -25,13 +26,15 @@ class DetailScreenViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var fakeCrashReporter: FakeCrashReporter
     private lateinit var viewModel: DetailScreenViewModel
 
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
-        viewModel = DetailScreenViewModel(fakeRepository)
+        fakeCrashReporter = FakeCrashReporter()
+        viewModel = DetailScreenViewModel(fakeRepository, fakeCrashReporter)
     }
 
     @Test
@@ -46,12 +49,16 @@ class DetailScreenViewModelTest {
         assertEquals(expectedStudent, state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
+        assertEquals(listOf("Fetching student detail (id=${expectedStudent.id})"), fakeCrashReporter.logs)
+        assertEquals(expectedStudent.id.toString(), fakeCrashReporter.customKeys["student_id"])
     }
 
     @Test
     fun getStudentById_onFailure_updatesErrorState() = runTest {
-        val expectedError = "Network error"
-        fakeRepository.exception = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
+        fakeRepository.exception = expectedException
 
         viewModel.getStudentById(1)
         advanceUntilIdle()
@@ -60,6 +67,7 @@ class DetailScreenViewModelTest {
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
         assertNull(state.student)
+        assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
     @Test
@@ -70,7 +78,7 @@ class DetailScreenViewModelTest {
         advanceUntilIdle()
 
         val state = viewModel.detailScreenState.value
-        assertEquals("Failed to load student details", state.error)
+        assertEquals("Something went wrong. Please try again.", state.error)
         assertFalse(state.isLoading)
         assertNull(state.student)
     }
@@ -86,6 +94,27 @@ class DetailScreenViewModelTest {
         assertTrue(viewModel.detailScreenState.value.isLoading)
 
         advanceUntilIdle()
+    }
+
+    @Test
+    fun retry_afterFailure_fetchesStudentAndClearsError() = runTest {
+        val expectedStudent = StudentFixtures.normalDetailStudent
+        fakeRepository.exception = Exception("Network error")
+
+        viewModel.getStudentById(expectedStudent.id)
+        advanceUntilIdle()
+        assertFalse(viewModel.detailScreenState.value.error.isEmpty())
+
+        fakeRepository.exception = null
+        fakeRepository.students = listOf(expectedStudent)
+
+        viewModel.retry()
+        advanceUntilIdle()
+
+        val state = viewModel.detailScreenState.value
+        assertEquals(expectedStudent, state.student)
+        assertFalse(state.isLoading)
+        assertTrue(state.error.isEmpty())
     }
 
     @After
