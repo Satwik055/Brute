@@ -11,7 +11,7 @@
 | Test | What is tested |
 |---|---|
 | `fetchingStudent_displaysStudentDetailsOnScreen` | Verifies `DetailRoute` triggers `getStudentById(id)` via `LaunchedEffect` and renders the student's uppercase name and roll number. |
-| `fetchingStudent_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the error message is displayed. |
+| `fetchingStudent_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the mapped fallback error message (`"Something went wrong. Please try again."`) is displayed. |
 | `fetchingStudent_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository` and verifies `detail_loading_indicator` is displayed while loading. |
 
 ### ViewModel Tests
@@ -21,8 +21,8 @@
 | Test | What is tested |
 |---|---|
 | `getStudentById_onSuccess_updatesStudentState` | Populates `FakeStudentRepository` with `StudentFixtures.normalDetailStudent`, calls `getStudentById`, and verifies `student` matches with `isLoading = false`, an empty `error`, and no recorded exceptions in `FakeCrashReporter`. |
-| `getStudentById_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error == "Network error"`, `isLoading = false`, `student == null`, and `FakeCrashReporter` records the exception. |
-| `getStudentById_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Failed to load student details"` is set. |
+| `getStudentById_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error == "Something went wrong. Please try again."`, `isLoading = false`, `student == null`, and `FakeCrashReporter` records the exception. |
+| `getStudentById_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Something went wrong. Please try again."` is set. |
 | `getStudentById_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `isLoading` is `true` before completion. |
 
 ## 2. Screenshot Tests

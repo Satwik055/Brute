@@ -19,6 +19,7 @@ The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local J
 - [SearchScreenScreenshotTest](src/test/java/com/ironclad/brute/features/search/screenshotTests/SearchScreenScreenshotTest.kt) (25 parameterized screenshot tests across 5 test scenarios and 5 screen sizes). See [SearchScreen tests](src/test/java/com/ironclad/brute/features/search/docs/README.md).
 
 `UnitTestSuite` currently registers:
+- `Core`: [ErrorMapperTest](src/test/java/com/ironclad/brute/core/errors/unitTests/ErrorMapperTest.kt) (8 tests). See [ErrorMapper tests](src/test/java/com/ironclad/brute/core/errors/docs/README.md).
 - `HomeScreen`: [HomeViewModelTest](src/test/java/com/ironclad/brute/features/home/unitTests/HomeViewModelTest.kt).
 - `DetailsScreen`: [DetailScreenViewModelTest](src/test/java/com/ironclad/brute/features/detail/unitTests/DetailScreenViewModelTest.kt).
 - `SearchScreen`: [SearchScreenViewModelTest](src/test/java/com/ironclad/brute/features/search/unitTests/SearchScreenViewModelTest.kt).

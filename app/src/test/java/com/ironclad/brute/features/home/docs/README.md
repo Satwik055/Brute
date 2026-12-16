@@ -11,7 +11,7 @@
 | Test | What is tested |
 |---|---|
 | `fetchingStudents_displaysStudentsOnHomeScreen` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies the first student's uppercase name renders in `home_student_1`. |
-| `fetchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the error message is displayed. |
+| `fetchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies the mapped fallback error message (`"Something went wrong. Please try again."`) is displayed. |
 | `fetchingStudents_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository` and verifies `home_loading_indicator` is displayed while loading. |
 
 ### Navigation Tests
@@ -40,7 +40,7 @@
 | Test | What is tested |
 |---|---|
 | `fetchStudents_onSuccess_updatesStudentList` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies `allStudentState` holds the list with `isLoading = false`, an empty `error`, and no recorded exceptions in `FakeCrashReporter`. |
-| `fetchStudents_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `allStudentState` exposes `error = "Network error"`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
+| `fetchStudents_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `allStudentState` exposes `error = "Something went wrong. Please try again."`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
 | `fetchStudents_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `allStudentState.value.isLoading` is `true` before completion. |
 
 ## 2. Screenshot Tests

@@ -121,8 +121,8 @@ class SearchRouteIntegrationTest {
 
     @Test
     fun searchingStudents_onFailure_displaysError() {
-        val errorMessage = "Network error"
-        fakeRepository.exception = Exception(errorMessage)
+        val errorMessage = "Something went wrong. Please try again."
+        fakeRepository.exception = Exception("Network error")
 
         composeTestRule.setContent {
             val viewModel = remember {

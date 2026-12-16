@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.errors.toUserFriendlyMessage
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
@@ -34,7 +35,7 @@ class DetailScreenViewModel(
             }
             catch (e:Exception){
                 crashReporter.recordException(e)
-                _detailScreenState.value = DetailScreenState(error = e.message ?: "Failed to load student details")
+                _detailScreenState.value = DetailScreenState(error = e.toUserFriendlyMessage())
             }
         }
     }

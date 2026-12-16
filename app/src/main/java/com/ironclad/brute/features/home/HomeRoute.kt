@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -105,8 +106,10 @@ fun HomeScreen(
                     Text(
                         text = state.error,
                         color = Color.Red,
+                        fontFamily = fontFamily,
+                        fontSize = 14.sp,
+                        textAlign = TextAlign.Center,
                         modifier = Modifier.testTag("home_error_message")
-
                     )
                 }
             }

@@ -78,8 +78,8 @@ class HomeRouteIntegrationTest {
     fun fetchingStudents_onFailure_displaysError() {
 
         // Arrange
-        val errorMessage = "Network error"
-        fakeRepository.exception = Exception(errorMessage)
+        val errorMessage = "Something went wrong. Please try again."
+        fakeRepository.exception = Exception("Network error")
 
         // Act
         composeTestRule.setContent {

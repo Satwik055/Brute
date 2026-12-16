@@ -127,8 +127,8 @@ class SearchScreenViewModelTest {
 
     @Test
     fun onSearchTextChange_onFailure_updatesErrorState() = runTest(testDispatcher) {
-        val expectedError = "Network error"
-        val expectedException = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
         fakeRepository.exception = expectedException
 
         viewModel.onSearchTextChange("Aarav")
@@ -149,7 +149,7 @@ class SearchScreenViewModelTest {
         advanceUntilIdle()
 
         val state = viewModel.searchResultState.value
-        assertEquals("An unknown error occurred", state.error)
+        assertEquals("Something went wrong. Please try again.", state.error)
         assertFalse(state.isLoading)
         assertTrue(state.student.isEmpty())
     }

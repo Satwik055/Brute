@@ -3,6 +3,7 @@ package com.ironclad.brute.features.search
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.errors.toUserFriendlyMessage
 import com.ironclad.brute.core.exceptions.NoResultFound
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
@@ -81,7 +82,7 @@ class SearchScreenViewModel(
                     } catch (e: Exception) {
                         crashReporter.recordException(e)
                         _searchResultState.value = SearchResultState(
-                            error = e.message ?: "An unknown error occurred"
+                            error = e.toUserFriendlyMessage()
                         )
                     }
                 }

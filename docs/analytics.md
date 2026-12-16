@@ -26,6 +26,8 @@ Student names, student IDs, raw search queries, and API response bodies are neve
 
 ## 4. Verification in Firebase DebugView
 
+Normally, Firebase Analytics batches events on the device and uploads them roughly every hour, while standard reports can take hours to update. **DebugView** bypasses that delay for a single test device so you can see events (`profile_opened`, `student_search_completed`) and inspect their parameters (`source`, `result_count_bucket`) within seconds during development.
+
 1. Enable Analytics Debug mode on a connected device or emulator:
    ```sh
    adb shell setprop debug.firebase.analytics.app com.ironclad.brute.debug

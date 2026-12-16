@@ -23,13 +23,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
 
@@ -85,7 +88,14 @@ fun DetailScreen(
                     )
 
                 state.error.isNotBlank() -> {
-                    Text(text = state.error, color = Color.Red)
+                    Text(
+                        text = state.error,
+                        color = Color.Red,
+                        fontFamily = fontFamily,
+                        fontSize = 14.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
                 }
 
                 else -> {

@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.errors.toUserFriendlyMessage
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
@@ -37,7 +38,7 @@ class HomeViewModel(
             }
             catch (e:Exception){
                 crashReporter.recordException(e)
-                _allStudentState.value = AllStudentState(error = e.message.toString(), isLoading = false)
+                _allStudentState.value = AllStudentState(error = e.toUserFriendlyMessage(), isLoading = false)
             }
         }
     }

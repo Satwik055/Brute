@@ -56,8 +56,8 @@ class DetailScreenViewModelTest {
 
     @Test
     fun getStudentById_onFailure_updatesErrorState() = runTest {
-        val expectedError = "Network error"
-        val expectedException = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
         fakeRepository.exception = expectedException
 
         viewModel.getStudentById(1)
@@ -78,7 +78,7 @@ class DetailScreenViewModelTest {
         advanceUntilIdle()
 
         val state = viewModel.detailScreenState.value
-        assertEquals("Failed to load student details", state.error)
+        assertEquals("Something went wrong. Please try again.", state.error)
         assertFalse(state.isLoading)
         assertNull(state.student)
     }

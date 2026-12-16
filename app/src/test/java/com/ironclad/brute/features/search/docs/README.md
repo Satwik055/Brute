@@ -12,7 +12,7 @@
 |---|---|
 | `typingQuery_displaysMatchingStudentsOnSearchScreen` | Types `"Aarav"` into `search_input`, waits through the `500 ms` debounce, and verifies the matching student's uppercase name renders in `search_student_1`. |
 | `typingUnmatchedQuery_displaysNoResultFoundError` | Types `"Unknown"` into `search_input` and verifies `"No result found"` is displayed after the debounce completes. |
-| `searchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"`, types `"Aarav"`, and verifies the error message is displayed. |
+| `searchingStudents_onFailure_displaysError` | Configures `FakeStudentRepository` to throw `"Network error"`, types `"Aarav"`, and verifies the mapped fallback error message (`"Something went wrong. Please try again."`) is displayed. |
 | `searchingStudents_displaysLoadingIndicator` | Configures `delayMillis = 60_000L` on `FakeStudentRepository`, types `"Aarav"`, and verifies `search_loading_indicator` is displayed while searching. |
 
 ### Navigation Tests
@@ -44,8 +44,8 @@
 | `onSearchTextChange_rapidTyping_usesLatestQuery` | Emits two queries within `300 ms` and verifies only the latest query executes once its `500 ms` debounce window completes. |
 | `onSearchTextChange_onNoResults_setsNoResultFoundError` | Verifies an empty repository result sets `error = "No result found"`, `isLoading = false`, an empty `student` list, and does not record `NoResultFound` in `FakeCrashReporter`. |
 | `onSearchTextChange_onBlankQuery_resetsStateToEmpty` | Populates search results, passes a blank query `"   "`, and verifies `searchResultState` resets to the idle empty state. |
-| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Network error"`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
-| `onSearchTextChange_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"An unknown error occurred"` is set. |
+| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Something went wrong. Please try again."`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
+| `onSearchTextChange_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Something went wrong. Please try again."` is set. |
 | `onSearchTextChange_setsLoadingStateWhileFetching` | Configures `delayMillis = 1000`, advances past the `500 ms` debounce, verifies `isLoading` is `true`, and verifies `isLoading` returns to `false` on completion. |
 
 ## 2. Screenshot Tests

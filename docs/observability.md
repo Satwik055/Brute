@@ -52,6 +52,22 @@ Because ViewModels catch repository/serialization exceptions to render UI error 
   - `CancellationException` is always rethrown so coroutine cancellation is never swallowed or reported.
   - Expected `NoResultFound` errors in `SearchScreenViewModel` are not recorded as non-fatal crashes.
 
+### User-friendly UI error mapping
+
+ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [ErrorMapper.kt](../app/src/main/java/com/ironclad/brute/core/errors/ErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
+
+| Exception Type | UI Message |
+|---|---|
+| `UnknownHostException`, `ConnectException`, `NoRouteToHostException` | `"No internet connection"` |
+| `SocketTimeoutException` | `"Connection timed out. Please try again."` |
+| Other `IOException` | `"Network error occurred. Please check your connection and try again."` |
+| `HttpException` (`404`) | `"Requested data could not be found."` |
+| `HttpException` (`500..599`) | `"Server is temporarily unavailable. Please try again later."` |
+| `SerializationException` | `"Unable to process server response. Please try again later."` |
+| Other `HttpException` / fallback | `"Something went wrong. Please try again."` |
+
+`HomeRoute`, `DetailsScreen`, and `SearchScreen` render error messages in `Color.Red`, `RobotoMono` (`fontFamily`), `14.sp`, centered (`TextAlign.Center`).
+
 ## 4. Testing
 
 Local JVM unit tests and Robolectric integration tests run without Android Firebase initialization. ViewModels accept `crashReporter: CrashReporter = FirebaseCrashReporter()` by constructor injection and use [FakeCrashReporter](../app/src/test/java/com/ironclad/brute/support/fake/FakeCrashReporter.kt) in tests:

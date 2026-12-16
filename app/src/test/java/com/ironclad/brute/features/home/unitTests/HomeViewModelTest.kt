@@ -60,8 +60,8 @@ class HomeViewModelTest {
     fun fetchStudents_onFailure_updatesErrorState() = runTest {
 
         // Arrange
-        val expectedError = "Network error"
-        val expectedException = Exception(expectedError)
+        val expectedError = "Something went wrong. Please try again."
+        val expectedException = Exception("Network error")
         fakeRepository.exception = expectedException
 
         // Act
