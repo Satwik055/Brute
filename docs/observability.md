@@ -19,6 +19,15 @@ Brute uses **Firebase Crashlytics** and **Firebase Analytics** for production an
 
 Both `com.ironclad.brute` and `com.ironclad.brute.debug` are registered in [app/google-services.json](../app/google-services.json) so debug and release builds report separately without interfering with each other.
 
+### Slack Crash Alerts
+
+Firebase Crashlytics is integrated with Slack so build-specific alerts route to separate channels:
+
+| Build Variant | Application ID | Slack Channel |
+|---|---|---|
+| Debug | `com.ironclad.brute.debug` | `#debug-exception` |
+| Release | `com.ironclad.brute` | `#release-exception` |
+
 ## 3. Crash & Exception Reporting
 
 ### Fatal crashes and ANRs
