@@ -108,7 +108,8 @@ fun DetailScreen(
                             text = "RETRY",
                             onClick = onRetry,
                             modifier = Modifier
-                                .widthIn(max = 200.dp)
+                                .height(50.dp)
+                                .widthIn(max = 140.dp)
                                 .testTag("detail_retry_button")
                         )
                     }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
@@ -23,17 +24,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
 import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchView
 import com.ironclad.brute.core.designsystem.theme.Black
+import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.designsystem.theme.fontFamily
+import com.ironclad.brute.data.students.domain.model.Student
 
 @Composable
 fun SearchRoute(
@@ -117,7 +122,8 @@ fun SearchScreen(
                                 text = "RETRY",
                                 onClick = onRetry,
                                 modifier = Modifier
-                                    .widthIn(max = 200.dp)
+                                    .height(50.dp)
+                                    .widthIn(max = 140.dp)
                                     .testTag("search_retry_button")
                             )
                         }
@@ -130,5 +136,87 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Search - Initial")
+@Composable
+private fun SearchScreenInitialPreview() {
+    BruteTheme {
+        SearchScreen(
+            navController = rememberNavController(),
+            state = SearchResultState(),
+            searchText = "",
+            onSearchTextChange = {},
+            autoFocus = false
+        )
+    }
+}
+
+@Preview(name = "Search - Results")
+@Composable
+private fun SearchScreenResultsPreview() {
+    BruteTheme {
+        SearchScreen(
+            navController = rememberNavController(),
+            state = SearchResultState(
+                student = listOf(
+                    Student(id = 1, studentName = "Aarav Sharma", roll = "101"),
+                    Student(id = 2, studentName = "Rahul Kumar", roll = "102"),
+                    Student(id = 3, studentName = "Priya Singh", roll = "103")
+                )
+            ),
+            searchText = "a",
+            onSearchTextChange = {},
+            autoFocus = false
+        )
+    }
+}
+
+@Preview(name = "Search - Loading")
+@Composable
+private fun SearchScreenLoadingPreview() {
+    BruteTheme {
+        SearchScreen(
+            navController = rememberNavController(),
+            state = SearchResultState(isLoading = true),
+            searchText = "Aarav",
+            onSearchTextChange = {},
+            autoFocus = false
+        )
+    }
+}
+
+@Preview(name = "Search - No Results")
+@Composable
+private fun SearchScreenNoResultsPreview() {
+    BruteTheme {
+        SearchScreen(
+            navController = rememberNavController(),
+            state = SearchResultState(
+                error = "No result found",
+                canRetry = false
+            ),
+            searchText = "Unknown",
+            onSearchTextChange = {},
+            autoFocus = false
+        )
+    }
+}
+
+@Preview(name = "Search - Retryable Error")
+@Composable
+private fun SearchScreenRetryableErrorPreview() {
+    BruteTheme {
+        SearchScreen(
+            navController = rememberNavController(),
+            state = SearchResultState(
+                error = "No internet connection",
+                canRetry = true
+            ),
+            searchText = "Aarav",
+            onSearchTextChange = {},
+            autoFocus = false
+        )
     }
 }

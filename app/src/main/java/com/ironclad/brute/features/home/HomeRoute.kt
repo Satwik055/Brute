@@ -124,7 +124,8 @@ fun HomeScreen(
                             text = "RETRY",
                             onClick = onRetry,
                             modifier = Modifier
-                                .widthIn(max = 200.dp)
+                                .height(50.dp)
+                                .widthIn(max = 140.dp)
                                 .testTag("home_retry_button")
                         )
                     }
