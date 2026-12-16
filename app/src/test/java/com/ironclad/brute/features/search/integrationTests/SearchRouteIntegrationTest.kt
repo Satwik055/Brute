@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.features.search.SearchRoute
 import com.ironclad.brute.features.search.SearchScreenViewModel
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.support.fixture.StudentFixtures
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +57,7 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -90,7 +91,7 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -121,7 +122,7 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -151,7 +152,7 @@ class SearchRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                SearchScreenViewModel(fakeRepository)
+                SearchScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {

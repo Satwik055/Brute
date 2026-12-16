@@ -20,8 +20,8 @@
 
 | Test | What is tested |
 |---|---|
-| `getStudentById_onSuccess_updatesStudentState` | Populates `FakeStudentRepository` with `StudentFixtures.normalDetailStudent`, calls `getStudentById`, and verifies `student` matches with `isLoading = false` and an empty `error`. |
-| `getStudentById_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error == "Network error"`, `isLoading = false`, and `student == null`. |
+| `getStudentById_onSuccess_updatesStudentState` | Populates `FakeStudentRepository` with `StudentFixtures.normalDetailStudent`, calls `getStudentById`, and verifies `student` matches with `isLoading = false`, an empty `error`, and no recorded exceptions in `FakeCrashReporter`. |
+| `getStudentById_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error == "Network error"`, `isLoading = false`, `student == null`, and `FakeCrashReporter` records the exception. |
 | `getStudentById_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"Failed to load student details"` is set. |
 | `getStudentById_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `isLoading` is `true` before completion. |
 

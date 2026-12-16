@@ -4,13 +4,17 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.logging.CrashReporter
+import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-        private val studentRepository: StudentRepository = RetrofitStudentRepositoryImpl()
-    ):ViewModel() {
+    private val studentRepository: StudentRepository = RetrofitStudentRepositoryImpl(),
+    private val crashReporter: CrashReporter = FirebaseCrashReporter()
+) : ViewModel() {
 
     private val _allStudentState = mutableStateOf(AllStudentState())
     val allStudentState:State<AllStudentState> = _allStudentState
@@ -26,8 +30,11 @@ class HomeViewModel(
             try{
                 val allStudent = studentRepository.getAllStudent()
                 _allStudentState.value = _allStudentState.value.copy(student = allStudent, isLoading = false) }
-
+            catch (e: CancellationException) {
+                throw e
+            }
             catch (e:Exception){
+                crashReporter.recordException(e)
                 _allStudentState.value = AllStudentState(error = e.message.toString(), isLoading = false)
             }
         }

@@ -39,8 +39,8 @@
 
 | Test | What is tested |
 |---|---|
-| `fetchStudents_onSuccess_updatesStudentList` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies `allStudentState` holds the list with `isLoading = false` and an empty `error`. |
-| `fetchStudents_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `allStudentState` exposes `error = "Network error"`, `isLoading = false`, and an empty `student` list. |
+| `fetchStudents_onSuccess_updatesStudentList` | Populates `FakeStudentRepository` with `StudentFixtures.students` and verifies `allStudentState` holds the list with `isLoading = false`, an empty `error`, and no recorded exceptions in `FakeCrashReporter`. |
+| `fetchStudents_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `allStudentState` exposes `error = "Network error"`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
 | `fetchStudents_setsLoadingState` | Configures `delayMillis = 1000` on `FakeStudentRepository`, runs pending work via `runCurrent()`, and verifies `allStudentState.value.isLoading` is `true` before completion. |
 
 ## 2. Screenshot Tests

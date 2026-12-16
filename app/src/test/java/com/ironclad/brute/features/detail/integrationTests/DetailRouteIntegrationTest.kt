@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailRoute
 import com.ironclad.brute.features.detail.DetailScreenViewModel
@@ -40,7 +41,7 @@ class DetailRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -74,7 +75,7 @@ class DetailRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -103,7 +104,7 @@ class DetailRouteIntegrationTest {
 
         composeTestRule.setContent {
             val viewModel = remember {
-                DetailScreenViewModel(fakeRepository)
+                DetailScreenViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {

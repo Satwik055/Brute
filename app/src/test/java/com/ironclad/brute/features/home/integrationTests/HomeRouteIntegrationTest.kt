@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.home.HomeViewModel
@@ -46,7 +47,7 @@ class HomeRouteIntegrationTest {
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -83,7 +84,7 @@ class HomeRouteIntegrationTest {
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {
@@ -116,7 +117,7 @@ class HomeRouteIntegrationTest {
         // Act
         composeTestRule.setContent {
             val viewModel = androidx.compose.runtime.remember {
-                HomeViewModel(fakeRepository)
+                HomeViewModel(fakeRepository, FakeCrashReporter())
             }
 
             BruteTheme {

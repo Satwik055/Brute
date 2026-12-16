@@ -4,8 +4,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ironclad.brute.core.exceptions.NoResultFound
+import com.ironclad.brute.core.logging.CrashReporter
+import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +17,8 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
 class SearchScreenViewModel(
-    private val repository: StudentRepository = RetrofitStudentRepositoryImpl()
+    private val repository: StudentRepository = RetrofitStudentRepositoryImpl(),
+    private val crashReporter: CrashReporter = FirebaseCrashReporter()
 ) : ViewModel() {
 
     private val _searchResultState = mutableStateOf(SearchResultState())
@@ -49,9 +53,12 @@ class SearchScreenViewModel(
                             throw NoResultFound()
                         }
                         _searchResultState.value = SearchResultState(student = student)
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: NoResultFound) {
                         _searchResultState.value = SearchResultState(error = e.message.toString())
                     } catch (e: Exception) {
+                        crashReporter.recordException(e)
                         _searchResultState.value = SearchResultState(
                             error = e.message ?: "An unknown error occurred"
                         )

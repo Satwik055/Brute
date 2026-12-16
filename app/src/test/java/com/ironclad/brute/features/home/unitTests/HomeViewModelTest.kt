@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.home.unitTests
 
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -24,11 +25,13 @@ class HomeViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var fakeCrashReporter: FakeCrashReporter
 
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
+        fakeCrashReporter = FakeCrashReporter()
     }
 
     @Test
@@ -39,7 +42,7 @@ class HomeViewModelTest {
         fakeRepository.students = expectedStudents
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         advanceUntilIdle()
 
         // Assert
@@ -48,6 +51,7 @@ class HomeViewModelTest {
         assertEquals(expectedStudents, state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
     }
 
     @Test
@@ -55,10 +59,11 @@ class HomeViewModelTest {
 
         // Arrange
         val expectedError = "Network error"
-        fakeRepository.exception = Exception(expectedError)
+        val expectedException = Exception(expectedError)
+        fakeRepository.exception = expectedException
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         advanceUntilIdle()
 
         // Assert
@@ -67,6 +72,7 @@ class HomeViewModelTest {
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
         assertTrue(state.student.isEmpty())
+        assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
 
@@ -77,7 +83,7 @@ class HomeViewModelTest {
         fakeRepository.delayMillis = 1000
 
         // Act
-        val viewModel = HomeViewModel(fakeRepository)
+        val viewModel = HomeViewModel(fakeRepository, fakeCrashReporter)
         runCurrent()
 
         // Assert

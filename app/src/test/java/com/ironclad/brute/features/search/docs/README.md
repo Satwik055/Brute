@@ -42,9 +42,9 @@
 | `initialState_isEmptyAndIdle` | Verifies initial `searchText` is empty and `searchResultState` starts with an empty list, `isLoading = false`, and an empty `error`. |
 | `onSearchTextChange_updatesTextAndDebouncesSearch` | Verifies `searchText` updates immediately, no repository search fires at `499 ms`, and matching results populate after the `500 ms` debounce completes. |
 | `onSearchTextChange_rapidTyping_usesLatestQuery` | Emits two queries within `300 ms` and verifies only the latest query executes once its `500 ms` debounce window completes. |
-| `onSearchTextChange_onNoResults_setsNoResultFoundError` | Verifies an empty repository result sets `error = "No result found"`, `isLoading = false`, and an empty `student` list. |
+| `onSearchTextChange_onNoResults_setsNoResultFoundError` | Verifies an empty repository result sets `error = "No result found"`, `isLoading = false`, an empty `student` list, and does not record `NoResultFound` in `FakeCrashReporter`. |
 | `onSearchTextChange_onBlankQuery_resetsStateToEmpty` | Populates search results, passes a blank query `"   "`, and verifies `searchResultState` resets to the idle empty state. |
-| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Network error"`, `isLoading = false`, and an empty `student` list. |
+| `onSearchTextChange_onFailure_updatesErrorState` | Configures `FakeStudentRepository` to throw `"Network error"` and verifies `error = "Network error"`, `isLoading = false`, an empty `student` list, and `FakeCrashReporter` records the exception. |
 | `onSearchTextChange_onNullMessageException_usesFallbackError` | Configures `FakeStudentRepository` to throw `Exception()` and verifies the fallback error `"An unknown error occurred"` is set. |
 | `onSearchTextChange_setsLoadingStateWhileFetching` | Configures `delayMillis = 1000`, advances past the `500 ms` debounce, verifies `isLoading` is `true`, and verifies `isLoading` returns to `false` on completion. |
 

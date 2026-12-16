@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.detail.unitTests
 
+import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailScreenViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -25,13 +26,15 @@ class DetailScreenViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private lateinit var fakeCrashReporter: FakeCrashReporter
     private lateinit var viewModel: DetailScreenViewModel
 
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         fakeRepository = FakeStudentRepository()
-        viewModel = DetailScreenViewModel(fakeRepository)
+        fakeCrashReporter = FakeCrashReporter()
+        viewModel = DetailScreenViewModel(fakeRepository, fakeCrashReporter)
     }
 
     @Test
@@ -46,12 +49,14 @@ class DetailScreenViewModelTest {
         assertEquals(expectedStudent, state.student)
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
+        assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
     }
 
     @Test
     fun getStudentById_onFailure_updatesErrorState() = runTest {
         val expectedError = "Network error"
-        fakeRepository.exception = Exception(expectedError)
+        val expectedException = Exception(expectedError)
+        fakeRepository.exception = expectedException
 
         viewModel.getStudentById(1)
         advanceUntilIdle()
@@ -60,6 +65,7 @@ class DetailScreenViewModelTest {
         assertEquals(expectedError, state.error)
         assertFalse(state.isLoading)
         assertNull(state.student)
+        assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
     @Test

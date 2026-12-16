@@ -29,7 +29,7 @@ The JUnit 4 suites under `src/test/java/com/ironclad/brute/suite/` group local J
 - `SearchScreen`: [SearchRouteIntegrationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchRouteIntegrationTest.kt), [SearchScreenNavigationTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenNavigationTest.kt), [SearchScreenScrollingTest](src/test/java/com/ironclad/brute/features/search/integrationTests/SearchScreenScrollingTest.kt).
 - `Data`: [StudentRepositoryIntegrationTest](src/test/java/com/ironclad/brute/data/docs/integrationTest/StudentRepositoryIntegrationTest.kt) (4 `MockWebServer` tests using [JsonFixtureLoader](src/test/java/com/ironclad/brute/support/fixture/JsonFixtureLoader.kt) and JSON fixtures under `src/test/resources/fixtures/students/`). See [StudentRepository tests](src/test/java/com/ironclad/brute/data/docs/README.md).
 
-All local ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt).
+All local ViewModel and route tests use [FakeStudentRepository](src/test/java/com/ironclad/brute/support/fake/FakeStudentRepository.kt) and [FakeCrashReporter](src/test/java/com/ironclad/brute/support/fake/FakeCrashReporter.kt).
 
 `E2ETestSuite` currently registers:
 - `HomeScreen`: [HomeScreenE2ETest](src/androidTest/java/com/ironclad/brute/e2e/HomeScreenE2ETest.kt) (2 tests).
