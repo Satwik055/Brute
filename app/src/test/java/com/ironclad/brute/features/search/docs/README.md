@@ -6,7 +6,7 @@
 
 ### Route Integration Tests
 
-[SearchRouteIntegrationTest](../integrationTests/SearchRouteIntegrationTest.kt) hosts `SearchRoute` with an injected `SearchScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt).
+[SearchRouteIntegrationTest](../integrationTests/SearchRouteIntegrationTest.kt) hosts `SearchRoute` with an injected `SearchScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt) and [FakeAnalyticsTracker](../../../support/fake/FakeAnalyticsTracker.kt).
 
 | Test | What is tested |
 |---|---|

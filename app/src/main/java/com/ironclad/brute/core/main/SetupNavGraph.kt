@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.features.detail.DetailRoute
@@ -46,7 +47,10 @@ fun SetupNavGraph(
                 crashReporter.setCustomKey("student_id", args.id.toString())
                 crashReporter.log("Opened DetailScreen (id=${args.id})")
             }
-            DetailRoute(id = args.id)
+            DetailRoute(
+                id = args.id,
+                source = args.source
+            )
         }
     }
 }
@@ -60,5 +64,6 @@ object ScreenSearch
 
 @Serializable
 data class ScreenDetail(
-    val id:Int
+    val id: Int,
+    val source: String = AnalyticsConstants.SOURCE_UNKNOWN
 )

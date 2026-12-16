@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.support.fake.FakeAnalyticsTracker
 import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.detail.DetailRoute
@@ -27,6 +28,7 @@ class DetailRouteIntegrationTest {
     val composeTestRule = createComposeRule()
 
     private lateinit var fakeRepository: FakeStudentRepository
+    private val fakeAnalyticsTracker = FakeAnalyticsTracker()
 
     @Before
     fun setup() {
@@ -47,7 +49,8 @@ class DetailRouteIntegrationTest {
             BruteTheme {
                 DetailRoute(
                     id = expectedStudent.id,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -81,7 +84,8 @@ class DetailRouteIntegrationTest {
             BruteTheme {
                 DetailRoute(
                     id = 1,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -110,7 +114,8 @@ class DetailRouteIntegrationTest {
             BruteTheme {
                 DetailRoute(
                     id = 1,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }

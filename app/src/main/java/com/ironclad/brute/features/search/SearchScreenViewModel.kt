@@ -27,6 +27,8 @@ class SearchScreenViewModel(
     private val _searchText = MutableStateFlow("")
     val searchText = _searchText.asStateFlow()
 
+    private var completedSearchCounter = 0L
+
     init {
         observeSearchText()
     }
@@ -51,17 +53,31 @@ class SearchScreenViewModel(
                         crashReporter.setCustomKey("search_query_length", input.length.toString())
                         crashReporter.log("Searching students (queryLength=${input.length})")
                         val student = repository.searchStudentByName(input)
+                        if (input != _searchText.value) {
+                            return@collectLatest
+                        }
                         if (student.isEmpty()) {
                             throw NoResultFound()
                         }
                         crashReporter.setCustomKey("search_result_count", student.size.toString())
-                        _searchResultState.value = SearchResultState(student = student)
+                        completedSearchCounter += 1L
+                        _searchResultState.value = SearchResultState(
+                            student = student,
+                            completedSearchId = completedSearchCounter
+                        )
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: NoResultFound) {
+                        if (input != _searchText.value) {
+                            return@collectLatest
+                        }
                         crashReporter.setCustomKey("search_result_count", "0")
                         crashReporter.log("Search returned no results (queryLength=${input.length})")
-                        _searchResultState.value = SearchResultState(error = e.message.toString())
+                        completedSearchCounter += 1L
+                        _searchResultState.value = SearchResultState(
+                            error = e.message.toString(),
+                            completedSearchId = completedSearchCounter
+                        )
                     } catch (e: Exception) {
                         crashReporter.recordException(e)
                         _searchResultState.value = SearchResultState(

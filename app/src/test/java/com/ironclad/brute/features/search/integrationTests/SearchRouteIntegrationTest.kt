@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.features.search.SearchRoute
 import com.ironclad.brute.features.search.SearchScreenViewModel
+import com.ironclad.brute.support.fake.FakeAnalyticsTracker
 import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.support.fixture.StudentFixtures
@@ -37,6 +38,7 @@ class SearchRouteIntegrationTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeRepository: FakeStudentRepository
+    private val fakeAnalyticsTracker = FakeAnalyticsTracker()
 
     @Before
     fun setup() {
@@ -63,7 +65,8 @@ class SearchRouteIntegrationTest {
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -97,7 +100,8 @@ class SearchRouteIntegrationTest {
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -128,7 +132,8 @@ class SearchRouteIntegrationTest {
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }
@@ -158,7 +163,8 @@ class SearchRouteIntegrationTest {
             BruteTheme {
                 SearchRoute(
                     navController = rememberNavController(),
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    analyticsTracker = fakeAnalyticsTracker
                 )
             }
         }

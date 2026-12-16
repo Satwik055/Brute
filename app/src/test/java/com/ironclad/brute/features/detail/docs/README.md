@@ -6,7 +6,7 @@
 
 ### Route Integration Tests
 
-[DetailRouteIntegrationTest](../integrationTests/DetailRouteIntegrationTest.kt) hosts `DetailRoute` with an injected `DetailScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt).
+[DetailRouteIntegrationTest](../integrationTests/DetailRouteIntegrationTest.kt) hosts `DetailRoute` with an injected `DetailScreenViewModel` backed by [FakeStudentRepository](../../../support/fake/FakeStudentRepository.kt) and [FakeAnalyticsTracker](../../../support/fake/FakeAnalyticsTracker.kt).
 
 | Test | What is tested |
 |---|---|

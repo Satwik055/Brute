@@ -13,13 +13,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ironclad.brute.core.analytics.AnalyticsConstants
+import com.ironclad.brute.core.analytics.AnalyticsTracker
+import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.data.students.domain.model.Student
 import java.util.Locale
@@ -28,12 +37,25 @@ import java.util.Locale
 fun DetailRoute(
     modifier: Modifier = Modifier,
     id: Int,
-    viewModel: DetailScreenViewModel = viewModel()
+    source: String = AnalyticsConstants.SOURCE_UNKNOWN,
+    viewModel: DetailScreenViewModel = viewModel(),
+    analyticsTracker: AnalyticsTracker? = null
 ) {
     val state = viewModel.detailScreenState.value
+    val context = LocalContext.current
+    val tracker = analyticsTracker ?: remember(context) { FirebaseAnalyticsTracker(context) }
+    val normalizedSource = AnalyticsConstants.normalizeProfileSource(source)
+    var hasLoggedProfileOpen by rememberSaveable(id, normalizedSource) { mutableStateOf(false) }
 
     LaunchedEffect(id) {
         viewModel.getStudentById(id)
+    }
+
+    LaunchedEffect(id, state.student, state.isLoading, state.error) {
+        if (!hasLoggedProfileOpen && !state.isLoading && state.error.isEmpty() && state.student != null) {
+            hasLoggedProfileOpen = true
+            tracker.logProfileOpened(normalizedSource)
+        }
     }
 
     DetailScreen(
