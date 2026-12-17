@@ -12,32 +12,32 @@ The project maintains a single CI workflow defined in `.github/workflows/ci.yml`
 
 Each module has dedicated CI jobs.
 
-| Module | CI Job | Runner |
-|---|---|---|
-| `:app` | Application Tests | Ubuntu |
-| `:app` | Lint Checks | Ubuntu |
-| `:designsystem` | Design System Tests | Ubuntu |
+| Module | CI Job | Runner | Execution Order |
+|---|---|---|---|
+| `:app` | Lint Checks | Ubuntu | After Detect Changes |
+| `:app` | Application Tests | Ubuntu | After Lint Checks |
+| `:designsystem` | Design System Tests | Ubuntu | After Lint Checks |
 
-Each eligible test and lint job runs on an independent runner in parallel after the lightweight Detect Changes job.
+After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests` and `Design System Tests`) run in parallel on independent runners. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
 
 ### Design rationale
 
+- Fail-fast linting prevents running unit, integration, and screenshot test suites on unformatted or broken code.
 - Independent module-level and check-level pass/fail statuses.
 - Clear visibility in GitHub Actions.
-- Independent test and linting execution and reporting.
-- Parallel execution to reduce overall feedback time.
+- Parallel test execution after linting to reduce overall feedback time.
 - Easy extension as new modules or checks are introduced.
 
 ## 3. Workflow Triggers
 
-| Event | Detect Changes | Application Tests | Lint Checks | Design System Tests |
+| Event | Detect Changes | Lint Checks | Application Tests | Design System Tests |
 |---|---|---|---|---|
-| PR targeting `dev` | Run | Run | Run | Skip |
-| PR targeting `master` | Run | Run | Run | Run |
-| PR merge to `master` (`push` event) | Run | Run | Run | Run |
+| PR targeting `dev` | Run | Run | Run (after Lint Checks) | Skip |
+| PR targeting `master` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) |
+| PR merge to `master` (`push` event) | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) |
 | Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
 
-Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run both Application Tests and Lint Checks. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
+Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run Lint Checks first, followed by eligible test jobs. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
 
 ### Documentation-only filtering
 
@@ -95,11 +95,12 @@ Gradle executes the selected suites; their JUnit suite classes maintain explicit
 
 ## 5. Failure Handling
 
-- Each module must report its test status independently.
-- Failure in one eligible module must not prevent another eligible module from executing.
-- A failed test must cause its corresponding CI job to fail.
-- Test failures must not be silently ignored.
-- Test reports and available screenshot differences must be uploaded even when tests fail.
+- `Lint Checks` runs before `Application Tests` and `Design System Tests`. If `Lint Checks` fails, eligible downstream test jobs fail immediately before checking out code or invoking Gradle.
+- Each module reports its test status independently.
+- Once `Lint Checks` passes, failure in one eligible test module does not prevent the other eligible test module from executing.
+- A failed test or lint check causes its corresponding CI job to fail.
+- Test and lint failures must not be silently ignored.
+- Available reports and screenshot differences are uploaded even when checks fail.
 
 ## 6. Reports and Artifacts
 
