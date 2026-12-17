@@ -8,6 +8,12 @@ import java.net.UnknownHostException
 import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 
+private object HttpStatusCode {
+    const val NOT_FOUND = 404
+    const val SERVER_ERROR_START = 500
+    const val SERVER_ERROR_END = 599
+}
+
 fun Throwable.toUserFriendlyMessage(): String = when (this) {
     is UnknownHostException,
     is ConnectException,
@@ -18,8 +24,9 @@ fun Throwable.toUserFriendlyMessage(): String = when (this) {
     is IOException -> "Network error occurred. Please check your connection and try again."
 
     is HttpException -> when (code()) {
-        404 -> "Requested data could not be found."
-        in 500..599 -> "Server is temporarily unavailable. Please try again later."
+        HttpStatusCode.NOT_FOUND -> "Requested data could not be found."
+        in HttpStatusCode.SERVER_ERROR_START..HttpStatusCode.SERVER_ERROR_END ->
+            "Server is temporarily unavailable. Please try again later."
         else -> "Something went wrong. Please try again."
     }
 

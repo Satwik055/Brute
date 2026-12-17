@@ -1,3 +1,4 @@
+import dev.detekt.gradle.Detekt
 import java.util.Properties
 
 plugins {
@@ -88,6 +89,7 @@ android {
     buildFeatures {
         compose = true
         resValues = true
+
     }
     packaging {
         resources {
@@ -99,6 +101,17 @@ android {
 detekt {
     buildUponDefaultConfig = true
     allRules = false
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+
+}
+
+tasks.withType<Detekt>().configureEach {
+    reports {
+        html.required.set(true)
+        checkstyle.required.set(false)
+        markdown.required.set(false)
+        sarif.required.set(false)
+    }
 }
 
 dependencies {

@@ -60,7 +60,8 @@ fun DetailRoute(
     }
 
     LaunchedEffect(id, state.student, state.isLoading, state.error) {
-        if (!hasLoggedProfileOpen && !state.isLoading && state.error.isEmpty() && state.student != null) {
+        if (hasLoggedProfileOpen || state.isLoading) return@LaunchedEffect
+        if (state.error.isEmpty() && state.student != null) {
             hasLoggedProfileOpen = true
             tracker.logProfileOpened(normalizedSource)
         }
