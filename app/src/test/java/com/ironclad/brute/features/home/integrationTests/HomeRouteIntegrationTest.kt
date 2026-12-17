@@ -3,16 +3,16 @@ package com.ironclad.brute.features.home.integrationTests
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.support.fake.FakeCrashReporter
-import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.home.HomeViewModel
+import com.ironclad.brute.support.fake.FakeCrashReporter
+import com.ironclad.brute.support.fake.FakeStudentRepository
 import com.ironclad.brute.support.fixture.StudentFixtures
 import org.junit.Before
 import org.junit.Rule
@@ -35,11 +35,8 @@ class HomeRouteIntegrationTest {
         fakeRepository = FakeStudentRepository()
     }
 
-
-
     @Test
     fun fetchingStudents_displaysStudentsOnHomeScreen() {
-
         // Arrange
         fakeRepository.students = StudentFixtures.students
         val expectedStudent = StudentFixtures.students.first()
@@ -77,7 +74,6 @@ class HomeRouteIntegrationTest {
 
     @Test
     fun fetchingStudents_onFailure_displaysError() {
-
         // Arrange
         val errorMessage = "Something went wrong. Please try again."
         fakeRepository.exception = Exception("Network error")
@@ -111,7 +107,6 @@ class HomeRouteIntegrationTest {
 
     @Test
     fun fetchingStudents_displaysLoadingIndicator() {
-
         // Arrange
         fakeRepository.delayMillis = 60_000L
 

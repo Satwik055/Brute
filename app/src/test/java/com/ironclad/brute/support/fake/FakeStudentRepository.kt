@@ -2,8 +2,8 @@ package com.ironclad.brute.support.fake
 
 import com.ironclad.brute.data.students.domain.model.Student
 import com.ironclad.brute.data.students.domain.repository.StudentRepository
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 class FakeStudentRepository : StudentRepository {
 
@@ -21,9 +21,7 @@ class FakeStudentRepository : StudentRepository {
         return students
     }
 
-    override suspend fun searchStudentByName(
-        name: String
-    ): List<Student> {
+    override suspend fun searchStudentByName(name: String): List<Student> {
         simulateRequest()
 
         return students.filter {

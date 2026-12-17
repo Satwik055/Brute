@@ -8,23 +8,23 @@ object StudentFixtures {
         Student(
             id = 1,
             studentName = "Aarav Sharma",
-            roll = "101",
+            roll = "101"
         ),
         Student(
             id = 2,
             studentName = "Rahul Kumar",
-            roll = "102",
+            roll = "102"
         ),
         Student(
             id = 3,
             studentName = "Priya Singh",
-            roll = "103",
+            roll = "103"
         ),
         Student(
             id = 4,
             studentName = "Aditya Verma",
-            roll = "104",
-        ),
+            roll = "104"
+        )
     )
 
     val manyStudents = students + listOf(
@@ -47,7 +47,7 @@ object StudentFixtures {
         Student(id = 21, studentName = "Riya Chatterjee", roll = "121"),
         Student(id = 22, studentName = "Abhishek Mishra", roll = "122"),
         Student(id = 23, studentName = "Tanvi Bhatia", roll = "123"),
-        Student(id = 24, studentName = "Harshvardhan Kapoor", roll = "124"),
+        Student(id = 24, studentName = "Harshvardhan Kapoor", roll = "124")
     )
 
     val shortDetailStudent = Student(
@@ -65,7 +65,7 @@ object StudentFixtures {
         password = "abc",
         studentType = "REG",
         admissionDate = "01/08/23",
-        enrollmentNo = "E01",
+        enrollmentNo = "E01"
     )
 
     val normalDetailStudent = Student(
@@ -83,7 +83,7 @@ object StudentFixtures {
         password = "Saksham@2023",
         studentType = "Regular",
         admissionDate = "12/08/2023",
-        enrollmentNo = "ENR2023CS045",
+        enrollmentNo = "ENR2023CS045"
     )
 
     val longDetailStudent = Student(
@@ -93,7 +93,8 @@ object StudentFixtures {
         email = "sri.venkata.satyanarayana.narasimha.rao@university-engineering.edu.in",
         phone = "+91 98765 43210 / +91 91234 56789",
         gender = "Prefer not to disclose",
-        address = "Flat 402, Tower B, Prestige Lakeside Habitat, Whitefield Main Road, Bengaluru, Karnataka 560066",
+        address = "Flat 402, Tower B, Prestige Lakeside Habitat, " +
+            "Whitefield Main Road, Bengaluru, Karnataka 560066",
         fatherName = "venkateswara rao subramanyam",
         motherName = "lakshmi narasimha padmavathi",
         category = "General (Economically Weaker Section)",
@@ -101,6 +102,6 @@ object StudentFixtures {
         password = "SakshamPortal#VeryLongPassword@2023!",
         studentType = "Regular Full-Time Undergraduate",
         admissionDate = "12 August 2023 (Round 3)",
-        enrollmentNo = "UNIV/2023/BTECH/CSE/AI-ML/000012345",
+        enrollmentNo = "UNIV/2023/BTECH/CSE/AI-ML/000012345"
     )
 }

@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -135,9 +135,8 @@ fun DetailScreen(
 
 @Composable
 private fun Content(student: Student) {
-
     val name = student.studentName?.uppercase()
-    val roll= student.roll
+    val roll = student.roll
     val email = student.email
     val phone = student.phone
     val address = student.address
@@ -155,29 +154,26 @@ private fun Content(student: Student) {
     val enrollmentNo = student.enrollmentNo
     val category = student.category
 
-
-
     Column(
         modifier = Modifier.testTag("detail_student_content")
     ) {
         Text(text = "$name", style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(15.dp))
-        Divider(thickness = Dp.Hairline, color = Color.White)
+        HorizontalDivider(thickness = Dp.Hairline, color = Color.White)
         Spacer(modifier = Modifier.height(25.dp))
 
-        Column (
+        Column(
             verticalArrangement = Arrangement.spacedBy(4.dp)
-        ){
+        ) {
             Text(text = "Roll: $roll", style = MaterialTheme.typography.bodySmall)
             Text(text = "Email: $email", style = MaterialTheme.typography.bodySmall)
             Text(text = "Phone: $phone", style = MaterialTheme.typography.bodySmall)
             Text(text = "Gender: $gender", style = MaterialTheme.typography.bodySmall)
             Text(text = "Address: $address", style = MaterialTheme.typography.bodySmall)
-
         }
-        Column (
+        Column(
             verticalArrangement = Arrangement.spacedBy(4.dp)
-        ){
+        ) {
             Spacer(modifier = Modifier.height(50.dp))
             Text(text = "Father's name: $fatherName", style = MaterialTheme.typography.bodySmall)
             Text(text = "Mother's name: $mothersName", style = MaterialTheme.typography.bodySmall)
@@ -188,11 +184,16 @@ private fun Content(student: Student) {
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Spacer(modifier = Modifier.height(50.dp))
-            Text(text = "Saksham password: $sakshamPassword", style = MaterialTheme.typography.bodySmall)
+            Text(
+                text = "Saksham password: $sakshamPassword",
+                style = MaterialTheme.typography.bodySmall
+            )
             Text(text = "Student type: $studentType", style = MaterialTheme.typography.bodySmall)
-            Text(text = "Admission Date: $admissionDate", style = MaterialTheme.typography.bodySmall)
+            Text(
+                text = "Admission Date: $admissionDate",
+                style = MaterialTheme.typography.bodySmall
+            )
             Text(text = "Enrollment no: $enrollmentNo", style = MaterialTheme.typography.bodySmall)
         }
     }
-
 }

@@ -1,7 +1,6 @@
 package com.ironclad.brute.features.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,10 +33,8 @@ import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchbar
 import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.fontFamily
-import com.ironclad.brute.core.main.ScreenDetail
 import com.ironclad.brute.core.main.ScreenSearch
 import com.ironclad.brute.features.home.sections.AllStudentSection
-
 
 @Composable
 fun HomeRoute(
@@ -54,7 +51,6 @@ fun HomeRoute(
         onRetry = homeViewModel::retry
     )
 }
-
 
 @Composable
 fun HomeScreen(
@@ -108,7 +104,6 @@ fun HomeScreen(
                     )
                 }
             }
-
 
             // Error state
             state.error.isNotEmpty() -> {

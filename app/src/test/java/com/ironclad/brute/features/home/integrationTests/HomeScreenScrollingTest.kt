@@ -2,7 +2,7 @@ package com.ironclad.brute.features.home.integrationTests
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.navigation.compose.rememberNavController
@@ -40,7 +40,6 @@ class HomeScreenScrollingTest {
 
     @Test
     fun scrollingDown_displaysMoreStudents() {
-
         // Arrange
         val lastStudent = StudentFixtures.manyStudents.last()
         val studentTag = "home_student_${lastStudent.id}"
@@ -62,10 +61,8 @@ class HomeScreenScrollingTest {
             .assertIsDisplayed()
     }
 
-
     @Test
     fun scrollingToTop_displaysInitialStudents() {
-
         // Arrange
         val firstStudent = StudentFixtures.manyStudents.first()
         val studentTag = "home_student_${firstStudent.id}"

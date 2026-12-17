@@ -41,7 +41,7 @@
 
 ### Common visual expectations
 
-Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify the `Black` screen background, `16 dp` outer padding, the uppercase `headlineLarge` student name above the white hairline `Divider`, `50 dp` vertical spacing between the three metadata groups (`4 dp` item spacing within each group), centered loading indicator, and readable red error text.
+Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify the `Black` screen background, `16 dp` outer padding, the uppercase `headlineLarge` student name above the white hairline `HorizontalDivider`, `50 dp` vertical spacing between the three metadata groups (`4 dp` item spacing within each group), centered loading indicator, and readable red error text.
 
 ## 3. Test Environment
 

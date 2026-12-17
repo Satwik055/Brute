@@ -10,9 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.navigation.NavController
+import com.ironclad.brute.components.BruteListItemDivider
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.designsystem.components.BruteListItem
-import com.ironclad.brute.components.BruteListItemDivider
 import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.ironclad.brute.core.main.ScreenDetail
 import com.ironclad.brute.data.students.domain.model.Student
@@ -29,7 +29,7 @@ fun AllStudentSection(
             .testTag("home_student_list"),
         contentPadding = WindowInsets.navigationBars.asPaddingValues()
     ) {
-        itemsIndexed(allStudents){index, student->
+        itemsIndexed(allStudents) { index, student ->
             BruteListItem(
                 modifier = Modifier.testTag("home_student_${student.id}"),
                 name = student.studentName.toString().uppercase(),
@@ -40,8 +40,9 @@ fun AllStudentSection(
                     )
                 }
             )
-            if (index < allStudents.lastIndex)
+            if (index < allStudents.lastIndex) {
                 BruteListItemDivider()
+            }
         }
     }
 }

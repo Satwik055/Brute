@@ -21,6 +21,8 @@ appcompat = "1.8.0"
 material = "1.14.0"
 firebaseBom = "35.3.0"
 detekt = "2.0.0-alpha.8"
+ktlint = "15.0.1"
+dependencyAnalysis = "3.21.0"
 [libraries]
 
 androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigationCompose" }
@@ -79,5 +81,7 @@ kotiln-serializer-plugin = {id="org.jetbrains.kotlin.plugin.serialization", vers
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
+dependency-analysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysis" }
 
 

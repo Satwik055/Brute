@@ -1,5 +1,6 @@
 import dev.detekt.gradle.Detekt
 import java.util.Properties
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
 plugins {
     alias(libs.plugins.roborazzi)
@@ -7,6 +8,8 @@ plugins {
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.dependency.analysis)
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
@@ -18,9 +21,8 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-fun signingValue(key: String): String? =
-    System.getenv(key)?.takeIf { it.isNotBlank() }
-        ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
+fun signingValue(key: String): String? = System.getenv(key)?.takeIf { it.isNotBlank() }
+    ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
 
 android {
 
@@ -89,7 +91,6 @@ android {
     buildFeatures {
         compose = true
         resValues = true
-
     }
     packaging {
         resources {
@@ -102,7 +103,6 @@ detekt {
     buildUponDefaultConfig = true
     allRules = false
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
-
 }
 
 tasks.withType<Detekt>().configureEach {
@@ -111,6 +111,19 @@ tasks.withType<Detekt>().configureEach {
         checkstyle.required.set(false)
         markdown.required.set(false)
         sarif.required.set(false)
+    }
+}
+
+ktlint {
+    android.set(true)
+    ignoreFailures.set(false)
+    reporters {
+        reporter(ReporterType.HTML)
+        reporter(ReporterType.PLAIN)
+    }
+    filter {
+        exclude("**/generated/**")
+        exclude("**/build/**")
     }
 }
 
@@ -123,10 +136,10 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
 
-    //screenshot testing
+    // screenshot testing
     testImplementation(libs.androidx.navigation.testing)
 
-    //coroutine testing
+    // coroutine testing
     testImplementation(libs.kotlinx.coroutines.test)
     // Compose UI testing on the JVM
     testImplementation(platform(libs.androidx.compose.bom))
@@ -152,20 +165,17 @@ dependencies {
 
     implementation(project(":designsystem"))
 
-    //Ktor
+    // Ktor
     implementation(libs.ktor.core)
     implementation(libs.ktor.cio)
     implementation(libs.ktor.client.android)
     implementation(libs.ktor.utils)
     implementation(libs.ktor.client.logging)
 
-    //Retrofit
+    // Retrofit
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.retrofit.converter.kotlinx.serialization)
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
-
-
-
 }

@@ -22,15 +22,10 @@ class RetrofitStudentRepositoryImpl(
         .build()
         .create(StudentApi::class.java)
 
-    override suspend fun searchStudentByName(name: String): List<Student> {
-        return api.searchStudents(name)
-    }
+    override suspend fun searchStudentByName(name: String): List<Student> = api.searchStudents(name)
 
-    override suspend fun getAllStudent(): List<Student> {
-        return api.getAllStudents(page = 1, limit = 100).students
-    }
+    override suspend fun getAllStudent(): List<Student> =
+        api.getAllStudents(page = 1, limit = 100).students
 
-    override suspend fun getStudentById(id: Int): Student {
-        return api.getStudentById(id)
-    }
+    override suspend fun getStudentById(id: Int): Student = api.getStudentById(id)
 }

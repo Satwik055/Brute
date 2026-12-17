@@ -1,7 +1,7 @@
 package com.ironclad.brute.components
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -15,7 +15,7 @@ fun BruteListItemDivider(
     thickness:Dp = Dp.Hairline,
     color: Color = Grey
 ) {
-    Divider(
+    HorizontalDivider(
         modifier = modifier.padding(horizontal = 16.dp),
         thickness = thickness, color = color,
         )
