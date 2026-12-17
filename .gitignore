@@ -22,3 +22,6 @@ local.properties
 
 # Local release signing config
 /keystore.properties
+
+# Local log files
+*.log
