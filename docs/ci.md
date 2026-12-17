@@ -155,7 +155,24 @@ Direct pushes to `dev` and `master` are not allowed; only pull requests are allo
 - Auto-merge is disabled and automatic head-branch deletion is enabled. Temporary branches are cleaned up where GitHub permits.
 - Retain both long-lived branches; both are protected against deletion.
 
-## 10. Source of Truth
+## 10. Automated Dependency Updates (Dependabot)
+
+Dependabot is configured in [.github/dependabot.yml](../.github/dependabot.yml) to propose automated Gradle dependency update pull requests.
+
+| Setting | Value |
+|---|---|
+| Package ecosystem | `gradle` |
+| Directory | `/` (checks version catalog and Gradle build files across modules) |
+| Schedule | `weekly` |
+| Target branch | `dev` (repository default branch) |
+
+### CI and review behavior
+
+- Dependabot PRs target `dev`, triggering **Application Tests** and **Lint Checks** (non-documentation changes).
+- **Design System Tests** remain skipped on PRs targeting `dev` and run when changes are promoted from `dev` to `master`. If a Dependabot PR modifies `:designsystem` dependencies (such as Compose, Robolectric, AGP, or Kotlin), run `:designsystem` tests locally or verify carefully before merging to `dev`.
+- Auto-merge is disabled; every Dependabot PR requires manual review and merge after required checks pass.
+
+## 11. Source of Truth
 
 - `.github/workflows/ci.yml` — CI implementation.
 - `.github/dependabot.yml` — Automated weekly Gradle dependency update PRs.
