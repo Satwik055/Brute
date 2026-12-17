@@ -20,6 +20,7 @@ roborazzi = "1.82.0"
 appcompat = "1.8.0"
 material = "1.14.0"
 firebaseBom = "35.3.0"
+detekt = "2.0.0-alpha.8"
 [libraries]
 
 androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigationCompose" }
@@ -77,5 +78,6 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotiln-serializer-plugin = {id="org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin"}
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 
 

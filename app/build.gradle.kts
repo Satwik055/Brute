@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.detekt)
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
@@ -93,6 +94,11 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
 }
 
 dependencies {
