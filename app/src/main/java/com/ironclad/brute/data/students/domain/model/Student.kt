@@ -3,13 +3,12 @@ package com.ironclad.brute.data.students.domain.model
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-
 @Serializable
 data class Student(
     val id: Int,
     val password: String? = null,
     val phone: String? = null,
-    val category:String? = null,
+    val category: String? = null,
     val email: String? = null,
     val roll: String? = null,
     val address: String? = null,
@@ -23,7 +22,7 @@ data class Student(
     @SerialName("student_id")
     val studentId: String? = null,
     @SerialName("student_name")
-    val studentName: String?  = null,
+    val studentName: String? = null,
     @SerialName("student_type")
     val studentType: String? = null,
     @SerialName("enrollment_no")
@@ -31,5 +30,5 @@ data class Student(
     @SerialName("admission_date")
     val admissionDate: String? = null,
     @SerialName("time_taken")
-    val timeTaken: String? = null,
+    val timeTaken: String? = null
 )

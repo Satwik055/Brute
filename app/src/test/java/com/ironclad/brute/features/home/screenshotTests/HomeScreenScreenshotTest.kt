@@ -1,6 +1,6 @@
 package com.ironclad.brute.features.home.screenshotTests
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.navigation.compose.rememberNavController
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -21,10 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
-class HomeScreenScreenshotTest(
-    private val width: Int,
-    private val height: Int
-) {
+class HomeScreenScreenshotTest(private val width: Int, private val height: Int) {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -51,10 +48,7 @@ class HomeScreenScreenshotTest(
         )
     }
 
-    private fun captureScreen(
-        state: AllStudentState,
-        stateName: String
-    ) {
+    private fun captureScreen(state: AllStudentState, stateName: String) {
         // Disable automatic animation advancement for loading
         if (state.isLoading) {
             composeTestRule.mainClock.autoAdvance = false
@@ -77,7 +71,9 @@ class HomeScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/java/com/ironclad/brute/features/home/screenshotTests/golden/$stateName/${width}x$height.png",            roborazziOptions = RoborazziOptions(
+            filePath = "src/test/java/com/ironclad/brute/features/home/" +
+                "screenshotTests/golden/$stateName/${width}x$height.png",
+            roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
                     changeThreshold = 0.001f // 0.1% tolerance
                 )
@@ -131,4 +127,3 @@ class HomeScreenScreenshotTest(
         )
     }
 }
-

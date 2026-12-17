@@ -29,7 +29,6 @@ class StudentRepositoryIntegrationTest {
 
     @Test
     fun getAllStudent_returnsStudentList() = runTest {
-
         // Arrange
         val response = JsonFixtureLoader.load(
             "fixtures/students/get_all_students_success.json"
@@ -56,10 +55,8 @@ class StudentRepositoryIntegrationTest {
         assertEquals("/students?page=1&limit=100", request.path)
     }
 
-
     @Test
     fun searchStudentByName_returnsMatchingStudents() = runTest {
-
         // Arrange
         val query = "Rahul"
         val response = JsonFixtureLoader.load(
@@ -88,10 +85,8 @@ class StudentRepositoryIntegrationTest {
         assertEquals(query, request.requestUrl?.queryParameter("q"))
     }
 
-
     @Test
     fun getStudentById_returnsStudent() = runTest {
-
         // Arrange
         val studentId = 1
         val response = JsonFixtureLoader.load(
@@ -118,10 +113,8 @@ class StudentRepositoryIntegrationTest {
         assertEquals("/students/$studentId", request.path)
     }
 
-
     @Test
     fun getAllStudent_onHttpError_throwsException() = runTest {
-
         // Arrange
         mockWebServer.enqueue(
             MockResponse()

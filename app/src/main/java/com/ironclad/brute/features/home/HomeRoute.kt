@@ -1,15 +1,21 @@
 package com.ironclad.brute.features.home
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,11 +31,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchbar
+import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.fontFamily
-import com.ironclad.brute.core.main.ScreenDetail
 import com.ironclad.brute.core.main.ScreenSearch
 import com.ironclad.brute.features.home.sections.AllStudentSection
-
 
 @Composable
 fun HomeRoute(
@@ -47,7 +52,6 @@ fun HomeRoute(
     )
 }
 
-
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
@@ -58,13 +62,14 @@ fun HomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(Black)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+            )
             .padding(start = 16.dp, top = 16.dp, end = 16.dp)
     ) {
         Text(
             text = "Brute.",
-            modifier = Modifier.clickable {
-                navController.navigate(ScreenDetail)
-            },
             fontFamily = fontFamily,
             fontSize = 31.sp,
             color = Color.White,
@@ -89,7 +94,8 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .windowInsetsPadding(WindowInsets.navigationBars),
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
@@ -99,13 +105,13 @@ fun HomeScreen(
                 }
             }
 
-
             // Error state
             state.error.isNotEmpty() -> {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .windowInsetsPadding(WindowInsets.navigationBars),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
@@ -137,7 +143,8 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f),
+                        .weight(1f)
+                        .windowInsetsPadding(WindowInsets.navigationBars),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(

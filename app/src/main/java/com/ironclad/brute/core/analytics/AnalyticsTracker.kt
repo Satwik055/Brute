@@ -12,6 +12,7 @@ object AnalyticsConstants {
     const val BUCKET_ZERO = "0"
     const val BUCKET_1_5 = "1_5"
     const val BUCKET_6_PLUS = "6_plus"
+    private const val SMALL_RESULT_BUCKET_MAX = 5
 
     fun normalizeProfileSource(source: String): String = when (source) {
         SOURCE_HOME, SOURCE_SEARCH -> source
@@ -20,7 +21,7 @@ object AnalyticsConstants {
 
     fun resultCountBucket(count: Int): String = when {
         count <= 0 -> BUCKET_ZERO
-        count <= 5 -> BUCKET_1_5
+        count <= SMALL_RESULT_BUCKET_MAX -> BUCKET_1_5
         else -> BUCKET_6_PLUS
     }
 }

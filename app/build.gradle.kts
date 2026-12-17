@@ -1,10 +1,15 @@
+import dev.detekt.gradle.Detekt
 import java.util.Properties
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
 plugins {
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotiln.serializer.plugin)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.dependency.analysis)
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
@@ -16,9 +21,8 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-fun signingValue(key: String): String? =
-    System.getenv(key)?.takeIf { it.isNotBlank() }
-        ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
+fun signingValue(key: String): String? = System.getenv(key)?.takeIf { it.isNotBlank() }
+    ?: keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }
 
 android {
 
@@ -42,12 +46,16 @@ android {
     }
 
     namespace = "com.ironclad.brute"
-    compileSdk = 34
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.ironclad.brute"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 37
         versionCode = System.getenv("VERSION_CODE")?.toInt() ?: 1
         versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
 
@@ -77,8 +85,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
         compose = true
@@ -91,19 +99,47 @@ android {
     }
 }
 
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}
+
+tasks.withType<Detekt>().configureEach {
+    reports {
+        html.required.set(true)
+        checkstyle.required.set(false)
+        markdown.required.set(false)
+        sarif.required.set(false)
+    }
+}
+
+ktlint {
+    android.set(true)
+    ignoreFailures.set(false)
+    reporters {
+        reporter(ReporterType.HTML)
+        reporter(ReporterType.PLAIN)
+    }
+    filter {
+        exclude("**/generated/**")
+        exclude("**/build/**")
+    }
+}
+
 dependencies {
-    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
-    implementation("com.google.firebase:firebase-crashlytics")
-    implementation("com.google.firebase:firebase-analytics")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
     // Screenshot testing
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
 
-    //screenshot testing
+    // screenshot testing
     testImplementation(libs.androidx.navigation.testing)
 
-    //coroutine testing
+    // coroutine testing
     testImplementation(libs.kotlinx.coroutines.test)
     // Compose UI testing on the JVM
     testImplementation(platform(libs.androidx.compose.bom))
@@ -129,20 +165,17 @@ dependencies {
 
     implementation(project(":designsystem"))
 
-    //Ktor
+    // Ktor
     implementation(libs.ktor.core)
     implementation(libs.ktor.cio)
     implementation(libs.ktor.client.android)
     implementation(libs.ktor.utils)
-    implementation("io.ktor:ktor-client-logging:2.3.12")
+    implementation(libs.ktor.client.logging)
 
-    //Retrofit
+    // Retrofit
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.retrofit.converter.kotlinx.serialization)
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
-
-
-
 }

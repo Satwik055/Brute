@@ -1,8 +1,11 @@
 
 package com.ironclad.brute.resilience
 
-import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -29,7 +32,10 @@ class NetworkResilienceTest {
         automation.executeShellCommand(command).use {
             android.os.ParcelFileDescriptor
                 .AutoCloseInputStream(it).use { stream ->
-                    stream.readBytes()
+                    val buffer = ByteArray(1024)
+                    while (stream.read(buffer) != -1) {
+                        // Drain command output so the shell process completes cleanly.
+                    }
                 }
         }
     }
@@ -46,7 +52,13 @@ class NetworkResilienceTest {
 
     private fun waitForNetwork(timeoutMillis: Long = 30_000) {
         val uri = URI(Constants.STUDENT_SERVICE_BASE_URL)
-        val port = if (uri.port != -1) uri.port else if (uri.scheme == "https") 443 else 80
+        val port = if (uri.port != -1) {
+            uri.port
+        } else if (uri.scheme == "https") {
+            443
+        } else {
+            80
+        }
         val deadline = System.currentTimeMillis() + timeoutMillis
 
         while (System.currentTimeMillis() < deadline) {
@@ -74,7 +86,6 @@ class NetworkResilienceTest {
         disableNetwork()
 
         ActivityScenario.launch(MainActivity::class.java).use {
-
             composeTestRule.waitUntil(timeoutMillis = 60_000) {
                 composeTestRule
                     .onAllNodesWithTag("home_error_message")
@@ -96,7 +107,6 @@ class NetworkResilienceTest {
         disableNetwork()
 
         ActivityScenario.launch(MainActivity::class.java).use {
-
             composeTestRule.waitUntil(timeoutMillis = 60_000) {
                 composeTestRule
                     .onAllNodesWithTag("home_error_message")
@@ -108,7 +118,6 @@ class NetworkResilienceTest {
         waitForNetwork()
 
         ActivityScenario.launch(MainActivity::class.java).use {
-
             composeTestRule.waitUntil(timeoutMillis = 60_000) {
                 composeTestRule
                     .onAllNodesWithTag("home_student_list")

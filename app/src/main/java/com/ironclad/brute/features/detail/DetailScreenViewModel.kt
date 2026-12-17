@@ -18,7 +18,7 @@ class DetailScreenViewModel(
 ) : ViewModel() {
 
     private val _detailScreenState = mutableStateOf(DetailScreenState())
-    val detailScreenState:State<DetailScreenState> = _detailScreenState
+    val detailScreenState: State<DetailScreenState> = _detailScreenState
 
     private var lastStudentId: Int? = null
 
@@ -28,21 +28,18 @@ class DetailScreenViewModel(
         getStudentById(studentId)
     }
 
-    fun getStudentById(id:Int){
+    fun getStudentById(id: Int) {
         lastStudentId = id
         viewModelScope.launch {
-
             _detailScreenState.value = DetailScreenState(isLoading = true)
             try {
                 crashReporter.setCustomKey("student_id", id.toString())
                 crashReporter.log("Fetching student detail (id=$id)")
                 val student = repository.getStudentById(id)
                 _detailScreenState.value = DetailScreenState(student = student)
-            }
-            catch (e: CancellationException) {
+            } catch (e: CancellationException) {
                 throw e
-            }
-            catch (e:Exception){
+            } catch (e: Exception) {
                 crashReporter.recordException(e)
                 _detailScreenState.value = DetailScreenState(error = e.toUserFriendlyMessage())
             }
