@@ -165,3 +165,46 @@ jobs:
             app/src/test/**/*_compare.png
           if-no-files-found: ignore
           retention-days: 14
+
+  app-lint-checks:
+    name: Lint Checks
+    runs-on: ubuntu-latest
+
+    needs: detect-changes
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run lint checks
+        run: ./gradlew :app:ktlintCheck :app:detekt :app:lintDebug :app:projectHealth --continue
+
+      - name: Upload lint reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-lint-reports
+          path: |
+            app/build/reports/ktlint/
+            app/build/reports/detekt/
+            app/build/reports/lint-results-debug.*
+            app/build/reports/dependency-analysis/
+          if-no-files-found: ignore
+          retention-days: 14

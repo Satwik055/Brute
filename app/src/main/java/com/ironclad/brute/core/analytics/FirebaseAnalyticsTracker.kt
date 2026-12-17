@@ -4,9 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 
-class FirebaseAnalyticsTracker(
-    context: Context
-) : AnalyticsTracker {
+class FirebaseAnalyticsTracker(context: Context) : AnalyticsTracker {
 
     private val firebaseAnalytics = FirebaseAnalytics.getInstance(context.applicationContext)
 

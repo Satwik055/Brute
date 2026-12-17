@@ -14,7 +14,9 @@ android {
     }
 
     compileSdk {
-        version = release(34)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     testOptions {

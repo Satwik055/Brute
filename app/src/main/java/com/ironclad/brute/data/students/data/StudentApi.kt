@@ -9,10 +9,7 @@ import retrofit2.http.Query
 
 @SuppressLint("UnsafeOptInUsageError")
 @Serializable
-data class StudentListResponse(
-    val students: List<Student>,
-    val hasMore: Boolean
-)
+data class StudentListResponse(val students: List<Student>, val hasMore: Boolean)
 
 interface StudentApi {
 
@@ -23,12 +20,8 @@ interface StudentApi {
     ): StudentListResponse
 
     @GET("students/search")
-    suspend fun searchStudents(
-        @Query("q") query: String
-    ): List<Student>
+    suspend fun searchStudents(@Query("q") query: String): List<Student>
 
     @GET("students/{id}")
-    suspend fun getStudentById(
-        @Path("id") id: Int
-    ): Student
+    suspend fun getStudentById(@Path("id") id: Int): Student
 }

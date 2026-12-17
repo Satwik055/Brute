@@ -1,8 +1,8 @@
 package com.ironclad.brute.features.home.unitTests
 
+import com.ironclad.brute.features.home.HomeViewModel
 import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
-import com.ironclad.brute.features.home.HomeViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
@@ -11,12 +11,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.junit.Before
+import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -36,7 +36,6 @@ class HomeViewModelTest {
 
     @Test
     fun fetchStudents_onSuccess_updatesStudentList() = runTest {
-
         // Arrange
         val expectedStudents = StudentFixtures.students
         fakeRepository.students = expectedStudents
@@ -53,12 +52,14 @@ class HomeViewModelTest {
         assertTrue(state.error.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
         assertEquals(listOf("Fetching all students"), fakeCrashReporter.logs)
-        assertEquals(expectedStudents.size.toString(), fakeCrashReporter.customKeys["home_student_count"])
+        assertEquals(
+            expectedStudents.size.toString(),
+            fakeCrashReporter.customKeys["home_student_count"]
+        )
     }
 
     @Test
     fun fetchStudents_onFailure_updatesErrorState() = runTest {
-
         // Arrange
         val expectedError = "Something went wrong. Please try again."
         val expectedException = Exception("Network error")
@@ -77,10 +78,8 @@ class HomeViewModelTest {
         assertEquals(listOf(expectedException), fakeCrashReporter.recordedExceptions)
     }
 
-
     @Test
     fun fetchStudents_setsLoadingState() = runTest {
-
         // Arrange
         fakeRepository.delayMillis = 1000
 

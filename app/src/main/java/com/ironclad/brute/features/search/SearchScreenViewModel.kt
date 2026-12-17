@@ -23,6 +23,10 @@ class SearchScreenViewModel(
     private val crashReporter: CrashReporter = FirebaseCrashReporter()
 ) : ViewModel() {
 
+    private companion object {
+        const val SEARCH_DEBOUNCE_MILLIS = 500L
+    }
+
     private val _searchResultState = mutableStateOf(SearchResultState())
     val searchResultState = _searchResultState
 
@@ -50,7 +54,7 @@ class SearchScreenViewModel(
     private fun observeSearchText() {
         viewModelScope.launch {
             _searchText
-                .debounce(500)
+                .debounce(SEARCH_DEBOUNCE_MILLIS)
                 .collectLatest { input ->
                     if (input.isBlank()) {
                         searchJob?.cancel()

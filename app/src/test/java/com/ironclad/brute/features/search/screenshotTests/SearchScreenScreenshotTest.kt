@@ -1,6 +1,6 @@
 package com.ironclad.brute.features.search.screenshotTests
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.navigation.compose.rememberNavController
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -21,10 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
-class SearchScreenScreenshotTest(
-    private val width: Int,
-    private val height: Int,
-) {
+class SearchScreenScreenshotTest(private val width: Int, private val height: Int) {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -33,29 +30,25 @@ class SearchScreenScreenshotTest(
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(
-            name = "{0}x{1}",
+            name = "{0}x{1}"
         )
         fun screenSizes(): List<Array<Int>> = listOf(
             arrayOf(320, 640),
             arrayOf(360, 800),
             arrayOf(412, 915),
             arrayOf(600, 960),
-            arrayOf(800, 1280),
+            arrayOf(800, 1280)
         )
     }
 
     @Before
     fun setup() {
         RuntimeEnvironment.setQualifiers(
-            "w${width}dp-h${height}dp-port-mdpi",
+            "w${width}dp-h${height}dp-port-mdpi"
         )
     }
 
-    private fun captureScreen(
-        searchText: String,
-        state: SearchResultState,
-        stateName: String,
-    ) {
+    private fun captureScreen(searchText: String, state: SearchResultState, stateName: String) {
         if (state.isLoading) {
             composeTestRule.mainClock.autoAdvance = false
         }
@@ -67,7 +60,7 @@ class SearchScreenScreenshotTest(
                     state = state,
                     searchText = searchText,
                     onSearchTextChange = {},
-                    autoFocus = false,
+                    autoFocus = false
                 )
             }
         }
@@ -79,12 +72,13 @@ class SearchScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/java/com/ironclad/brute/features/search/screenshotTests/golden/$stateName/${width}x$height.png",
+            filePath = "src/test/java/com/ironclad/brute/features/search/" +
+                "screenshotTests/golden/$stateName/${width}x$height.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
-                    changeThreshold = 0.001f, // 0.1% tolerance
-                ),
-            ),
+                    changeThreshold = 0.001f // 0.1% tolerance
+                )
+            )
         )
     }
 
@@ -93,7 +87,7 @@ class SearchScreenScreenshotTest(
         captureScreen(
             searchText = "",
             state = SearchResultState(),
-            stateName = "initial",
+            stateName = "initial"
         )
     }
 
@@ -102,9 +96,9 @@ class SearchScreenScreenshotTest(
         captureScreen(
             searchText = "Aarav",
             state = SearchResultState(
-                student = StudentFixtures.students,
+                student = StudentFixtures.students
             ),
-            stateName = "short_list_success",
+            stateName = "short_list_success"
         )
     }
 
@@ -113,9 +107,9 @@ class SearchScreenScreenshotTest(
         captureScreen(
             searchText = "a",
             state = SearchResultState(
-                student = StudentFixtures.manyStudents,
+                student = StudentFixtures.manyStudents
             ),
-            stateName = "long_list_success",
+            stateName = "long_list_success"
         )
     }
 
@@ -124,7 +118,7 @@ class SearchScreenScreenshotTest(
         captureScreen(
             searchText = "Aarav",
             state = SearchResultState(isLoading = true),
-            stateName = "loading",
+            stateName = "loading"
         )
     }
 
@@ -133,9 +127,9 @@ class SearchScreenScreenshotTest(
         captureScreen(
             searchText = "Unknown",
             state = SearchResultState(
-                error = "No result found",
+                error = "No result found"
             ),
-            stateName = "error",
+            stateName = "error"
         )
     }
 
@@ -145,9 +139,9 @@ class SearchScreenScreenshotTest(
             searchText = "Aarav",
             state = SearchResultState(
                 error = "No internet connection",
-                canRetry = true,
+                canRetry = true
             ),
-            stateName = "retryable_error",
+            stateName = "retryable_error"
         )
     }
 }

@@ -1,7 +1,7 @@
 package com.ironclad.brute.features.home.integrationTests
 
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -38,7 +38,6 @@ class HomeScreenNavigationTest {
     @Before
     fun setup() {
         composeTestRule.setContent {
-
             navController = TestNavHostController(
                 LocalContext.current
             )
@@ -71,7 +70,6 @@ class HomeScreenNavigationTest {
 
     @Test
     fun clickingSearchBar_navigatesToSearch() {
-
         // Act
         composeTestRule
             .onNodeWithTag("home_search_bar")
@@ -88,7 +86,6 @@ class HomeScreenNavigationTest {
 
     @Test
     fun clickingStudent_navigatesToDetails() {
-
         // Act
         composeTestRule
             .onNodeWithTag("home_student_1")
@@ -105,7 +102,6 @@ class HomeScreenNavigationTest {
 
     @Test
     fun clickingStudent_passesCorrectStudentId() {
-
         // Arrange
         val expectedStudentId = 2
 
@@ -123,5 +119,4 @@ class HomeScreenNavigationTest {
             assertEquals(expectedStudentId, route.id)
         }
     }
-
 }

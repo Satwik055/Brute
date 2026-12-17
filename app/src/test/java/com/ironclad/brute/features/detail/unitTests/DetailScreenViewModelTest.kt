@@ -1,8 +1,8 @@
 package com.ironclad.brute.features.detail.unitTests
 
+import com.ironclad.brute.features.detail.DetailScreenViewModel
 import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
-import com.ironclad.brute.features.detail.DetailScreenViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
@@ -50,7 +50,10 @@ class DetailScreenViewModelTest {
         assertFalse(state.isLoading)
         assertTrue(state.error.isEmpty())
         assertTrue(fakeCrashReporter.recordedExceptions.isEmpty())
-        assertEquals(listOf("Fetching student detail (id=${expectedStudent.id})"), fakeCrashReporter.logs)
+        assertEquals(
+            listOf("Fetching student detail (id=${expectedStudent.id})"),
+            fakeCrashReporter.logs
+        )
         assertEquals(expectedStudent.id.toString(), fakeCrashReporter.customKeys["student_id"])
     }
 

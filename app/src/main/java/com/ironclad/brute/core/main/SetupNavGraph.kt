@@ -15,11 +15,8 @@ import com.ironclad.brute.features.home.HomeRoute
 import com.ironclad.brute.features.search.SearchRoute
 import kotlinx.serialization.Serializable
 
-
 @Composable
-fun SetupNavGraph(
-    crashReporter: CrashReporter = remember { FirebaseCrashReporter() }
-) {
+fun SetupNavGraph(crashReporter: CrashReporter = remember { FirebaseCrashReporter() }) {
     val navController = rememberNavController()
 
     NavHost(
@@ -61,9 +58,5 @@ object ScreenHome
 @Serializable
 object ScreenSearch
 
-
 @Serializable
-data class ScreenDetail(
-    val id: Int,
-    val source: String = AnalyticsConstants.SOURCE_UNKNOWN
-)
+data class ScreenDetail(val id: Int, val source: String = AnalyticsConstants.SOURCE_UNKNOWN)

@@ -1,8 +1,8 @@
 package com.ironclad.brute.features.search.unitTests
 
+import com.ironclad.brute.features.search.SearchScreenViewModel
 import com.ironclad.brute.support.fake.FakeCrashReporter
 import com.ironclad.brute.support.fake.FakeStudentRepository
-import com.ironclad.brute.features.search.SearchScreenViewModel
 import com.ironclad.brute.support.fixture.StudentFixtures
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse

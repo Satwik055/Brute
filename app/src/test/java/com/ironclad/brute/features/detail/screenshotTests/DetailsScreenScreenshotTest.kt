@@ -1,6 +1,6 @@
 package com.ironclad.brute.features.detail.screenshotTests
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -20,10 +20,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
-class DetailsScreenScreenshotTest(
-    private val width: Int,
-    private val height: Int,
-) {
+class DetailsScreenScreenshotTest(private val width: Int, private val height: Int) {
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -32,28 +29,25 @@ class DetailsScreenScreenshotTest(
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(
-            name = "{0}x{1}",
+            name = "{0}x{1}"
         )
         fun screenSizes(): List<Array<Int>> = listOf(
             arrayOf(320, 640),
             arrayOf(360, 800),
             arrayOf(412, 915),
             arrayOf(600, 960),
-            arrayOf(800, 1280),
+            arrayOf(800, 1280)
         )
     }
 
     @Before
     fun setup() {
         RuntimeEnvironment.setQualifiers(
-            "w${width}dp-h${height}dp-port-mdpi",
+            "w${width}dp-h${height}dp-port-mdpi"
         )
     }
 
-    private fun captureScreen(
-        state: DetailScreenState,
-        stateName: String,
-    ) {
+    private fun captureScreen(state: DetailScreenState, stateName: String) {
         if (state.isLoading) {
             composeTestRule.mainClock.autoAdvance = false
         }
@@ -61,7 +55,7 @@ class DetailsScreenScreenshotTest(
         composeTestRule.setContent {
             BruteTheme {
                 DetailScreen(
-                    state = state,
+                    state = state
                 )
             }
         }
@@ -73,12 +67,13 @@ class DetailsScreenScreenshotTest(
         composeTestRule.waitForIdle()
 
         composeTestRule.onRoot().captureRoboImage(
-            filePath = "src/test/java/com/ironclad/brute/features/detail/screenshotTests/golden/$stateName/${width}x$height.png",
+            filePath = "src/test/java/com/ironclad/brute/features/detail/" +
+                "screenshotTests/golden/$stateName/${width}x$height.png",
             roborazziOptions = RoborazziOptions(
                 compareOptions = RoborazziOptions.CompareOptions(
-                    changeThreshold = 0.001f, // 0.1% tolerance
-                ),
-            ),
+                    changeThreshold = 0.001f // 0.1% tolerance
+                )
+            )
         )
     }
 
@@ -86,9 +81,9 @@ class DetailsScreenScreenshotTest(
     fun detailScreen_shortContentSuccess() {
         captureScreen(
             state = DetailScreenState(
-                student = StudentFixtures.shortDetailStudent,
+                student = StudentFixtures.shortDetailStudent
             ),
-            stateName = "short_content_success",
+            stateName = "short_content_success"
         )
     }
 
@@ -96,9 +91,9 @@ class DetailsScreenScreenshotTest(
     fun detailScreen_normalContentSuccess() {
         captureScreen(
             state = DetailScreenState(
-                student = StudentFixtures.normalDetailStudent,
+                student = StudentFixtures.normalDetailStudent
             ),
-            stateName = "normal_content_success",
+            stateName = "normal_content_success"
         )
     }
 
@@ -106,9 +101,9 @@ class DetailsScreenScreenshotTest(
     fun detailScreen_longContentSuccess() {
         captureScreen(
             state = DetailScreenState(
-                student = StudentFixtures.longDetailStudent,
+                student = StudentFixtures.longDetailStudent
             ),
-            stateName = "long_content_success",
+            stateName = "long_content_success"
         )
     }
 
@@ -116,7 +111,7 @@ class DetailsScreenScreenshotTest(
     fun detailScreen_loading() {
         captureScreen(
             state = DetailScreenState(isLoading = true),
-            stateName = "loading",
+            stateName = "loading"
         )
     }
 
@@ -124,9 +119,9 @@ class DetailsScreenScreenshotTest(
     fun detailScreen_error() {
         captureScreen(
             state = DetailScreenState(
-                error = "Failed to load student details",
+                error = "Failed to load student details"
             ),
-            stateName = "error",
+            stateName = "error"
         )
     }
 }

@@ -18,8 +18,7 @@ class HomeViewModel(
 ) : ViewModel() {
 
     private val _allStudentState = mutableStateOf(AllStudentState())
-    val allStudentState:State<AllStudentState> = _allStudentState
-
+    val allStudentState: State<AllStudentState> = _allStudentState
 
     init {
         getAllStudents()
@@ -30,20 +29,23 @@ class HomeViewModel(
         getAllStudents()
     }
 
-    private fun getAllStudents(){
+    private fun getAllStudents() {
         viewModelScope.launch {
             _allStudentState.value = AllStudentState(isLoading = true)
-            try{
+            try {
                 crashReporter.log("Fetching all students")
                 val allStudent = studentRepository.getAllStudent()
                 crashReporter.setCustomKey("home_student_count", allStudent.size.toString())
-                _allStudentState.value = _allStudentState.value.copy(student = allStudent, isLoading = false) }
-            catch (e: CancellationException) {
+                _allStudentState.value =
+                    _allStudentState.value.copy(student = allStudent, isLoading = false)
+            } catch (
+                e: CancellationException
+            ) {
                 throw e
-            }
-            catch (e:Exception){
+            } catch (e: Exception) {
                 crashReporter.recordException(e)
-                _allStudentState.value = AllStudentState(error = e.toUserFriendlyMessage(), isLoading = false)
+                _allStudentState.value =
+                    AllStudentState(error = e.toUserFriendlyMessage(), isLoading = false)
             }
         }
     }

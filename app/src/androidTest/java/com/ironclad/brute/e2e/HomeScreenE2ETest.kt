@@ -1,8 +1,13 @@
 
 package com.ironclad.brute.e2e
 
-import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ironclad.brute.core.main.MainActivity
 import org.junit.Rule
@@ -17,7 +22,6 @@ class HomeScreenE2ETest {
 
     @Test
     fun launchApp_displaysStudentList() {
-
         composeTestRule.waitUntil(timeoutMillis = 15_000) {
             composeTestRule
                 .onAllNodesWithTag("home_student_list")
@@ -35,7 +39,6 @@ class HomeScreenE2ETest {
 
     @Test
     fun selectingStudent_displaysStudentDetails() {
-
         // Replace with your own authorized student ID.
         val studentId = 2
 

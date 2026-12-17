@@ -4,9 +4,9 @@ import com.ironclad.brute.data.students.domain.model.Student
 
 interface StudentRepository {
 
-    suspend fun searchStudentByName(name:String):List<Student>
+    suspend fun searchStudentByName(name: String): List<Student>
 
-    suspend fun getAllStudent():List<Student>
+    suspend fun getAllStudent(): List<Student>
 
-    suspend fun getStudentById(id:Int): Student
+    suspend fun getStudentById(id: Int): Student
 }
