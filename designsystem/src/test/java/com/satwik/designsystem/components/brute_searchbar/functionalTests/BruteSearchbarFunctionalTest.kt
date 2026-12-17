@@ -66,7 +66,11 @@ class BruteSearchbarFunctionalTest {
     @Test
     fun searchbar_multipleClicksInvokeCallback() {
         renderSearchbar()
-        repeat(3) { searchbar.performTouchInput { click() } }
+        repeat(3) {
+            searchbar.performTouchInput { click() }
+            compose.mainClock.advanceTimeBy(1000L)
+            compose.waitForIdle()
+        }
         assertClicks(3)
     }
 }

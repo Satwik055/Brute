@@ -42,12 +42,16 @@ android {
     }
 
     namespace = "com.ironclad.brute"
-    compileSdk = 34
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.ironclad.brute"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 37
         versionCode = System.getenv("VERSION_CODE")?.toInt() ?: 1
         versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
 
@@ -77,8 +81,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
         compose = true
@@ -92,9 +96,9 @@ android {
 }
 
 dependencies {
-    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
-    implementation("com.google.firebase:firebase-crashlytics")
-    implementation("com.google.firebase:firebase-analytics")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
     // Screenshot testing
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
@@ -134,7 +138,7 @@ dependencies {
     implementation(libs.ktor.cio)
     implementation(libs.ktor.client.android)
     implementation(libs.ktor.utils)
-    implementation("io.ktor:ktor-client-logging:2.3.12")
+    implementation(libs.ktor.client.logging)
 
     //Retrofit
     implementation(libs.retrofit.core)
