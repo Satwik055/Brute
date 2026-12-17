@@ -10,41 +10,42 @@ The CI pipeline follows a module-oriented architecture, prioritising simplicity,
 
 The project maintains a single CI workflow defined in `.github/workflows/ci.yml`.
 
-Each module has an independent CI job.
+Each module has dedicated CI jobs.
 
 | Module | CI Job | Runner |
 |---|---|---|
 | `:app` | Application Tests | Ubuntu |
+| `:app` | Lint Checks | Ubuntu |
 | `:designsystem` | Design System Tests | Ubuntu |
 
-Each eligible test job runs on an independent runner. When both are eligible, they can execute in parallel after the lightweight Detect Changes job.
+Each eligible test and lint job runs on an independent runner in parallel after the lightweight Detect Changes job.
 
 ### Design rationale
 
-- Independent module-level pass/fail statuses.
+- Independent module-level and check-level pass/fail statuses.
 - Clear visibility in GitHub Actions.
-- Independent test execution and reporting.
+- Independent test and linting execution and reporting.
 - Parallel execution to reduce overall feedback time.
-- Easy extension as new modules are introduced.
+- Easy extension as new modules or checks are introduced.
 
 ## 3. Workflow Triggers
 
-| Event | Detect Changes | Application Tests | Design System Tests |
-|---|---|---|---|
-| PR targeting `dev` | Run | Run | Skip |
-| PR targeting `master` | Run | Run | Run |
-| Push to `master` (including merges) | Run | Run | Run |
-| Push to `dev` without a PR event | No run | No run | No run |
+| Event | Detect Changes | Application Tests | Lint Checks | Design System Tests |
+|---|---|---|---|---|
+| PR targeting `dev` | Run | Run | Run | Skip |
+| PR targeting `master` | Run | Run | Run | Run |
+| Push to `master` (including merges) | Run | Run | Run | Run |
+| Push to `dev` without a PR event | No run | No run | No run | No run |
 
-The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting dev regardless of changed files. Production PRs and post-merge CI retain both suites.
+The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run both Application Tests and Lint Checks. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
 
 ### Documentation-only filtering
 
 - Detect Changes compares the PR head against its merge base, or the before and after commits for a push.
-- If every changed path ends in `.md`, both test jobs are skipped. GitHub treats skipped jobs as successful for required status checks.
-- Non-Markdown changes, mixed changes and empty diffs run the eligible suites shown above.
+- If every changed path ends in `.md`, all test and linting jobs are skipped. GitHub treats skipped jobs as successful for required status checks.
+- Non-Markdown changes, mixed changes and empty diffs run the eligible jobs shown above.
 - Renames are evaluated as deletions and additions.
-- If change detection fails, eligible test jobs fail rather than silently skipping; Design System Tests remain skipped on dev PRs.
+- If change detection fails, eligible downstream jobs fail rather than silently skipping; Design System Tests remain skipped on `dev` PRs.
 - Workflow-level path exclusions are not used.
 
 Changed-module filtering is not implemented; design system execution is filtered by suite.
@@ -60,6 +61,21 @@ Command:
 `./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.UnitTestSuite" --tests "com.ironclad.brute.suite.IntegrationTestSuite" --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
 
 Executes the application's registered unit, integration, and screenshot suites in one CI step, with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
+
+### Application Lint Checks
+
+Command:
+
+`./gradlew :app:ktlintCheck :app:detekt :app:lintDebug :app:projectHealth --continue`
+
+Runs four lint checks for `:app` in a dedicated CI step (`--continue` ensures all four tools run and generate reports even if an earlier check fails):
+
+| Tool | Gradle Task | Configuration | Purpose |
+|---|---|---|---|
+| ktlint | `:app:ktlintCheck` | [.editorconfig](../.editorconfig) | Enforces Kotlin formatting rules across `:app` (`kotlinScript`, `main`, `test`, and `androidTest`). |
+| Detekt | `:app:detekt` | [config/detekt/detekt.yml](../config/detekt/detekt.yml) | Performs Kotlin code smell, complexity, and style linting across `:app`. |
+| Android Lint | `:app:lintDebug` | Default AGP Lint rules | Checks Android API usage, unused resources, version/SDK issues, and correctness in `:app`. |
+| Dependency Analysis | `:app:projectHealth` | `com.autonomousapps.dependency-analysis` | Audits `:app` for unused, transitive, or misconfigured dependencies and writes `project-health-report.txt` (advisory by default). |
 
 ### Design System Tests
 
@@ -85,14 +101,15 @@ Gradle executes the selected suites; their JUnit suite classes maintain explicit
 - Test failures must not be silently ignored.
 - Test reports and available screenshot differences must be uploaded even when tests fail.
 
-## 6. Test Reports and Artifacts
+## 6. Reports and Artifacts
 
-Each module maintains independent CI artifacts containing:
+Each module and job maintains independent CI artifacts containing:
 
-- Gradle HTML test reports.
+- Gradle HTML test reports (`app-test-reports`, `designsystem-test-reports`).
 - JUnit XML test results.
-- Available screenshot comparison images.
-- Test failure information.
+- Available screenshot comparison images (`app-screenshot-differences`, `designsystem-screenshot-differences`).
+- Lint reports (`app-lint-reports`: `app/build/reports/ktlint/`, `app/build/reports/detekt/`, `app/build/reports/lint-results-debug.*`, and `app/build/reports/dependency-analysis/`).
+- Test or check failure information.
 
 Artifacts are retained for 14 days.
 
@@ -131,12 +148,14 @@ This document must be updated whenever an approved change alters the CI strategy
 - `dev` is the default branch.
 - Development Branch Protection is active and explicitly targets `refs/heads/dev`. It requires PRs and Application Tests, blocks deletion and force pushes, and requires zero approving reviews.
 - Master Branch Protection is active and explicitly targets `refs/heads/master`. It requires PRs and both Application Tests and Design System Tests, blocks deletion and force pushes, and requires zero approving reviews.
+- Note: `Lint Checks` runs on PRs to both `dev` and `master` as an independent status check; add it to branch protection required checks on GitHub if you want failed lint checks to hard-block merges.
 - Auto-merge is disabled and automatic head-branch deletion is enabled. Temporary branches are cleaned up where GitHub permits.
 - Retain both long-lived branches; both are protected against deletion.
 
 ## 10. Source of Truth
 
 - `.github/workflows/ci.yml` — CI implementation.
+- `.github/dependabot.yml` — Automated weekly Gradle dependency update PRs.
 - `docs/ci.md` — CI architecture, strategy, and design decisions.
 - `AGENTS.md` — Agent-specific rules and restrictions.
 
