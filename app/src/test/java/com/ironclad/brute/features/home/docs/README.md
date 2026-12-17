@@ -59,7 +59,7 @@
 
 ### Common visual expectations
 
-Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify `16 dp` top and horizontal outer padding, the `"Brute."` `31 sp` semi-bold white header, `28 dp` spacing above `BruteSearchbar`, `40 dp` spacing above the state content area, centered loading/empty/error content, and no unintended clipping or overlapping on narrow (`320×640`) or tablet (`600×960`, `800×1280`) layouts.
+Roborazzi enforces root-level pixel comparison within a `0.1%` (`0.001f`) threshold against approved baselines. For manual visual review across all five screen sizes, verify the `Black` screen background, `16 dp` top and horizontal outer padding, the `"Brute."` `31 sp` semi-bold white header, `28 dp` spacing above `BruteSearchbar`, `40 dp` spacing above the state content area, centered loading/empty/error content, and no unintended clipping or overlapping on narrow (`320×640`) or tablet (`600×960`, `800×1280`) layouts.
 
 ## 3. Test Environment
 

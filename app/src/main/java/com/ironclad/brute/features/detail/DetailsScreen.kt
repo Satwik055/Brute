@@ -1,5 +1,6 @@
 package com.ironclad.brute.features.detail
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
@@ -33,6 +35,7 @@ import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
 import com.ironclad.brute.core.designsystem.components.BruteButton
+import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.designsystem.theme.fontFamily
 import com.ironclad.brute.data.students.domain.model.Student
@@ -79,6 +82,8 @@ fun DetailScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .background(Black)
+            .safeDrawingPadding()
             .padding(16.dp)
     ) {
         BruteTheme {

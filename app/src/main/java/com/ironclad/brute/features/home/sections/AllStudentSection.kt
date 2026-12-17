@@ -1,6 +1,9 @@
 package com.ironclad.brute.features.home.sections
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
@@ -23,8 +26,8 @@ fun AllStudentSection(
     LazyColumn(
         modifier = modifier
             .background(color = onSurface)
-            .testTag("home_student_list")
-
+            .testTag("home_student_list"),
+        contentPadding = WindowInsets.navigationBars.asPaddingValues()
     ) {
         itemsIndexed(allStudents){index, student->
             BruteListItem(

@@ -1,6 +1,11 @@
 package com.ironclad.brute.features.search
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
@@ -23,7 +28,10 @@ fun SearchResultsSection(
     LazyColumn(
         modifier = modifier
             .background(color = onSurface)
-            .testTag("search_student_list")
+            .testTag("search_student_list"),
+        contentPadding = WindowInsets.safeDrawing
+            .only(WindowInsetsSides.Bottom)
+            .asPaddingValues()
     ) {
         itemsIndexed(searchResult){index, student->
             BruteListItem(
