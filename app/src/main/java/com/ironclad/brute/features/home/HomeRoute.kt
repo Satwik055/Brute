@@ -62,9 +62,6 @@ fun HomeScreen(
     ) {
         Text(
             text = "Brute.",
-            modifier = Modifier.clickable {
-                navController.navigate(ScreenDetail)
-            },
             fontFamily = fontFamily,
             fontSize = 31.sp,
             color = Color.White,
