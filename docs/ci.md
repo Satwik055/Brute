@@ -34,10 +34,10 @@ Each eligible test and lint job runs on an independent runner in parallel after 
 |---|---|---|---|---|
 | PR targeting `dev` | Run | Run | Run | Skip |
 | PR targeting `master` | Run | Run | Run | Run |
-| Push to `master` (including merges) | Run | Run | Run | Run |
-| Push to `dev` without a PR event | No run | No run | No run | No run |
+| PR merge to `master` (`push` event) | Run | Run | Run | Run |
+| Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
 
-The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run both Application Tests and Lint Checks. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
+Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run both Application Tests and Lint Checks. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
 
 ### Documentation-only filtering
 
@@ -137,17 +137,20 @@ This document must be updated whenever an approved change alters the CI strategy
 
 ### Development and release flow
 
+Direct pushes to `dev` and `master` are not allowed; only pull requests are allowed.
+
 1. Create temporary feature or fix branches from `dev`.
 2. Open PRs targeting `dev`; Application Tests are the required test check.
 3. Review and merge manually after required checks pass.
 4. Open a release PR from `dev` to `master`; both test suites are required checks.
-5. Merge manually after successful CI. Both suites run again on the resulting master push, and successful eligible CI leads to automatic release publication (see [CD strategy](cd.md)).
+5. Merge manually after successful CI. Both suites and Lint Checks run again on the resulting `master` merge push, and successful eligible CI leads to automatic release publication (see [CD strategy](cd.md)).
 
 ### Repository settings verified on 2026-12-14
 
 - `dev` is the default branch.
-- Development Branch Protection is active and explicitly targets `refs/heads/dev`. It requires PRs and Application Tests, blocks deletion and force pushes, and requires zero approving reviews.
-- Master Branch Protection is active and explicitly targets `refs/heads/master`. It requires PRs and both Application Tests and Design System Tests, blocks deletion and force pushes, and requires zero approving reviews.
+- Direct pushes to `dev` and `master` are blocked; only pull requests are allowed.
+- Development Branch Protection is active and explicitly targets `refs/heads/dev`. It requires PRs and Application Tests, blocks direct pushes, deletion, and force pushes, and requires zero approving reviews.
+- Master Branch Protection is active and explicitly targets `refs/heads/master`. It requires PRs and both Application Tests and Design System Tests, blocks direct pushes, deletion, and force pushes, and requires zero approving reviews.
 - Note: `Lint Checks` runs on PRs to both `dev` and `master` as an independent status check; add it to branch protection required checks on GitHub if you want failed lint checks to hard-block merges.
 - Auto-merge is disabled and automatic head-branch deletion is enabled. Temporary branches are cleaned up where GitHub permits.
 - Retain both long-lived branches; both are protected against deletion.
