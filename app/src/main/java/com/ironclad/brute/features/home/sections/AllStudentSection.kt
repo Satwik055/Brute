@@ -9,6 +9,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.navigation.NavController
 import com.ironclad.brute.components.BruteListItemDivider
 import com.ironclad.brute.core.analytics.AnalyticsConstants
@@ -26,7 +28,9 @@ fun AllStudentSection(
     LazyColumn(
         modifier = modifier
             .background(color = onSurface)
+            .semantics { testTagsAsResourceId = true }
             .testTag("home_student_list"),
+
         contentPadding = WindowInsets.navigationBars.asPaddingValues()
     ) {
         itemsIndexed(allStudents) { index, student ->
