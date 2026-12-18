@@ -11,4 +11,5 @@ plugins {
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.dependency.analysis)
     alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.baselineprofile) apply false
 }

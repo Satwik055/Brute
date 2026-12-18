@@ -23,3 +23,4 @@ rootProject.name = "Brute"
 include(":app")
 include(":designsystem")
 include(":macrobenchmark")
+include(":baselineprofile")

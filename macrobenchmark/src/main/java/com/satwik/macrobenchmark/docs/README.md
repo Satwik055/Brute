@@ -8,10 +8,10 @@
 
 [StartupBenchmark](../StartupBenchmark.kt) launches `com.ironclad.brute` using `MacrobenchmarkRule.measureRepeated(...)` and records startup timing with `StartupTimingMetric()`.
 
-| Test | Metrics | Startup mode | Iterations | What is measured |
+| Test | Metrics | Compilation & Startup mode | Iterations | What is measured |
 |---|---|---|---|---|
-| `coldStartup` | `StartupTimingMetric` | `StartupMode.COLD` | 5 | Presses Home (`pressHome()`), launches `MainActivity` via `startActivityAndWait()`, and measures cold startup (`timeToInitialDisplayMs`). |
-| `hotStartup` | `StartupTimingMetric` | `StartupMode.HOT` | 5 | Presses Home in `setupBlock` (`pressHome()`), relaunches `MainActivity` via `startActivityAndWait()` while warm/hot, and measures hot startup timing. |
+| `coldStartup` | `StartupTimingMetric` | `CompilationMode.None()`, `StartupMode.COLD` | 5 | Presses Home (`pressHome()`), launches `MainActivity` via `startActivityAndWait()` with no precompiled profile, and measures cold startup (`timeToInitialDisplayMs`). |
+| `hotStartup` | `StartupTimingMetric` | Default, `StartupMode.HOT` | 5 | Presses Home in `setupBlock` (`pressHome()`), relaunches `MainActivity` via `startActivityAndWait()` while warm/hot, and measures hot startup timing. |
 
 ### Home Scroll Benchmarks
 
@@ -58,7 +58,7 @@ When running directly from Android Studio, set `:app` and `:macrobenchmark` to t
 
 ## 5. Coverage Limitations
 
-- No Baseline Profile generation or `CompilationMode.Partial` / `CompilationMode.None` comparison benchmarks are currently configured.
+- Baseline Profile generation and explicit `CompilationMode.None()` vs `CompilationMode.Partial(BaselineProfileMode.Require)` comparison benchmarks are maintained separately in [baselineProfile testing](../../../../../../../../baselineProfile/TESTING.md) (`StartupBenchmarks`). Within `:macrobenchmark`, `coldStartup` forces `CompilationMode.None()`, whereas `hotStartup` and `HomeScrollBenchmark` use the default compilation mode (`CompilationMode.Partial()`).
 - `HomeScrollBenchmark` only tests a downward fling on `home_student_list` and relies on live backend data returning within `10_000 ms`.
 - Search input, search results scrolling, and navigation/transition frame timings to `DetailsScreen` are not benchmarked.
 - Although `androidx.benchmark.suppressErrors = "EMULATOR"` permits running on emulators, representative performance measurements require a physical device (some OEM background process freezers, such as Vivo `fast_freezer`, may suspend `com.satwik.macrobenchmark` mid-run if background execution is restricted).

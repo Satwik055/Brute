@@ -8,11 +8,13 @@ The `:macrobenchmark` module (`com.android.test`, self-instrumenting) measures s
 - **Benchmark module configuration:** [macrobenchmark/build.gradle.kts](build.gradle.kts) enables only the `benchmark` variant, targets `:app`, includes `benchmark-macro-junit4` and `uiautomator`, and sets `androidx.benchmark.suppressErrors = "EMULATOR"`.
 - **UI testability hook:** [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) exposes `home_student_list` via `semantics { testTagsAsResourceId = true }` for UIAutomator `By.res("home_student_list")` lookup during scroll benchmarks.
 
+- **Related guides:** See [Benchmarking strategy](../docs/benchmarking.md), [Baseline Profile strategy](../docs/baseline-profile.md), and [`:baselineprofile` testing](../baselineProfile/TESTING.md).
+
 ## Benchmark classes
 
 | Class | Metrics | Scenarios | Documentation |
 |---|---|---|---|
-| [StartupBenchmark](src/main/java/com/satwik/macrobenchmark/StartupBenchmark.kt) | `StartupTimingMetric` | `coldStartup` (`StartupMode.COLD`), `hotStartup` (`StartupMode.HOT`), 5 iterations each | [Benchmark tests](src/main/java/com/satwik/macrobenchmark/docs/README.md) |
+| [StartupBenchmark](src/main/java/com/satwik/macrobenchmark/StartupBenchmark.kt) | `StartupTimingMetric` | `coldStartup` (`StartupMode.COLD`, `CompilationMode.None()`), `hotStartup` (`StartupMode.HOT`), 5 iterations each | [Benchmark tests](src/main/java/com/satwik/macrobenchmark/docs/README.md) |
 | [HomeScrollBenchmark](src/main/java/com/satwik/macrobenchmark/HomeScrollBenchmark.kt) | `FrameTimingMetric` | `scrollHomeList` (flings `home_student_list` downward across 5 iterations) | [Benchmark tests](src/main/java/com/satwik/macrobenchmark/docs/README.md) |
 
 ## Running benchmarks

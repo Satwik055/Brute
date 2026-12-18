@@ -12,6 +12,7 @@ plugins {
     alias(libs.plugins.dependency.analysis)
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
+    alias(libs.plugins.baselineprofile)
 }
 
 val keystoreProperties = Properties().apply {
@@ -136,6 +137,7 @@ ktlint {
 
 dependencies {
     implementation(platform(libs.firebase.bom))
+    implementation(libs.androidx.profileinstaller)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
     // Screenshot testing
@@ -166,6 +168,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
+    "baselineProfile"(project(":baselineprofile"))
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.kotlinx.serialization.json)
