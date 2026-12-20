@@ -64,12 +64,12 @@ jobs:
           - name: Core Network Tests
             artifact: core-network
             module_dir: core/network
-            cmd: ./gradlew :core:network:test
+            cmd: ./gradlew :core:network:jvmTest
             has_screenshots: false
           - name: Core Data Tests
             artifact: core-data
             module_dir: core/data
-            cmd: ./gradlew :core:data:test
+            cmd: ./gradlew :core:data:jvmTest
             has_screenshots: false
           - name: Feature Home Tests
             artifact: feature-home

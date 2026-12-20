@@ -1,0 +1,37 @@
+name: iOS Build Verification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ios-build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Setup CocoaPods
+        run: |
+          command -v pod || gem install cocoapods
+
+      - name: Grant Gradle permission
+        run: chmod +x gradlew
+
+      - name: Compile iOS modules
+        run: |
+          ./gradlew \
+            :core:logging:compileKotlinIosArm64 \
+            :core:logging:compileKotlinIosSimulatorArm64 \
+            :core:analytics:compileKotlinIosArm64 \
+            :core:analytics:compileKotlinIosSimulatorArm64 \
+            --continue --stacktrace

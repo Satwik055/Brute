@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="logging">
+    <output-path>$PROJECT_DIR$/core/logging/build/libs</output-path>
+    <root id="archive" name="logging.jar">
+      <element id="module-output" name="Brute.core.logging.androidMain" />
+    </root>
+  </artifact>
+</component>

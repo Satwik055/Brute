@@ -9,7 +9,7 @@ Local JVM tests remaining in `:app` live under `src/test/java/com/ironclad/brute
 
 All other local tests have moved to their owning modules:
 - **`:core:network`** — `ErrorMapperTest` (8 unit tests)
-- **`:core:data`** — `StudentRepositoryIntegrationTest` (4 `MockWebServer` integration tests)
+- **`:core:data`** — `StudentRepositoryIntegrationTest` (4 Ktor `MockEngine` integration tests)
 - **`:feature:home`** — unit, integration, scrolling, and screenshot tests + `HomeTestSuite`
 - **`:feature:detail`** — unit, integration, and screenshot tests + `DetailTestSuite`
 - **`:feature:search`** — unit, integration, scrolling, and screenshot tests + `SearchTestSuite`
@@ -42,7 +42,7 @@ From the repository root, to run `:app` navigation tests as CI does:
 To run unit tests across `:app`, `:core:network`, `:core:data`, and all feature modules:
 
 ```sh
-./gradlew :app:testDebugUnitTest :core:network:test :core:data:test :feature:home:testDebugUnitTest :feature:detail:testDebugUnitTest :feature:search:testDebugUnitTest
+./gradlew :app:testDebugUnitTest :core:network:jvmTest :core:data:jvmTest :feature:home:testDebugUnitTest :feature:detail:testDebugUnitTest :feature:search:testDebugUnitTest
 ```
 
 To run all instrumented tests on a connected device or emulator:

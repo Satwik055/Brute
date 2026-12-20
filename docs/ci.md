@@ -58,8 +58,8 @@ Executes the application's navigation tests in `:app` (`com.ironclad.brute.navig
 
 ### Core Module Tests
 
-- **Core Network Tests:** `./gradlew :core:network:test`
-- **Core Data Tests:** `./gradlew :core:data:test`
+- **Core Network Tests:** `./gradlew :core:network:jvmTest`
+- **Core Data Tests:** `./gradlew :core:data:jvmTest`
 
 ### Feature Module Tests
 

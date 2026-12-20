@@ -37,10 +37,10 @@ Firebase Crashlytics is integrated with Slack so build-specific alerts route to 
 
 ### Non-fatal (caught) exceptions
 
-Because ViewModels catch repository/serialization exceptions to render UI error states, caught exceptions are explicitly forwarded through [CrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt):
+Because ViewModels catch repository/serialization exceptions to render UI error states, caught exceptions are explicitly forwarded through [CrashReporter](../core/logging/src/commonMain/kotlin/com/ironclad/brute/core/logging/CrashReporter.kt):
 
-- **Interface:** [CrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
-- **Production implementation:** [FirebaseCrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs breadcrumbs/keys/errors to Logcat (`FirebaseCrashReporter` tag) and forwards them to `FirebaseCrashlytics.getInstance()`.
+- **Interface:** [CrashReporter](../core/logging/src/commonMain/kotlin/com/ironclad/brute/core/logging/CrashReporter.kt) (`commonMain`: `log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
+- **Platform implementations:** Android [FirebaseCrashReporter](../core/logging/src/androidMain/kotlin/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) (`androidMain`, Logcat + `FirebaseCrashlytics.getInstance()`) and iOS [FirebaseCrashReporter](../core/logging/src/iosMain/kotlin/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) (`iosMain`, `NSLog` + CocoaPods `FIRCrashlytics`).
 - **Breadcrumbs and custom keys:**
   - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
   - ViewModels record action breadcrumbs and state keys (`home_student_count`, `student_id`, `search_query_length`, `search_result_count`) without logging student PII (names, emails, phone numbers, addresses, or passwords).
@@ -54,17 +54,17 @@ Because ViewModels catch repository/serialization exceptions to render UI error 
 
 ### User-friendly UI error mapping
 
-ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [NetworkErrorMapper.kt](../core/network/src/main/java/com/ironclad/brute/core/network/NetworkErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
+ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [NetworkErrorMapper.kt](../core/network/src/commonMain/kotlin/com/ironclad/brute/core/network/NetworkErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
 
 | Exception Type | UI Message |
 |---|---|
-| `UnknownHostException`, `ConnectException`, `NoRouteToHostException` | `"No internet connection"` |
-| `SocketTimeoutException` | `"Connection timed out. Please try again."` |
-| Other `IOException` | `"Network error occurred. Please check your connection and try again."` |
-| `HttpException` (`404`) | `"Requested data could not be found."` |
-| `HttpException` (`500..599`) | `"Server is temporarily unavailable. Please try again later."` |
+| `CancellationException` | Rethrown (never swallowed or mapped) |
+| `HttpRequestTimeoutException`, `ConnectTimeoutException`, `SocketTimeoutException` | `"Connection timed out. Please try again."` |
+| `ResponseException` (`404`) | `"Requested data could not be found."` |
+| `ResponseException` (`500..599`) | `"Server is temporarily unavailable. Please try again later."` |
 | `SerializationException` | `"Unable to process server response. Please try again later."` |
-| Other `HttpException` / fallback | `"Something went wrong. Please try again."` |
+| `IOException` | `"Network error occurred. Please check your connection and try again."` |
+| Other `ResponseException` / fallback | `"Something went wrong. Please try again."` |
 
 `HomeRoute`, `DetailsScreen`, and `SearchScreen` render error messages in `Color.Red`, `RobotoMono` (`fontFamily`), `14.sp`, centered (`TextAlign.Center`).
 
