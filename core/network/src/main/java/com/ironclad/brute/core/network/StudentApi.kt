@@ -1,13 +1,11 @@
 package com.ironclad.brute.core.network
 
-import android.annotation.SuppressLint
 import com.ironclad.brute.core.model.Student
 import kotlinx.serialization.Serializable
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-@SuppressLint("UnsafeOptInUsageError")
 @Serializable
 data class StudentListResponse(val students: List<Student>, val hasMore: Boolean)
 
