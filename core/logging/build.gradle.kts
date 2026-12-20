@@ -1,23 +1,44 @@
 plugins {
-    id("brute.android.library")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kmp.library)
+    id("org.jetbrains.kotlin.native.cocoapods")
+
 }
 
-android {
-    namespace = "com.ironclad.brute.core.logging"
-
-    defaultConfig {
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+kotlin {
+    android {
+        namespace = "com.ironclad.brute.core.logging"
+        compileSdk = 37
+        minSdk = 24
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        }
     }
-}
 
-dependencies {
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
+    iosArm64()
+    iosSimulatorArm64()
 
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.crashlytics)
+    cocoapods {
+        version = "1.0.0"
+        summary = "Brute logging module"
+        homepage = "https://github.com"
+
+        ios.deploymentTarget = "15.0"
+
+        pod("FirebaseCrashlytics")
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+        }
+
+        androidMain.dependencies {
+            implementation(project.dependencies.platform(libs.firebase.bom))
+            implementation(libs.firebase.crashlytics)
+        }
+
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
+    }
 }
