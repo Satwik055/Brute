@@ -17,7 +17,7 @@ jobs:
     outputs:
       docs-only: ${{ steps.classify.outputs.docs-only }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -71,16 +71,16 @@ jobs:
         run: exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Grant Gradle execution permission
         run: chmod +x gradlew
@@ -94,7 +94,7 @@ jobs:
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: designsystem-test-reports
           path: |
@@ -104,7 +104,7 @@ jobs:
 
       - name: Upload screenshot differences
         if: ${{ always() && needs.detect-changes.result == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: designsystem-screenshot-differences
           path: |
@@ -165,16 +165,16 @@ jobs:
         run: exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Grant Gradle execution permission
         run: chmod +x gradlew
@@ -184,7 +184,7 @@ jobs:
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}-test-reports
           path: |
@@ -194,7 +194,7 @@ jobs:
 
       - name: Upload screenshot differences
         if: ${{ always() && needs.detect-changes.result == 'success' && matrix.has_screenshots }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}-screenshot-differences
           path: |
@@ -216,16 +216,16 @@ jobs:
         run: exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Grant Gradle execution permission
         run: chmod +x gradlew
@@ -235,7 +235,7 @@ jobs:
 
       - name: Upload lint reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-lint-reports
           path: |

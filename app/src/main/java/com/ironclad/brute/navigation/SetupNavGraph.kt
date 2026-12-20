@@ -12,10 +12,10 @@ import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.di.AppContainer
-import com.ironclad.brute.feature.home.HomeRoute
-import com.ironclad.brute.feature.home.HomeViewModelFactory
 import com.ironclad.brute.feature.detail.DetailRoute
 import com.ironclad.brute.feature.detail.DetailViewModelFactory
+import com.ironclad.brute.feature.home.HomeRoute
+import com.ironclad.brute.feature.home.HomeViewModelFactory
 import com.ironclad.brute.feature.search.SearchRoute
 import com.ironclad.brute.feature.search.SearchViewModelFactory
 import kotlinx.serialization.Serializable

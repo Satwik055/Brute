@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
@@ -84,14 +84,14 @@ jobs:
 
       - name: Set up JDK
         if: steps.changes.outputs.docs-only != 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
         if: steps.changes.outputs.docs-only != 'true'
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Decode release keystore
         if: steps.changes.outputs.docs-only != 'true'
@@ -122,7 +122,7 @@ jobs:
 
       - name: Archive R8 mapping
         if: steps.changes.outputs.docs-only != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r8-mapping-${{ env.VERSION_NAME }}
           path: app/build/outputs/mapping/release/mapping.txt
@@ -137,7 +137,7 @@ jobs:
 
       - name: Publish GitHub Release
         if: steps.changes.outputs.docs-only != 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NAME }}
           target_commitish: ${{ github.event.workflow_run.head_sha }}
