@@ -1,4 +1,3 @@
-
 name: Github Release
 
 on:
@@ -17,13 +16,12 @@ concurrency:
 jobs:
   release:
     name: Build and Publish Release
+    runs-on: ubuntu-latest
 
     if: >
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'master'
-
-    runs-on: ubuntu-latest
 
     permissions:
       contents: write
@@ -35,31 +33,7 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
-      - name: Detect documentation-only changes
-        id: changes
-        shell: bash
-        run: |
-          set -euo pipefail
-          docs_only=true
-
-          changes=$(mktemp)
-          git diff --no-renames --name-only -z HEAD^1 HEAD > "$changes"
-
-          if [[ ! -s "$changes" ]]; then
-            docs_only=false
-          fi
-
-          while IFS= read -r -d '' file; do
-            case "$file" in
-              *.md) ;;
-              *) docs_only=false ;;
-            esac
-          done < "$changes"
-
-          echo "docs-only=$docs_only" >> "$GITHUB_OUTPUT"
-
       - name: Generate release version
-        if: steps.changes.outputs.docs-only != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -83,18 +57,15 @@ jobs:
           echo "VERSION_CODE=$((patch + 1))" >> "$GITHUB_ENV"
 
       - name: Set up JDK
-        if: steps.changes.outputs.docs-only != 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        if: steps.changes.outputs.docs-only != 'true'
         uses: gradle/actions/setup-gradle@v6
 
       - name: Decode release keystore
-        if: steps.changes.outputs.docs-only != 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -104,7 +75,6 @@ jobs:
           test -s "$RUNNER_TEMP/release.jks"
 
       - name: Build signed release APK
-        if: steps.changes.outputs.docs-only != 'true'
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -115,13 +85,11 @@ jobs:
           ./gradlew :app:assembleRelease
 
       - name: Verify APK signature
-        if: steps.changes.outputs.docs-only != 'true'
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$APKSIGNER" verify --verbose app/build/outputs/apk/release/app-release.apk
 
       - name: Archive R8 mapping
-        if: steps.changes.outputs.docs-only != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: r8-mapping-${{ env.VERSION_NAME }}
@@ -130,13 +98,11 @@ jobs:
           retention-days: 90
 
       - name: Rename release APK
-        if: steps.changes.outputs.docs-only != 'true'
         run: |
           mv app/build/outputs/apk/release/app-release.apk \
             "app/build/outputs/apk/release/Brute-v${VERSION_NAME}.apk"
 
       - name: Publish GitHub Release
-        if: steps.changes.outputs.docs-only != 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NAME }}
@@ -149,7 +115,7 @@ jobs:
           files: app/build/outputs/apk/release/Brute-v${{ env.VERSION_NAME }}.apk
 
       - name: Notify Slack of successful release
-        if: success() && steps.changes.outputs.docs-only != 'true'
+        if: success()
         continue-on-error: true
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -22,8 +22,8 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.ironclad.brute.debug" />
-                  <option name="mobileSdkAppId" value="1:35018291283:android:67fa696330576fca88eea6" />
+                  <option name="appId" value="com.ironclad.brute" />
+                  <option name="mobileSdkAppId" value="1:35018291283:android:2a5b9de2d42606dc88eea6" />
                   <option name="projectId" value="bruteit-c9a85" />
                   <option name="projectNumber" value="35018291283" />
                 </ConnectionSetting>
