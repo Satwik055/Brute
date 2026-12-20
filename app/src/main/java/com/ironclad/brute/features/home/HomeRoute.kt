@@ -27,20 +27,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.components.BruteSearchbar
 import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.fontFamily
-import com.ironclad.brute.core.main.ScreenSearch
 import com.ironclad.brute.features.home.sections.AllStudentSection
+import com.ironclad.brute.navigation.ScreenSearch
 
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
     navController: NavController,
-    homeViewModel: HomeViewModel = viewModel()
+    homeViewModel: HomeViewModel
 ) {
     val state = homeViewModel.allStudentState.value
 

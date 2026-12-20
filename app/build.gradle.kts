@@ -1,6 +1,6 @@
 import dev.detekt.gradle.Detekt
-import java.util.Properties
 import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.roborazzi)

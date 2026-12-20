@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.ironclad.brute.core.analytics.AnalyticsConstants
@@ -43,13 +42,13 @@ import com.ironclad.brute.core.designsystem.components.BruteSearchView
 import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.designsystem.theme.fontFamily
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 
 @Composable
 fun SearchRoute(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: SearchScreenViewModel = viewModel(),
+    viewModel: SearchScreenViewModel,
     analyticsTracker: AnalyticsTracker? = null
 ) {
     val state = viewModel.searchResultState.value

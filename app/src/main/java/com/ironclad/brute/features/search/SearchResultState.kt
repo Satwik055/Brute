@@ -1,6 +1,6 @@
 package com.ironclad.brute.features.search
 
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 
 data class SearchResultState(
     val student: List<Student> = emptyList(),

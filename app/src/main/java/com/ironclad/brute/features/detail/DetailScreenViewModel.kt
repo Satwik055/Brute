@@ -4,16 +4,15 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.data.StudentRepository
 import com.ironclad.brute.core.errors.toUserFriendlyMessage
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
-import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
-import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class DetailScreenViewModel(
-    private val repository: StudentRepository = RetrofitStudentRepositoryImpl(),
+    private val repository: StudentRepository,
     private val crashReporter: CrashReporter = FirebaseCrashReporter()
 ) : ViewModel() {
 

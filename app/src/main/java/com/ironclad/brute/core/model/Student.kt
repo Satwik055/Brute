@@ -1,4 +1,4 @@
-package com.ironclad.brute.data.students.domain.model
+package com.ironclad.brute.core.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

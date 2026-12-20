@@ -1,6 +1,6 @@
 package com.ironclad.brute.support.fixture
 
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 
 object StudentFixtures {
 

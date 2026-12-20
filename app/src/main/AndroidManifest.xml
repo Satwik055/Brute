@@ -19,7 +19,7 @@
             tools:targetApi="29" />
 
         <activity
-            android:name=".core.main.MainActivity"
+            android:name=".main.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.Brute"
             android:windowSoftInputMode="adjustResize">

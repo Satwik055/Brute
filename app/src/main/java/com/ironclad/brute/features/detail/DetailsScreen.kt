@@ -30,7 +30,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
@@ -38,7 +37,7 @@ import com.ironclad.brute.core.designsystem.components.BruteButton
 import com.ironclad.brute.core.designsystem.theme.Black
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
 import com.ironclad.brute.core.designsystem.theme.fontFamily
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 import java.util.Locale
 
 @Composable
@@ -46,7 +45,7 @@ fun DetailRoute(
     modifier: Modifier = Modifier,
     id: Int,
     source: String = AnalyticsConstants.SOURCE_UNKNOWN,
-    viewModel: DetailScreenViewModel = viewModel(),
+    viewModel: DetailScreenViewModel,
     analyticsTracker: AnalyticsTracker? = null
 ) {
     val state = viewModel.detailScreenState.value

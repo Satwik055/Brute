@@ -1,6 +1,6 @@
-package com.ironclad.brute.data.students.domain.repository
+package com.ironclad.brute.core.data
 
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 
 interface StudentRepository {
 

@@ -11,10 +11,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.testing.TestNavHostController
 import androidx.navigation.toRoute
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.core.main.ScreenDetail
-import com.ironclad.brute.core.main.ScreenSearch
 import com.ironclad.brute.features.search.SearchResultState
 import com.ironclad.brute.features.search.SearchScreen
+import com.ironclad.brute.navigation.ScreenDetail
+import com.ironclad.brute.navigation.ScreenSearch
 import com.ironclad.brute.support.fixture.StudentFixtures
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue

@@ -42,7 +42,7 @@ Because ViewModels catch repository/serialization exceptions to render UI error 
 - **Interface:** [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
 - **Production implementation:** [FirebaseCrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs breadcrumbs/keys/errors to Logcat (`FirebaseCrashReporter` tag) and forwards them to `FirebaseCrashlytics.getInstance()`.
 - **Breadcrumbs and custom keys:**
-  - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/core/main/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
+  - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
   - ViewModels record action breadcrumbs and state keys (`home_student_count`, `student_id`, `search_query_length`, `search_result_count`) without logging student PII (names, emails, phone numbers, addresses, or passwords).
 - **ViewModel boundaries:**
   - [HomeViewModel](../app/src/main/java/com/ironclad/brute/features/home/HomeViewModel.kt)

@@ -21,7 +21,7 @@ Student names, student IDs, raw search queries, and API response bodies are neve
 
 - **Constants & interface:** [AnalyticsTracker.kt](../app/src/main/java/com/ironclad/brute/core/analytics/AnalyticsTracker.kt) (`AnalyticsConstants`, `AnalyticsTracker`).
 - **Firebase implementation:** [FirebaseAnalyticsTracker.kt](../app/src/main/java/com/ironclad/brute/core/analytics/FirebaseAnalyticsTracker.kt) uses `FirebaseAnalytics.getInstance(context.applicationContext)`.
-- **Navigation wiring:** [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) passes `source = "home"`, [SearchResultsSection.kt](../app/src/main/java/com/ironclad/brute/features/search/SearchResultsSection.kt) passes `source = "search"`, and [SetupNavGraph.kt](../app/src/main/java/com/ironclad/brute/core/main/SetupNavGraph.kt) defaults unspecified callers to `"unknown"`.
+- **Navigation wiring:** [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) passes `source = "home"`, [SearchResultsSection.kt](../app/src/main/java/com/ironclad/brute/features/search/SearchResultsSection.kt) passes `source = "search"`, and [SetupNavGraph.kt](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) defaults unspecified callers to `"unknown"`.
 - **Local tests:** [FakeAnalyticsTracker.kt](../app/src/test/java/com/ironclad/brute/support/fake/FakeAnalyticsTracker.kt) is injected into `DetailRoute` and `SearchRoute` during Robolectric integration tests so tests run without initializing Firebase.
 
 ## 4. Verification in Firebase DebugView

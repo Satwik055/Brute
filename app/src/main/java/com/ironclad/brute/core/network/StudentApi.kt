@@ -1,7 +1,7 @@
-package com.ironclad.brute.data.students.data
+package com.ironclad.brute.core.network
 
 import android.annotation.SuppressLint
-import com.ironclad.brute.data.students.domain.model.Student
+import com.ironclad.brute.core.model.Student
 import kotlinx.serialization.Serializable
 import retrofit2.http.GET
 import retrofit2.http.Path

@@ -1,6 +1,7 @@
 package com.ironclad.brute.data.docs.integrationTest
 
-import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
+import com.ironclad.brute.core.data.RetrofitStudentRepositoryImpl
+import com.ironclad.brute.core.network.StudentApiFactory
 import com.ironclad.brute.support.fixture.JsonFixtureLoader
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.fail
@@ -22,11 +23,12 @@ class StudentRepositoryIntegrationTest {
         mockWebServer = MockWebServer()
         mockWebServer.start()
 
-        repository = RetrofitStudentRepositoryImpl(
+        val api = StudentApiFactory().create(
             baseUrl = mockWebServer.url("/").toString()
         )
-    }
 
+        repository = RetrofitStudentRepositoryImpl(api)
+    }
     @Test
     fun getAllStudent_returnsStudentList() = runTest {
         // Arrange

@@ -1,9 +1,9 @@
 package com.ironclad.brute.support.fake
 
-import com.ironclad.brute.data.students.domain.model.Student
-import com.ironclad.brute.data.students.domain.repository.StudentRepository
-import kotlin.time.Duration.Companion.milliseconds
+import com.ironclad.brute.core.data.StudentRepository
+import com.ironclad.brute.core.model.Student
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 class FakeStudentRepository : StudentRepository {
 

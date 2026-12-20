@@ -3,12 +3,10 @@ package com.ironclad.brute.features.search
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ironclad.brute.core.data.StudentRepository
 import com.ironclad.brute.core.errors.toUserFriendlyMessage
-import com.ironclad.brute.core.exceptions.NoResultFound
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
-import com.ironclad.brute.data.students.data.RetrofitStudentRepositoryImpl
-import com.ironclad.brute.data.students.domain.repository.StudentRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -19,7 +17,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
 class SearchScreenViewModel(
-    private val repository: StudentRepository = RetrofitStudentRepositoryImpl(),
+    private val repository: StudentRepository,
     private val crashReporter: CrashReporter = FirebaseCrashReporter()
 ) : ViewModel() {
 
@@ -78,7 +76,15 @@ class SearchScreenViewModel(
                     return@launch
                 }
                 if (student.isEmpty()) {
-                    throw NoResultFound()
+                    crashReporter.setCustomKey("search_result_count", "0")
+                    crashReporter.log("Search returned no results (queryLength=${input.length})")
+                    completedSearchCounter += 1L
+                    _searchResultState.value = SearchResultState(
+                        error = "No result found",
+                        canRetry = false,
+                        completedSearchId = completedSearchCounter
+                    )
+                    return@launch
                 }
                 crashReporter.setCustomKey("search_result_count", student.size.toString())
                 completedSearchCounter += 1L
@@ -88,18 +94,6 @@ class SearchScreenViewModel(
                 )
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: NoResultFound) {
-                if (input != _searchText.value) {
-                    return@launch
-                }
-                crashReporter.setCustomKey("search_result_count", "0")
-                crashReporter.log("Search returned no results (queryLength=${input.length})")
-                completedSearchCounter += 1L
-                _searchResultState.value = SearchResultState(
-                    error = e.message.toString(),
-                    canRetry = false,
-                    completedSearchId = completedSearchCounter
-                )
             } catch (e: Exception) {
                 if (input != _searchText.value) {
                     return@launch
