@@ -23,7 +23,7 @@ Each module has dedicated CI jobs.
 | `:feature:search` | Feature Search Tests | Ubuntu | After Lint Checks |
 | `:designsystem` | Design System Tests | Ubuntu | After Lint Checks |
 
-**Lint Checks** runs first. Once `Lint Checks` succeeds, all 7 test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners. The six non-design-system test jobs are defined via a single `module-tests` GitHub Actions `strategy.matrix` (`fail-fast: false`) to avoid workflow duplication while preserving independent check names, runners, and artifacts. If `Lint Checks` fails, downstream test jobs are skipped.
+**Lint Checks** runs first. Once `Lint Checks` succeeds, all 7 test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners via a single `module-tests` GitHub Actions `strategy.matrix` (`fail-fast: false`), preserving independent check names, runners, and artifacts. If `Lint Checks` fails, downstream test jobs are skipped.
 
 ### Design rationale
 
