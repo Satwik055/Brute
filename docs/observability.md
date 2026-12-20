@@ -54,17 +54,17 @@ Because ViewModels catch repository/serialization exceptions to render UI error 
 
 ### User-friendly UI error mapping
 
-ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [NetworkErrorMapper.kt](../core/network/src/main/java/com/ironclad/brute/core/network/NetworkErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
+ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [NetworkErrorMapper.kt](../core/network/src/commonMain/kotlin/com/ironclad/brute/core/network/NetworkErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
 
 | Exception Type | UI Message |
 |---|---|
-| `UnknownHostException`, `ConnectException`, `NoRouteToHostException` | `"No internet connection"` |
-| `SocketTimeoutException` | `"Connection timed out. Please try again."` |
-| Other `IOException` | `"Network error occurred. Please check your connection and try again."` |
-| `HttpException` (`404`) | `"Requested data could not be found."` |
-| `HttpException` (`500..599`) | `"Server is temporarily unavailable. Please try again later."` |
+| `CancellationException` | Rethrown (never swallowed or mapped) |
+| `HttpRequestTimeoutException`, `ConnectTimeoutException`, `SocketTimeoutException` | `"Connection timed out. Please try again."` |
+| `ResponseException` (`404`) | `"Requested data could not be found."` |
+| `ResponseException` (`500..599`) | `"Server is temporarily unavailable. Please try again later."` |
 | `SerializationException` | `"Unable to process server response. Please try again later."` |
-| Other `HttpException` / fallback | `"Something went wrong. Please try again."` |
+| `IOException` | `"Network error occurred. Please check your connection and try again."` |
+| Other `ResponseException` / fallback | `"Something went wrong. Please try again."` |
 
 `HomeRoute`, `DetailsScreen`, and `SearchScreen` render error messages in `Color.Red`, `RobotoMono` (`fontFamily`), `14.sp`, centered (`TextAlign.Center`).
 
