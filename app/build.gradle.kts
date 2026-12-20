@@ -174,6 +174,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     implementation(project(":designsystem"))
+    implementation(project(":core:model"))
+
 
     // Ktor
     implementation(libs.ktor.core)
