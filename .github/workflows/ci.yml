@@ -11,65 +11,13 @@ permissions:
   contents: read
 
 jobs:
-  detect-changes:
-    name: Detect Changes
-    runs-on: ubuntu-latest
-    outputs:
-      docs-only: ${{ steps.classify.outputs.docs-only }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Classify changed files
-        id: classify
-        shell: bash
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
-          PUSH_AFTER: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" == "pull_request" ]]; then
-            base=$(git merge-base "$PR_BASE" "$PR_HEAD")
-            head="$PR_HEAD"
-          else
-            base="$PUSH_BEFORE"
-            head="$PUSH_AFTER"
-          fi
-
-          changes=$(mktemp)
-          git diff --no-renames --name-only -z "$base" "$head" -- > "$changes"
-          docs_only=true
-          if [[ ! -s "$changes" ]]; then
-            docs_only=false
-          fi
-          while IFS= read -r -d '' file; do
-            case "$file" in
-              *.md) ;;
-              *) docs_only=false ;;
-            esac
-          done < "$changes"
-          echo "docs-only=$docs_only" >> "$GITHUB_OUTPUT"
-
   designsystem-tests:
     name: Design System Tests
     runs-on: ubuntu-latest
 
-    needs: [detect-changes, app-lint-checks]
-    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref != 'dev') && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+    needs: [app-lint-checks]
 
     steps:
-      - name: Require successful change detection
-        if: ${{ needs.detect-changes.result != 'success' }}
-        run: exit 1
-
-      - name: Require passing lint checks
-        if: ${{ needs.app-lint-checks.result != 'success' }}
-        run: exit 1
-
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -93,7 +41,7 @@ jobs:
             -Proborazzi.test.verify=true
 
       - name: Upload test reports
-        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: designsystem-test-reports
@@ -103,7 +51,7 @@ jobs:
           retention-days: 14
 
       - name: Upload screenshot differences
-        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: designsystem-screenshot-differences
@@ -117,8 +65,7 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
 
-    needs: [detect-changes, app-lint-checks]
-    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+    needs: [app-lint-checks]
 
     strategy:
       fail-fast: false
@@ -156,14 +103,6 @@ jobs:
             has_screenshots: true
 
     steps:
-      - name: Require successful change detection
-        if: ${{ needs.detect-changes.result != 'success' }}
-        run: exit 1
-
-      - name: Require passing lint checks
-        if: ${{ needs.app-lint-checks.result != 'success' }}
-        run: exit 1
-
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -183,7 +122,7 @@ jobs:
         run: ${{ matrix.cmd }}
 
       - name: Upload test reports
-        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}-test-reports
@@ -193,7 +132,7 @@ jobs:
           retention-days: 14
 
       - name: Upload screenshot differences
-        if: ${{ always() && needs.detect-changes.result == 'success' && matrix.has_screenshots }}
+        if: ${{ always() && matrix.has_screenshots }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}-screenshot-differences
@@ -207,14 +146,7 @@ jobs:
     name: Lint Checks
     runs-on: ubuntu-latest
 
-    needs: detect-changes
-    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
-
     steps:
-      - name: Require successful change detection
-        if: ${{ needs.detect-changes.result != 'success' }}
-        run: exit 1
-
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -234,7 +166,7 @@ jobs:
         run: ./gradlew :app:ktlintCheck :app:detekt :app:lintDebug --continue
 
       - name: Upload lint reports
-        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: app-lint-reports
