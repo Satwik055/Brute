@@ -1,11 +1,11 @@
 package com.ironclad.brute.feature.search
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ironclad.brute.core.data.StudentRepository
 
-class SearchViewModelFactory(private val repository: StudentRepository): ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return SearchScreenViewModel(repository) as T
-    }
-}
+class SearchViewModelFactory(private val repository: StudentRepository) :
+    ViewModelProvider.Factory by viewModelFactory({
+        initializer { SearchScreenViewModel(repository) }
+    })

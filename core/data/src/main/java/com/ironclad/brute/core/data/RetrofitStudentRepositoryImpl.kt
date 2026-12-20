@@ -3,9 +3,7 @@ package com.ironclad.brute.core.data
 import com.ironclad.brute.core.model.Student
 import com.ironclad.brute.core.network.StudentApi
 
-class RetrofitStudentRepositoryImpl(
-        private val api: StudentApi
-) : StudentRepository {
+class RetrofitStudentRepositoryImpl(private val api: StudentApi) : StudentRepository {
 
     override suspend fun searchStudentByName(name: String): List<Student> = api.searchStudents(name)
 

@@ -22,6 +22,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                     jvmTarget.set(JvmTarget.JVM_11)
                 }
             }
+
+            configureQuality(isAndroid = false)
         }
     }
 }

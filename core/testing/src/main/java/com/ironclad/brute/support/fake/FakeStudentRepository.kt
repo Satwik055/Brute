@@ -2,8 +2,8 @@ package com.ironclad.brute.support.fake
 
 import com.ironclad.brute.core.data.StudentRepository
 import com.ironclad.brute.core.model.Student
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 class FakeStudentRepository : StudentRepository {
 

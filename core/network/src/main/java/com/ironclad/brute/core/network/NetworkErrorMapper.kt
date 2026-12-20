@@ -1,12 +1,12 @@
 package com.ironclad.brute.core.network
 
-import kotlinx.serialization.SerializationException
-import retrofit2.HttpException
 import java.io.IOException
 import java.net.ConnectException
 import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
+import kotlinx.serialization.SerializationException
+import retrofit2.HttpException
 
 private object HttpStatusCode {
     const val NOT_FOUND = 404

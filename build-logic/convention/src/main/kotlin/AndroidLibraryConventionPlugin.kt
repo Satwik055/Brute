@@ -25,6 +25,8 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     targetCompatibility = JavaVersion.VERSION_11
                 }
             }
+
+            configureQuality(isAndroid = true)
         }
     }
 }

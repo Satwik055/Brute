@@ -7,7 +7,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 class StudentApiFactory {
 
-    fun create(baseUrl: String = Config.STUDENT_SERVICE_BASE_URL): StudentApi{
+    fun create(baseUrl: String = Config.STUDENT_SERVICE_BASE_URL): StudentApi {
         val json = Json {
             ignoreUnknownKeys = true
             coerceInputValues = true

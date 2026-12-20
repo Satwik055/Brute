@@ -12,7 +12,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.ironclad.brute.components.BruteListItemDivider
-import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.ironclad.brute.core.model.Student
@@ -36,7 +35,7 @@ fun AllStudentSection(
                 modifier = Modifier.testTag("home_student_${student.id}"),
                 name = student.studentName.toString().uppercase(),
                 roll = student.roll.toString(),
-                onClick = {onStudentClick(student.id)}
+                onClick = { onStudentClick(student.id) }
             )
             if (index < allStudents.lastIndex) {
                 BruteListItemDivider()

@@ -18,6 +18,8 @@ kotlin {
 dependencies {
     compileOnly("com.android.tools.build:gradle:${libs.versions.agp.get()}")
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
+    compileOnly("dev.detekt:detekt-gradle-plugin:${libs.versions.detekt.get()}")
+    compileOnly("org.jlleitschuh.gradle:ktlint-gradle:${libs.versions.ktlint.get()}")
 }
 
 gradlePlugin {

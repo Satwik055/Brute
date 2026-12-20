@@ -1,8 +1,8 @@
 package com.ironclad.brute.core.data.integrationTests
 
 import com.ironclad.brute.core.data.RetrofitStudentRepositoryImpl
-import com.ironclad.brute.core.network.StudentApiFactory
 import com.ironclad.brute.core.data.fixture.JsonFixtureLoader
+import com.ironclad.brute.core.network.StudentApiFactory
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.fail
 import kotlinx.coroutines.test.runTest
@@ -29,6 +29,7 @@ class StudentRepositoryIntegrationTest {
 
         repository = RetrofitStudentRepositoryImpl(api)
     }
+
     @Test
     fun getAllStudent_returnsStudentList() = runTest {
         // Arrange

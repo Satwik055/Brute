@@ -23,7 +23,7 @@ Each module has dedicated CI jobs.
 | `:feature:search` | Feature Search Tests | Ubuntu | After Lint Checks |
 | `:designsystem` | Design System Tests | Ubuntu | After Lint Checks |
 
-After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
+After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners. The six non-design-system test jobs are defined via a single `module-tests` GitHub Actions `strategy.matrix` (`fail-fast: false`) to avoid workflow duplication while preserving independent check names, runners, and artifacts; `Design System Tests` remains a separate job because it is skipped on `dev` PRs. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
 
 ### Design rationale
 
@@ -84,16 +84,15 @@ Each feature module runs its unit, integration, scrolling, and Roborazzi screens
 
 Command:
 
-`./gradlew :app:ktlintCheck :app:detekt :app:lintDebug :app:projectHealth --continue`
+`./gradlew :app:ktlintCheck :app:detekt :app:lintDebug --continue`
 
-Runs four lint checks for `:app` in a dedicated CI step (`--continue` ensures all four tools run and generate reports even if an earlier check fails):
+Runs three lint checks for `:app` in a dedicated CI step (`--continue` ensures all three tools run and generate reports even if an earlier check fails):
 
 | Tool | Gradle Task | Configuration | Purpose |
 |---|---|---|---|
 | ktlint | `:app:ktlintCheck` | [.editorconfig](../.editorconfig) | Enforces Kotlin formatting rules across `:app` (`kotlinScript`, `main`, `test`, and `androidTest`). |
 | Detekt | `:app:detekt` | [config/detekt/detekt.yml](../config/detekt/detekt.yml) | Performs Kotlin code smell, complexity, and style linting across `:app`. |
 | Android Lint | `:app:lintDebug` | Default AGP Lint rules | Checks Android API usage, unused resources, version/SDK issues, and correctness in `:app`. |
-| Dependency Analysis | `:app:projectHealth` | `com.autonomousapps.dependency-analysis` | Audits `:app` for unused, transitive, or misconfigured dependencies and writes `project-health-report.txt` (advisory by default). |
 
 ### Design System Tests
 
@@ -127,7 +126,7 @@ Each module and job maintains independent CI artifacts containing:
 - Gradle HTML test reports (`app-test-reports`, `core-network-test-reports`, `core-data-test-reports`, `feature-home-test-reports`, `feature-detail-test-reports`, `feature-search-test-reports`, `designsystem-test-reports`).
 - JUnit XML test results.
 - Available screenshot comparison images (`app-screenshot-differences`, `feature-home-screenshot-differences`, `feature-detail-screenshot-differences`, `feature-search-screenshot-differences`, `designsystem-screenshot-differences`).
-- Lint reports (`app-lint-reports`: `app/build/reports/ktlint/`, `app/build/reports/detekt/`, `app/build/reports/lint-results-debug.*`, and `app/build/reports/dependency-analysis/`).
+- Lint reports (`app-lint-reports`: `app/build/reports/ktlint/`, `app/build/reports/detekt/`, and `app/build/reports/lint-results-debug.*`).
 - Test or check failure information.
 
 Artifacts are retained for 14 days.

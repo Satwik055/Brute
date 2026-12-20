@@ -1,6 +1,6 @@
 import dev.detekt.gradle.Detekt
-import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 import java.util.Properties
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
 plugins {
     alias(libs.plugins.roborazzi)
@@ -9,7 +9,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint)
-    alias(libs.plugins.dependency.analysis)
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
     alias(libs.plugins.baselineprofile)

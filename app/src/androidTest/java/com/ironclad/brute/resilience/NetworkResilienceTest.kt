@@ -11,13 +11,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.ironclad.brute.core.network.Config
 import com.ironclad.brute.main.MainActivity
+import java.net.InetSocketAddress
+import java.net.Socket
+import java.net.URI
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.net.InetSocketAddress
-import java.net.Socket
-import java.net.URI
 
 @RunWith(AndroidJUnit4::class)
 class NetworkResilienceTest {
