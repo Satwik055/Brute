@@ -16,9 +16,14 @@ Each module has dedicated CI jobs.
 |---|---|---|---|
 | `:app` | Lint Checks | Ubuntu | After Detect Changes |
 | `:app` | Application Tests | Ubuntu | After Lint Checks |
+| `:core:network` | Core Network Tests | Ubuntu | After Lint Checks |
+| `:core:data` | Core Data Tests | Ubuntu | After Lint Checks |
+| `:feature:home` | Feature Home Tests | Ubuntu | After Lint Checks |
+| `:feature:detail` | Feature Detail Tests | Ubuntu | After Lint Checks |
+| `:feature:search` | Feature Search Tests | Ubuntu | After Lint Checks |
 | `:designsystem` | Design System Tests | Ubuntu | After Lint Checks |
 
-After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests` and `Design System Tests`) run in parallel on independent runners. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
+After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
 
 ### Design rationale
 
@@ -30,12 +35,12 @@ After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds,
 
 ## 3. Workflow Triggers
 
-| Event | Detect Changes | Lint Checks | Application Tests | Design System Tests |
-|---|---|---|---|---|
-| PR targeting `dev` | Run | Run | Run (after Lint Checks) | Skip |
-| PR targeting `master` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) |
-| PR merge to `master` (`push` event) | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) |
-| Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
+| Event | Detect Changes | Lint Checks | Application Tests | Feature Tests (`home`, `detail`, `search`) | Design System Tests |
+|---|---|---|---|---|---|
+| PR targeting `dev` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Skip |
+| PR targeting `master` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
+| PR merge to `master` (`push` event) | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
+| Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
 
 Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run Lint Checks first, followed by eligible test jobs. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
 
@@ -58,9 +63,22 @@ Gradle is responsible for test discovery and execution. GitHub Actions is respon
 
 Command:
 
-`./gradlew :app:testDebugUnitTest --tests "com.ironclad.brute.suite.UnitTestSuite" --tests "com.ironclad.brute.suite.IntegrationTestSuite" --tests "com.ironclad.brute.suite.ScreenshotTestSuite" -Proborazzi.test.verify=true`
+`./gradlew :app:testDebugUnitTest`
 
-Executes the application's registered unit, integration, and screenshot suites in one CI step, with Roborazzi verification enabled. See [Application testing](../app/TESTING.md) for suite membership and local execution.
+Executes the application's navigation tests in `:app` (`com.ironclad.brute.navigation.*`). See [Application testing](../app/TESTING.md) for local execution.
+
+### Core Module Tests
+
+- **Core Network Tests:** `./gradlew :core:network:test`
+- **Core Data Tests:** `./gradlew :core:data:test`
+
+### Feature Module Tests
+
+Each feature module runs its unit, integration, scrolling, and Roborazzi screenshot tests in an independent CI job:
+
+- **Feature Home Tests:** `./gradlew :feature:home:testDebugUnitTest --tests "com.ironclad.brute.feature.home.suite.HomeTestSuite" -Proborazzi.test.verify=true`
+- **Feature Detail Tests:** `./gradlew :feature:detail:testDebugUnitTest --tests "com.ironclad.brute.feature.detail.suite.DetailTestSuite" -Proborazzi.test.verify=true`
+- **Feature Search Tests:** `./gradlew :feature:search:testDebugUnitTest --tests "com.ironclad.brute.feature.search.suite.SearchTestSuite" -Proborazzi.test.verify=true`
 
 ### Application Lint Checks
 
@@ -106,9 +124,9 @@ Gradle executes the selected suites; their JUnit suite classes maintain explicit
 
 Each module and job maintains independent CI artifacts containing:
 
-- Gradle HTML test reports (`app-test-reports`, `designsystem-test-reports`).
+- Gradle HTML test reports (`app-test-reports`, `core-network-test-reports`, `core-data-test-reports`, `feature-home-test-reports`, `feature-detail-test-reports`, `feature-search-test-reports`, `designsystem-test-reports`).
 - JUnit XML test results.
-- Available screenshot comparison images (`app-screenshot-differences`, `designsystem-screenshot-differences`).
+- Available screenshot comparison images (`app-screenshot-differences`, `feature-home-screenshot-differences`, `feature-detail-screenshot-differences`, `feature-search-screenshot-differences`, `designsystem-screenshot-differences`).
 - Lint reports (`app-lint-reports`: `app/build/reports/ktlint/`, `app/build/reports/detekt/`, `app/build/reports/lint-results-debug.*`, and `app/build/reports/dependency-analysis/`).
 - Test or check failure information.
 

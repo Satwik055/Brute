@@ -31,7 +31,7 @@
 | Profileability | `<profileable android:shell="true" />` in [AndroidManifest.xml](../../../../../../../../app/src/main/AndroidManifest.xml) |
 | SDK configuration | `minSdk = 24`, `compileSdk = 37`, `targetSdk = 37` |
 | Instrumentation runner | `androidx.test.runner.AndroidJUnitRunner` with `androidx.benchmark.suppressErrors = "EMULATOR"` |
-| Compose UI resource tag | `semantics { testTagsAsResourceId = true }` and `.testTag("home_student_list")` in [AllStudentSection.kt](../../../../../../../../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) |
+| Compose UI resource tag | `semantics { testTagsAsResourceId = true }` and `.testTag("home_student_list")` in [AllStudentSection.kt](../../../../../../../../feature/home/src/main/java/com/ironclad/brute/feature/home/sections/AllStudentSection.kt) |
 | List wait timeout | `10_000 ms` (`Until.hasObject(By.res("home_student_list"))`) |
 
 ## 3. Running Tests

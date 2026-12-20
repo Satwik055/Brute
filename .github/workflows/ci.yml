@@ -146,12 +146,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run application tests
-        run: |
-          ./gradlew :app:testDebugUnitTest \
-            --tests "com.ironclad.brute.suite.UnitTestSuite" \
-            --tests "com.ironclad.brute.suite.IntegrationTestSuite" \
-            --tests "com.ironclad.brute.suite.ScreenshotTestSuite" \
-            -Proborazzi.test.verify=true
+        run: ./gradlew :app:testDebugUnitTest
 
       - name: Upload test reports
         if: ${{ always() && needs.detect-changes.result == 'success' }}
@@ -172,6 +167,268 @@ jobs:
             app/src/test/**/*_actual.png
             app/src/test/**/*_compare.png
           if-no-files-found: ignore
+          retention-days: 14
+
+  feature-home-tests:
+    name: Feature Home Tests
+    runs-on: ubuntu-latest
+
+    needs: [detect-changes, app-lint-checks]
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Require passing lint checks
+        if: ${{ needs.app-lint-checks.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run feature home tests
+        run: |
+          ./gradlew :feature:home:testDebugUnitTest \
+            --tests "com.ironclad.brute.feature.home.suite.HomeTestSuite" \
+            -Proborazzi.test.verify=true
+
+      - name: Upload test reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-home-test-reports
+          path: |
+            feature/home/build/reports/
+            feature/home/build/test-results/
+          retention-days: 14
+
+      - name: Upload screenshot differences
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-home-screenshot-differences
+          path: |
+            feature/home/src/test/**/*_actual.png
+            feature/home/src/test/**/*_compare.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  feature-detail-tests:
+    name: Feature Detail Tests
+    runs-on: ubuntu-latest
+
+    needs: [detect-changes, app-lint-checks]
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Require passing lint checks
+        if: ${{ needs.app-lint-checks.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run feature detail tests
+        run: |
+          ./gradlew :feature:detail:testDebugUnitTest \
+            --tests "com.ironclad.brute.feature.detail.suite.DetailTestSuite" \
+            -Proborazzi.test.verify=true
+
+      - name: Upload test reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-detail-test-reports
+          path: |
+            feature/detail/build/reports/
+            feature/detail/build/test-results/
+          retention-days: 14
+
+      - name: Upload screenshot differences
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-detail-screenshot-differences
+          path: |
+            feature/detail/src/test/**/*_actual.png
+            feature/detail/src/test/**/*_compare.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  feature-search-tests:
+    name: Feature Search Tests
+    runs-on: ubuntu-latest
+
+    needs: [detect-changes, app-lint-checks]
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Require passing lint checks
+        if: ${{ needs.app-lint-checks.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run feature search tests
+        run: |
+          ./gradlew :feature:search:testDebugUnitTest \
+            --tests "com.ironclad.brute.feature.search.suite.SearchTestSuite" \
+            -Proborazzi.test.verify=true
+
+      - name: Upload test reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-search-test-reports
+          path: |
+            feature/search/build/reports/
+            feature/search/build/test-results/
+          retention-days: 14
+
+      - name: Upload screenshot differences
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-search-screenshot-differences
+          path: |
+            feature/search/src/test/**/*_actual.png
+            feature/search/src/test/**/*_compare.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  core-network-tests:
+    name: Core Network Tests
+    runs-on: ubuntu-latest
+
+    needs: [detect-changes, app-lint-checks]
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Require passing lint checks
+        if: ${{ needs.app-lint-checks.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run core network tests
+        run: ./gradlew :core:network:test
+
+      - name: Upload test reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-network-test-reports
+          path: |
+            core/network/build/reports/
+            core/network/build/test-results/
+          retention-days: 14
+
+  core-data-tests:
+    name: Core Data Tests
+    runs-on: ubuntu-latest
+
+    needs: [detect-changes, app-lint-checks]
+    if: ${{ always() && (needs.detect-changes.result != 'success' || needs.detect-changes.outputs.docs-only != 'true') }}
+
+    steps:
+      - name: Require successful change detection
+        if: ${{ needs.detect-changes.result != 'success' }}
+        run: exit 1
+
+      - name: Require passing lint checks
+        if: ${{ needs.app-lint-checks.result != 'success' }}
+        run: exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant Gradle execution permission
+        run: chmod +x gradlew
+
+      - name: Run core data tests
+        run: ./gradlew :core:data:test
+
+      - name: Upload test reports
+        if: ${{ always() && needs.detect-changes.result == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-data-test-reports
+          path: |
+            core/data/build/reports/
+            core/data/build/test-results/
           retention-days: 14
 
   app-lint-checks:

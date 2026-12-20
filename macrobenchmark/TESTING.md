@@ -6,7 +6,7 @@ The `:macrobenchmark` module (`com.android.test`, self-instrumenting) measures s
 
 - **App benchmark configuration:** [app/build.gradle.kts](../app/build.gradle.kts) defines the `benchmark` build type initialized from `release` (minified and resource-shrunk, `isDebuggable = false`, debug signing, `matchingFallbacks = ["release"]`) with `-dontobfuscate` from [benchmark-rules.pro](../app/benchmark-rules.pro) and `<profileable android:shell="true" />` in [AndroidManifest.xml](../app/src/main/AndroidManifest.xml).
 - **Benchmark module configuration:** [macrobenchmark/build.gradle.kts](build.gradle.kts) enables only the `benchmark` variant, targets `:app`, includes `benchmark-macro-junit4` and `uiautomator`, and sets `androidx.benchmark.suppressErrors = "EMULATOR"`.
-- **UI testability hook:** [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) exposes `home_student_list` via `semantics { testTagsAsResourceId = true }` for UIAutomator `By.res("home_student_list")` lookup during scroll benchmarks.
+- **UI testability hook:** [AllStudentSection.kt](../feature/home/src/main/java/com/ironclad/brute/feature/home/sections/AllStudentSection.kt) exposes `home_student_list` via `semantics { testTagsAsResourceId = true }` for UIAutomator `By.res("home_student_list")` lookup during scroll benchmarks.
 
 - **Related guides:** See [Benchmarking strategy](../docs/benchmarking.md), [Baseline Profile strategy](../docs/baseline-profile.md), and [`:baselineprofile` testing](../baselineProfile/TESTING.md).
 

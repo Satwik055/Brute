@@ -12,12 +12,12 @@ import com.ironclad.brute.core.analytics.AnalyticsConstants
 import com.ironclad.brute.core.logging.CrashReporter
 import com.ironclad.brute.core.logging.FirebaseCrashReporter
 import com.ironclad.brute.di.AppContainer
-import com.ironclad.brute.features.detail.DetailRoute
-import com.ironclad.brute.features.detail.DetailViewModelFactory
-import com.ironclad.brute.features.home.HomeRoute
-import com.ironclad.brute.features.home.HomeViewModelFactory
-import com.ironclad.brute.features.search.SearchRoute
-import com.ironclad.brute.features.search.SearchViewModelFactory
+import com.ironclad.brute.feature.home.HomeRoute
+import com.ironclad.brute.feature.home.HomeViewModelFactory
+import com.ironclad.brute.feature.detail.DetailRoute
+import com.ironclad.brute.feature.detail.DetailViewModelFactory
+import com.ironclad.brute.feature.search.SearchRoute
+import com.ironclad.brute.feature.search.SearchViewModelFactory
 import kotlinx.serialization.Serializable
 
 @Composable
@@ -35,7 +35,17 @@ fun SetupNavGraph(crashReporter: CrashReporter = remember { FirebaseCrashReporte
             }
             val factory = HomeViewModelFactory(AppContainer.studentRepository)
 
-            HomeRoute(navController = navController, homeViewModel = viewModel(factory = factory))
+            HomeRoute(
+                homeViewModel = viewModel(factory = factory),
+                onStudentClick = { id ->
+                    navController.navigate(
+                        ScreenDetail(id = id, source = "home")
+                    )
+                },
+                onSearchBarClick = {
+                    navController.navigate(ScreenSearch)
+                }
+            )
         }
         composable<ScreenSearch> {
             LaunchedEffect(Unit) {
@@ -43,7 +53,14 @@ fun SetupNavGraph(crashReporter: CrashReporter = remember { FirebaseCrashReporte
                 crashReporter.log("Opened SearchScreen")
             }
             val factory = SearchViewModelFactory(AppContainer.studentRepository)
-            SearchRoute(navController = navController, viewModel = viewModel(factory = factory))
+            SearchRoute(
+                viewModel = viewModel(factory = factory),
+                onStudentClick = { id ->
+                    navController.navigate(
+                        ScreenDetail(id = id, source = AnalyticsConstants.SOURCE_SEARCH)
+                    )
+                }
+            )
         }
         composable<ScreenDetail> {
             val args = it.toRoute<ScreenDetail>()

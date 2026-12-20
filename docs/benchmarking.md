@@ -13,7 +13,7 @@ Brute uses **Jetpack Macrobenchmark** (`androidx.benchmark:benchmark-macro-junit
 | Profileability | `<profileable android:shell="true" />` (`tools:targetApi="29"`) inside `<application>` | [AndroidManifest.xml](../app/src/main/AndroidManifest.xml) |
 | Macrobenchmark module | `:macrobenchmark` (`com.android.test`, `targetProjectPath = ":app"`, `self-instrumenting = true`, `benchmark` variant only) | [macrobenchmark/build.gradle.kts](../macrobenchmark/build.gradle.kts) |
 | Runner arguments | `androidx.benchmark.suppressErrors = "EMULATOR"` | [macrobenchmark/build.gradle.kts](../macrobenchmark/build.gradle.kts) |
-| Scroll testability hook | `semantics { testTagsAsResourceId = true }` and `.testTag("home_student_list")` on Home's `LazyColumn` | [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) |
+| Scroll testability hook | `semantics { testTagsAsResourceId = true }` and `.testTag("home_student_list")` on Home's `LazyColumn` | [AllStudentSection.kt](../feature/home/src/main/java/com/ironclad/brute/feature/home/sections/AllStudentSection.kt) |
 
 ## 3. Benchmarks
 

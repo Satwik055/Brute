@@ -137,6 +137,7 @@ ktlint {
 
 dependencies {
     implementation(libs.androidx.profileinstaller)
+    testImplementation(project(":core:testing"))
     // Screenshot testing
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
@@ -173,6 +174,10 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:analytics"))
     implementation(project(":core:logging"))
+
+    implementation(project(":feature:home"))
+    implementation(project(":feature:detail"))
+    implementation(project(":feature:search"))
 
     // Retrofit
     implementation(libs.retrofit.core)

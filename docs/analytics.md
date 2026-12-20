@@ -10,8 +10,8 @@ Both `com.ironclad.brute` (release) and `com.ironclad.brute.debug` (debug) are c
 
 | Event | Trigger | Parameters | Deduplication & Guards |
 |---|---|---|---|
-| `profile_opened` | Logged once per successful profile visit after details load (`!isLoading && error.isEmpty() && student != null`) in [DetailRoute](../app/src/main/java/com/ironclad/brute/features/detail/DetailsScreen.kt) | `source`: `home`, `search`, or `unknown` | Guarded by `rememberSaveable(id, normalizedSource)` to prevent duplicate logs on recomposition or configuration changes |
-| `student_search_completed` | Logged once per completed search whose results are displayed (including `"No result found"` as `0`) in [SearchRoute](../app/src/main/java/com/ironclad/brute/features/search/SearchScreen.kt) | `result_count_bucket`: `0`, `1_5`, or `6_plus` | Skips cancelled (`collectLatest`), stale (`input != _searchText.value`), blank, and failed searches; guarded by `completedSearchId` + `rememberSaveable` across recomposition and back navigation |
+| `profile_opened` | Logged once per successful profile visit after details load (`!isLoading && error.isEmpty() && student != null`) in [DetailRoute](../feature/detail/src/main/java/com/ironclad/brute/feature/detail/DetailsScreen.kt) | `source`: `home`, `search`, or `unknown` | Guarded by `rememberSaveable(id, normalizedSource)` to prevent duplicate logs on recomposition or configuration changes |
+| `student_search_completed` | Logged once per completed search whose results are displayed (including `"No result found"` as `0`) in [SearchRoute](../feature/search/src/main/java/com/ironclad/brute/feature/search/SearchScreen.kt) | `result_count_bucket`: `0`, `1_5`, or `6_plus` | Skips cancelled (`collectLatest`), stale (`input != _searchText.value`), blank, and failed searches; guarded by `completedSearchId` + `rememberSaveable` across recomposition and back navigation |
 
 ### Privacy Rules
 
@@ -21,8 +21,8 @@ Student names, student IDs, raw search queries, and API response bodies are neve
 
 - **Constants & interface:** [AnalyticsTracker.kt](../core/analytics/src/main/java/com/ironclad/brute/core/analytics/AnalyticsTracker.kt) (`AnalyticsConstants`, `AnalyticsTracker`).
 - **Firebase implementation:** [FirebaseAnalyticsTracker.kt](../core/analytics/src/main/java/com/ironclad/brute/core/analytics/FirebaseAnalyticsTracker.kt) uses `FirebaseAnalytics.getInstance(context.applicationContext)`.
-- **Navigation wiring:** [AllStudentSection.kt](../app/src/main/java/com/ironclad/brute/features/home/sections/AllStudentSection.kt) passes `source = "home"`, [SearchResultsSection.kt](../app/src/main/java/com/ironclad/brute/features/search/SearchResultsSection.kt) passes `source = "search"`, and [SetupNavGraph.kt](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) defaults unspecified callers to `"unknown"`.
-- **Local tests:** [FakeAnalyticsTracker.kt](../app/src/test/java/com/ironclad/brute/support/fake/FakeAnalyticsTracker.kt) is injected into `DetailRoute` and `SearchRoute` during Robolectric integration tests so tests run without initializing Firebase.
+- **Navigation wiring:** [AllStudentSection.kt](../feature/home/src/main/java/com/ironclad/brute/feature/home/sections/AllStudentSection.kt) passes `source = "home"`, [SearchResultsSection.kt](../feature/search/src/main/java/com/ironclad/brute/feature/search/SearchResultsSection.kt) passes `source = "search"`, and [SetupNavGraph.kt](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) defaults unspecified callers to `"unknown"`.
+- **Local tests:** [FakeAnalyticsTracker.kt](../core/testing/src/main/java/com/ironclad/brute/support/fake/FakeAnalyticsTracker.kt) is injected into `DetailRoute` and `SearchRoute` during Robolectric integration tests so tests run without initializing Firebase.
 
 ## 4. Verification in Firebase DebugView
 
