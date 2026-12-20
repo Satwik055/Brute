@@ -19,8 +19,8 @@ Student names, student IDs, raw search queries, and API response bodies are neve
 
 ## 3. Architecture & Testing
 
-- **Constants & interface:** [AnalyticsTracker.kt](../core/analytics/src/main/java/com/ironclad/brute/core/analytics/AnalyticsTracker.kt) (`AnalyticsConstants`, `AnalyticsTracker`).
-- **Firebase implementation:** [FirebaseAnalyticsTracker.kt](../core/analytics/src/main/java/com/ironclad/brute/core/analytics/FirebaseAnalyticsTracker.kt) uses `FirebaseAnalytics.getInstance(context.applicationContext)`.
+- **Constants & interface:** [AnalyticsConstants.kt](../core/analytics/src/commonMain/kotlin/com/ironclad/brute/core/analytics/AnalyticsConstants.kt) and [AnalyticsTracker.kt](../core/analytics/src/commonMain/kotlin/com/ironclad/brute/core/analytics/AnalyticsTracker.kt) (`commonMain`).
+- **Platform implementations:** Android [FirebaseAnalyticsTracker.kt](../core/analytics/src/androidMain/kotlin/com/ironclad/brute/core/analytics/FirebaseAnalyticsTracker.kt) (`androidMain`, uses `FirebaseAnalytics.getInstance(context.applicationContext)`) and iOS [FirebaseAnalyticsTracker.kt](../core/analytics/src/iosMain/kotlin/com/ironclad/brute/core/analytics/FirebaseAnalyticsTracker.kt) (`iosMain`, uses CocoaPods `FIRAnalytics`).
 - **Navigation wiring:** [AllStudentSection.kt](../feature/home/src/main/java/com/ironclad/brute/feature/home/sections/AllStudentSection.kt) passes `source = "home"`, [SearchResultsSection.kt](../feature/search/src/main/java/com/ironclad/brute/feature/search/SearchResultsSection.kt) passes `source = "search"`, and [SetupNavGraph.kt](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) defaults unspecified callers to `"unknown"`.
 - **Local tests:** [FakeAnalyticsTracker.kt](../core/testing/src/main/java/com/ironclad/brute/support/fake/FakeAnalyticsTracker.kt) is injected into `DetailRoute` and `SearchRoute` during Robolectric integration tests so tests run without initializing Firebase.
 
