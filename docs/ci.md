@@ -14,7 +14,7 @@ Each module has dedicated CI jobs.
 
 | Module | CI Job | Runner | Execution Order |
 |---|---|---|---|
-| `:app` | Lint Checks | Ubuntu | After Detect Changes |
+| `:app` | Lint Checks | Ubuntu | First |
 | `:app` | Application Tests | Ubuntu | After Lint Checks |
 | `:core:network` | Core Network Tests | Ubuntu | After Lint Checks |
 | `:core:data` | Core Data Tests | Ubuntu | After Lint Checks |
@@ -23,7 +23,7 @@ Each module has dedicated CI jobs.
 | `:feature:search` | Feature Search Tests | Ubuntu | After Lint Checks |
 | `:designsystem` | Design System Tests | Ubuntu | After Lint Checks |
 
-After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds, eligible test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners. The six non-design-system test jobs are defined via a single `module-tests` GitHub Actions `strategy.matrix` (`fail-fast: false`) to avoid workflow duplication while preserving independent check names, runners, and artifacts; `Design System Tests` remains a separate job because it is skipped on `dev` PRs. If `Lint Checks` fails, downstream test jobs fail immediately before executing Gradle tests.
+**Lint Checks** runs first. Once `Lint Checks` succeeds, all 7 test jobs (`Application Tests`, `Core Network Tests`, `Core Data Tests`, `Feature Home Tests`, `Feature Detail Tests`, `Feature Search Tests`, and `Design System Tests`) run in parallel on independent runners via a single `module-tests` GitHub Actions `strategy.matrix` (`fail-fast: false`), preserving independent check names, runners, and artifacts. If `Lint Checks` fails, downstream test jobs are skipped.
 
 ### Design rationale
 
@@ -35,25 +35,14 @@ After `Detect Changes`, **Lint Checks** runs first. Once `Lint Checks` succeeds,
 
 ## 3. Workflow Triggers
 
-| Event | Detect Changes | Lint Checks | Application Tests | Feature Tests (`home`, `detail`, `search`) | Design System Tests |
-|---|---|---|---|---|---|
-| PR targeting `dev` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Skip |
-| PR targeting `master` | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
-| PR merge to `master` (`push` event) | Run | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
-| Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
+| Event | Lint Checks | Application Tests | Core & Feature Tests | Design System Tests |
+|---|---|---|---|---|
+| PR targeting `dev` | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
+| PR targeting `master` | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
+| PR merge to `master` (`push` event) | Run | Run (after Lint Checks) | Run (after Lint Checks) | Run (after Lint Checks) |
+| Direct push to `dev` or `master` | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) | Not allowed (PRs only) |
 
-Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. The table assumes non-documentation changes. Design System Tests are intentionally skipped on PRs targeting `dev` regardless of changed files. Production PRs, `dev` PRs, and post-merge `master` CI run Lint Checks first, followed by eligible test jobs. Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
-
-### Documentation-only filtering
-
-- Detect Changes compares the PR head against its merge base, or the before and after commits for a push.
-- If every changed path ends in `.md`, all test and linting jobs are skipped. GitHub treats skipped jobs as successful for required status checks.
-- Non-Markdown changes, mixed changes and empty diffs run the eligible jobs shown above.
-- Renames are evaluated as deletions and additions.
-- If change detection fails, eligible downstream jobs fail rather than silently skipping; Design System Tests remain skipped on `dev` PRs.
-- Workflow-level path exclusions are not used.
-
-Changed-module filtering is not implemented; design system execution is filtered by suite.
+Direct pushes to `dev` and `master` are not allowed; only pull requests are permitted. The `push` trigger on `master` in `.github/workflows/ci.yml` executes on PR merges into `master`. All jobs run unconditionally on every eligible event (no documentation-only filtering). Automated weekly Dependabot Gradle PRs configured in [.github/dependabot.yml](../.github/dependabot.yml) follow the same PR trigger rules.
 
 ## 4. Test Execution Strategy
 
@@ -186,8 +175,7 @@ Dependabot is configured in [.github/dependabot.yml](../.github/dependabot.yml) 
 
 ### CI and review behavior
 
-- Dependabot PRs target `dev`, triggering **Application Tests** and **Lint Checks** (non-documentation changes).
-- **Design System Tests** remain skipped on PRs targeting `dev` and run when changes are promoted from `dev` to `master`. If a Dependabot PR modifies `:designsystem` dependencies (such as Compose, Robolectric, AGP, or Kotlin), run `:designsystem` tests locally or verify carefully before merging to `dev`.
+- Dependabot PRs target `dev`, triggering **Lint Checks** followed by all 7 test jobs (including **Design System Tests**).
 - Auto-merge is disabled; every Dependabot PR requires manual review and merge after required checks pass.
 
 ## 11. Source of Truth

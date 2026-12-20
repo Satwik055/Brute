@@ -2,14 +2,14 @@
 
 ## 1. Overview
 
-Brute automatically publishes signed Android APKs to GitHub Releases using [release.yml](../.github/workflows/release.yml). CI and CD are separate workflows. See [CI strategy](ci.md).
+Brute automatically publishes signed Android APKs to GitHub Releases using [cd.yml](../.github/workflows/cd.yml). CI and CD are separate workflows. See [CI strategy](ci.md).
 
 ## 2. Release lifecycle
 
-1. Open a release PR from dev to master; both test suites run for non-documentation changes.
-2. Review and merge the PR manually. Both test suites run again on the resulting master push (subject to documentation filtering).
+1. Open a release PR from dev to master; CI runs all test suites and lint checks.
+2. Review and merge the PR manually. CI runs again on the resulting master push.
 3. The Github Release workflow starts on completion of Tests on master; its release job requires successful CI triggered by a push to master.
-4. Check out the exact CI head SHA and detect documentation-only changes.
+4. Check out the exact CI head SHA.
 5. Generate the next patch version.
 6. Configure JDK 17 and Gradle on an Ubuntu runner.
 7. Decode the signing keystore and build the release APK.
@@ -18,11 +18,11 @@ Brute automatically publishes signed Android APKs to GitHub Releases using [rele
 10. Send a non-blocking Slack notification after successful publication.
 11. Remove the temporary keystore even on failure.
 
-There is no manual publication gate in release.yml. PR checks and dev activity do not publish releases. Direct pushes to master, if permitted, can also qualify. Master branch protection requires a PR and both test checks; see [CI strategy](ci.md). The release workflow publishes to GitHub Releases, not Google Play. The workflow_run definition must be present on the default branch (dev).
+There is no manual publication gate or documentation-only filtering in cd.yml. PR checks and dev activity do not publish releases. Direct pushes to master, if permitted, can also qualify. Master branch protection requires a PR and required CI checks; see [CI strategy](ci.md). The release workflow publishes to GitHub Releases, not Google Play. The workflow_run definition must be present on the default branch (dev).
 
 ## 3. Documentation filtering
 
-CD compares HEAD with its first parent. If all changed paths end in .md, deployment steps are skipped. Empty diffs are not treated as documentation-only. Renames are treated as deletions and additions. This assumes squash or merge commits; multi-commit pushes or rebase merges may not be classified correctly.
+Documentation-only filtering is disabled. Every successful CI run triggered by a push to `master` proceeds to build and publish a release.
 
 ## 4. Versioning
 
@@ -71,7 +71,7 @@ The workflow runs `./gradlew :app:assembleRelease`. R8 code optimization and res
 
 Create an Incoming Webhook for the desired Slack channel at https://api.slack.com/apps. Store its URL as the repository Actions secret `SLACK_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Never commit the URL.
 
-After successful publication, CD sends the version, direct APK download link and release notes link. Documentation-only changes and failed releases do not send notifications. Private repository links require appropriate GitHub access. Notification delivery must be verified on a subsequent successful release.
+After successful publication, CD sends the version, direct APK download link and release notes link. Failed releases do not send notifications. Private repository links require appropriate GitHub access. Notification delivery must be verified on a subsequent successful release.
 
 ## 9. Maintenance
 
