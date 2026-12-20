@@ -37,24 +37,24 @@ Firebase Crashlytics is integrated with Slack so build-specific alerts route to 
 
 ### Non-fatal (caught) exceptions
 
-Because ViewModels catch repository/serialization exceptions to render UI error states, caught exceptions are explicitly forwarded through [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt):
+Because ViewModels catch repository/serialization exceptions to render UI error states, caught exceptions are explicitly forwarded through [CrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt):
 
-- **Interface:** [CrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
-- **Production implementation:** [FirebaseCrashReporter](../app/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs breadcrumbs/keys/errors to Logcat (`FirebaseCrashReporter` tag) and forwards them to `FirebaseCrashlytics.getInstance()`.
+- **Interface:** [CrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/CrashReporter.kt) (`log(message)`, `setCustomKey(key, value)`, `recordException(throwable)`).
+- **Production implementation:** [FirebaseCrashReporter](../core/logging/src/main/java/com/ironclad/brute/core/logging/FirebaseCrashReporter.kt) logs breadcrumbs/keys/errors to Logcat (`FirebaseCrashReporter` tag) and forwards them to `FirebaseCrashlytics.getInstance()`.
 - **Breadcrumbs and custom keys:**
-  - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/core/main/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
+  - [SetupNavGraph](../app/src/main/java/com/ironclad/brute/navigation/SetupNavGraph.kt) records `current_screen` (`home`, `search`, `detail`), `student_id` (on detail), and screen-open log breadcrumbs.
   - ViewModels record action breadcrumbs and state keys (`home_student_count`, `student_id`, `search_query_length`, `search_result_count`) without logging student PII (names, emails, phone numbers, addresses, or passwords).
 - **ViewModel boundaries:**
-  - [HomeViewModel](../app/src/main/java/com/ironclad/brute/features/home/HomeViewModel.kt)
-  - [DetailScreenViewModel](../app/src/main/java/com/ironclad/brute/features/detail/DetailScreenViewModel.kt)
-  - [SearchScreenViewModel](../app/src/main/java/com/ironclad/brute/features/search/SearchScreenViewModel.kt)
+  - [HomeViewModel](../feature/home/src/main/java/com/ironclad/brute/feature/home/HomeViewModel.kt)
+  - [DetailScreenViewModel](../feature/detail/src/main/java/com/ironclad/brute/feature/detail/DetailScreenViewModel.kt)
+  - [SearchScreenViewModel](../feature/search/src/main/java/com/ironclad/brute/feature/search/SearchScreenViewModel.kt)
 - **Filtering rules:**
   - `CancellationException` is always rethrown so coroutine cancellation is never swallowed or reported.
   - Expected `NoResultFound` errors in `SearchScreenViewModel` are not recorded as non-fatal crashes.
 
 ### User-friendly UI error mapping
 
-ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [ErrorMapper.kt](../app/src/main/java/com/ironclad/brute/core/errors/ErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
+ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for diagnostics, then map it with [NetworkErrorMapper.kt](../core/network/src/main/java/com/ironclad/brute/core/network/NetworkErrorMapper.kt) (`Throwable.toUserFriendlyMessage()`) before exposing it to the UI:
 
 | Exception Type | UI Message |
 |---|---|
@@ -70,10 +70,10 @@ ViewModels pass the **raw** exception to `crashReporter.recordException(e)` for 
 
 ## 4. Testing
 
-Local JVM unit tests and Robolectric integration tests run without Android Firebase initialization. ViewModels accept `crashReporter: CrashReporter = FirebaseCrashReporter()` by constructor injection and use [FakeCrashReporter](../app/src/test/java/com/ironclad/brute/support/fake/FakeCrashReporter.kt) in tests:
+Local JVM unit tests and Robolectric integration tests run without Android Firebase initialization. ViewModels accept `crashReporter: CrashReporter = FirebaseCrashReporter()` by constructor injection and use [FakeCrashReporter](../core/testing/src/main/java/com/ironclad/brute/support/fake/FakeCrashReporter.kt) in tests:
 
-- **Unit tests (`UnitTestSuite`)** verify unexpected repository failures are recorded in `FakeCrashReporter.recordedExceptions`, while success states and `NoResultFound` are not.
-- **Route integration tests (`IntegrationTestSuite`)** inject `FakeCrashReporter()` so failure scenarios do not invoke `FirebaseCrashlytics.getInstance()` under Robolectric.
+- **Unit tests** verify unexpected repository failures are recorded in `FakeCrashReporter.recordedExceptions`, while success states and `NoResultFound` are not.
+- **Route integration tests** inject `FakeCrashReporter()` so failure scenarios do not invoke `FirebaseCrashlytics.getInstance()` under Robolectric.
 
 ## 5. Local Debugging & Console Links
 

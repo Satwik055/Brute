@@ -1,11 +1,17 @@
 package com.satwik.designsystem.components.brute_list_item.screenshotTests
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
+import com.github.takahirom.roborazzi.RoborazziOptions
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.ironclad.brute.core.designsystem.components.BruteListItem
 import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.core.designsystem.theme.onSurface
 import com.satwik.designsystem.NoActionBarThemeRule
 import org.junit.Rule
 import org.junit.Test
@@ -13,12 +19,6 @@ import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.unit.dp
-import com.github.takahirom.roborazzi.RoborazziOptions
-import com.github.takahirom.roborazzi.captureRoboImage
-import com.ironclad.brute.core.designsystem.theme.onSurface
 import org.robolectric.annotation.GraphicsMode
 
 /** Captures the whole row, including its padding, at two constrained widths. */

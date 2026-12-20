@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -22,3 +23,15 @@ dependencyResolutionManagement {
 rootProject.name = "Brute"
 include(":app")
 include(":designsystem")
+include(":macrobenchmark")
+include(":baselineprofile")
+project(":baselineprofile").projectDir = file("baselineProfile")
+include(":core:model")
+include(":core:network")
+include(":core:data")
+include(":core:analytics")
+include(":core:logging")
+include(":core:testing")
+include(":feature:home")
+include(":feature:detail")
+include(":feature:search")

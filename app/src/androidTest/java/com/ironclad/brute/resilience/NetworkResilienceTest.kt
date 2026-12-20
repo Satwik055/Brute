@@ -9,8 +9,8 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.ironclad.brute.core.main.MainActivity
-import com.ironclad.brute.core.utils.Constants
+import com.ironclad.brute.core.network.Config
+import com.ironclad.brute.main.MainActivity
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.URI
@@ -51,7 +51,7 @@ class NetworkResilienceTest {
     }
 
     private fun waitForNetwork(timeoutMillis: Long = 30_000) {
-        val uri = URI(Constants.STUDENT_SERVICE_BASE_URL)
+        val uri = URI(Config.STUDENT_SERVICE_BASE_URL)
         val port = if (uri.port != -1) {
             uri.port
         } else if (uri.scheme == "https") {
