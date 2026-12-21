@@ -34,11 +34,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ironclad.brute.core.analytics.AnalyticsTracker
 import com.ironclad.brute.core.analytics.FirebaseAnalyticsTracker
-import com.ironclad.brute.core.designsystem.components.BruteButton
-import com.ironclad.brute.core.designsystem.components.BruteSearchView
-import com.ironclad.brute.core.designsystem.theme.Black
-import com.ironclad.brute.core.designsystem.theme.BruteTheme
-import com.ironclad.brute.core.designsystem.theme.fontFamily
+import com.ironclad.brute.designsystem.components.BruteButton
+import com.ironclad.brute.designsystem.components.BruteSearchView
+import com.ironclad.brute.designsystem.theme.Black
+import com.ironclad.brute.designsystem.theme.BruteTheme
+import com.ironclad.brute.designsystem.theme.fontFamily
 import com.ironclad.brute.core.model.Student
 
 @Composable

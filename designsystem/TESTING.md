@@ -1,39 +1,72 @@
 # Design system testing
 
-## Test suites
+## Test layout
 
-The JUnit 4 suites in `com.satwik.suites` group local tests by purpose.
+`:designsystem` is a Kotlin Multiplatform module (`com.android.kotlin.multiplatform.library`):
 
-| Suite | Responsibility |
-|---|---|
-| [UnitTestSuite](src/test/java/com/satwik/suites/UnitTestSuite.kt) | Component behavior and interactions |
-| [ScreenshotTestSuite](src/test/java/com/satwik/suites/ScreenshotTestSuite.kt) | Visual regression using Roborazzi |
+- **`src/commonTest/kotlin/com/satwik/designsystem/functionalTests/`** — Shared Compose UI functional scenarios (`abstract class ... : UiTestRunner`) defining every behavior test once:
+  - [UiTestRunner](src/commonTest/kotlin/com/satwik/designsystem/functionalTests/UiTestRunner.kt)
+  - [BruteButtonFunctionalScenarios](src/commonTest/kotlin/com/satwik/designsystem/functionalTests/BruteButtonFunctionalScenarios.kt) (5 tests)
+  - [BruteListItemFunctionalScenarios](src/commonTest/kotlin/com/satwik/designsystem/functionalTests/BruteListItemFunctionalScenarios.kt) (2 tests)
+  - [BruteSearchViewFunctionalScenarios](src/commonTest/kotlin/com/satwik/designsystem/functionalTests/BruteSearchViewFunctionalScenarios.kt) (4 tests)
+  - [BruteSearchbarFunctionalScenarios](src/commonTest/kotlin/com/satwik/designsystem/functionalTests/BruteSearchbarFunctionalScenarios.kt) (4 tests)
+- **`src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/`** — Shared screenshot scenarios (`abstract class ... : ScreenshotCapture`) defining every visual test case once:
+  - [ScreenshotCapture](src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/ScreenshotCapture.kt)
+  - [BruteButtonScreenshotScenarios](src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/BruteButtonScreenshotScenarios.kt) (10 tests)
+  - [BruteListItemScreenshotScenarios](src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/BruteListItemScreenshotScenarios.kt) (6 tests)
+  - [BruteSearchViewScreenshotScenarios](src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/BruteSearchViewScreenshotScenarios.kt) (8 tests)
+  - [BruteSearchbarScreenshotScenarios](src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/BruteSearchbarScreenshotScenarios.kt) (6 tests)
+- **`src/androidHostTest/kotlin/com/satwik/designsystem/`** — Thin Android host Robolectric runners grouped by [AndroidFunctionalTestSuite](src/androidHostTest/kotlin/com/satwik/suites/AndroidFunctionalTestSuite.kt) and [AndroidScreenshotTestSuite](src/androidHostTest/kotlin/com/satwik/suites/AndroidScreenshotTestSuite.kt):
+  - Functional tests via [AndroidUiTestHelper](src/androidHostTest/kotlin/com/satwik/designsystem/functionalTests/AndroidUiTestHelper.kt): `BruteButtonFunctionalTest`, `BruteListItemFunctionalTest`, `BruteSearchViewFunctionalTest`, `BruteSearchbarFunctionalTest`
+  - Screenshot tests via [AndroidScreenshotHelper](src/androidHostTest/kotlin/com/satwik/designsystem/screenshotTests/AndroidScreenshotHelper.kt): `BruteButtonScreenshotTest`, `BruteListItemScreenshotTest`, `BruteSearchViewScreenshotTest`, `BruteSearchbarScreenshotTest`
+- **`src/iosTest/kotlin/com/satwik/designsystem/`** — Thin iOS Simulator runners (`runComposeUiTest` + `roborazzi-compose-ios`, requires macOS/Xcode):
+  - Functional tests via [IosUiTestHelper](src/iosTest/kotlin/com/satwik/designsystem/functionalTests/IosUiTestHelper.kt): [BruteButtonIosFunctionalTest](src/iosTest/kotlin/com/satwik/designsystem/functionalTests/BruteButtonIosFunctionalTest.kt), [BruteListItemIosFunctionalTest](src/iosTest/kotlin/com/satwik/designsystem/functionalTests/BruteListItemIosFunctionalTest.kt), [BruteSearchViewIosFunctionalTest](src/iosTest/kotlin/com/satwik/designsystem/functionalTests/BruteSearchViewIosFunctionalTest.kt), [BruteSearchbarIosFunctionalTest](src/iosTest/kotlin/com/satwik/designsystem/functionalTests/BruteSearchbarIosFunctionalTest.kt)
+  - Screenshot tests via [IosScreenshotHelper](src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/IosScreenshotHelper.kt): [BruteButtonIosScreenshotTest](src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/BruteButtonIosScreenshotTest.kt), [BruteListItemIosScreenshotTest](src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/BruteListItemIosScreenshotTest.kt), [BruteSearchViewIosScreenshotTest](src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/BruteSearchViewIosScreenshotTest.kt), [BruteSearchbarIosScreenshotTest](src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/BruteSearchbarIosScreenshotTest.kt)
 
-Both suites currently register tests for BruteButton, BruteListItem, BruteSearchView and BruteSearchbar. Divider tests are not explicitly registered in these suites. See the component-level documentation under `src/test/java/com/satwik/designsystem/` for individual scenarios.
+See each component's `docs/<component>/README.md` under `src/androidHostTest/kotlin/com/satwik/designsystem/docs/` for individual scenarios.
 
 ## Running tests
 
 From the repository root:
 
-```sh
-./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.UnitTestSuite'
-./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.ScreenshotTestSuite' -Proborazzi.test.verify=true
+```powershell
+# Run both Android host suites (exact CI command)
+.\gradlew.bat :designsystem:testAndroidHostTest --tests "com.satwik.suites.AndroidFunctionalTestSuite" --tests "com.satwik.suites.AndroidScreenshotTestSuite" -Proborazzi.test.verify=true
+
+# Run only functional tests
+.\gradlew.bat :designsystem:testAndroidHostTest --tests "com.satwik.suites.AndroidFunctionalTestSuite"
+
+# Run only screenshot tests
+.\gradlew.bat :designsystem:testAndroidHostTest --tests "com.satwik.suites.AndroidScreenshotTestSuite" -Proborazzi.test.verify=true
+
+# Record intentional screenshot baseline updates
+.\gradlew.bat :designsystem:testAndroidHostTest --tests "com.satwik.suites.AndroidScreenshotTestSuite" -Proborazzi.test.record=true
 ```
 
-To run both suites together, as CI currently does:
+On macOS (iOS Simulator tests):
 
-```sh
-./gradlew :designsystem:testDebugUnitTest --tests 'com.satwik.suites.UnitTestSuite' --tests 'com.satwik.suites.ScreenshotTestSuite' -Proborazzi.test.verify=true
+```bash
+# Run all iOS functional tests
+./gradlew :designsystem:iosSimulatorArm64Test --tests "com.satwik.designsystem.functionalTests.*"
+
+# Record initial or updated iOS baselines
+./gradlew :designsystem:recordRoborazziIosSimulatorArm64
+
+# Verify iOS screenshots against baselines
+./gradlew :designsystem:verifyRoborazziIosSimulatorArm64
+
+# Generate diff images without failing
+./gradlew :designsystem:compareRoborazziIosSimulatorArm64
 ```
-
-A composite `DesignSystemTestSuite` is a proposed convenience for local execution; it is not present on the documented branch. If introduced, avoid running it alongside its child suites in the same invocation to prevent duplicate execution.
 
 ## Reports and baselines
 
-Local reports are under `build/reports/` and `build/test-results/` within this module. CI uploads these together as `designsystem-test-reports`, and available actual/comparison images as `designsystem-screenshot-differences`, retained for 14 days. See [CI strategy](../docs/ci.md).
+Local reports are under `build/reports/` and `build/test-results/` within this module. Golden images are stored separately per platform:
+- Android: `src/androidHostTest/kotlin/com/satwik/designsystem/screenshotTests/golden/<component>/`
+- iOS: `src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/golden/<component>/` (configured via `roborazzi.outputDir`; generated on macOS)
 
-Golden images are stored alongside each component's screenshot tests under `src/test/java/com/satwik/designsystem/<component>/screenshotTests/golden/`. Review visual differences before intentionally updating baselines; never regenerate baselines merely to hide failures.
+Review visual differences before intentionally updating baselines; never regenerate baselines merely to hide failures.
 
 ## Adding tests
 
-Register new test classes in the relevant suite, keep component documentation synchronized, and use explicit suite filtering when selective execution is needed. Follow the repository's [agent guidelines](../AGENTS.md).
+Place shared functional UI scenarios under `src/commonTest/kotlin/com/satwik/designsystem/functionalTests/` and shared screenshot scenarios under `src/commonTest/kotlin/com/satwik/designsystem/screenshotTests/`. Register new Android test classes in [AndroidFunctionalTestSuite](src/androidHostTest/kotlin/com/satwik/suites/AndroidFunctionalTestSuite.kt) or [AndroidScreenshotTestSuite](src/androidHostTest/kotlin/com/satwik/suites/AndroidScreenshotTestSuite.kt), keep component documentation synchronized, and follow the repository's [agent guidelines](../AGENTS.md). Note: Kotlin/Native (`iosTest`) does not support JUnit `@RunWith(Suite::class)`, so iOS tests are discovered directly by `kotlin.test` and filtered by package.

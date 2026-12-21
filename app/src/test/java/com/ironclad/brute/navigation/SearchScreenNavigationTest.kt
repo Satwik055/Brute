@@ -10,7 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.testing.TestNavHostController
 import androidx.navigation.toRoute
-import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.designsystem.theme.BruteTheme
 import com.ironclad.brute.feature.search.SearchResultState
 import com.ironclad.brute.feature.search.SearchScreen
 import com.ironclad.brute.support.fixture.StudentFixtures

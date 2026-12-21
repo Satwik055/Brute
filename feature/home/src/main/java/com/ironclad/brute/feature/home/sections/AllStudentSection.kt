@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import com.ironclad.brute.components.BruteListItemDivider
-import com.ironclad.brute.core.designsystem.components.BruteListItem
-import com.ironclad.brute.core.designsystem.theme.onSurface
+import com.ironclad.brute.designsystem.components.BruteListItemDivider
+import com.ironclad.brute.designsystem.components.BruteListItem
+import com.ironclad.brute.designsystem.theme.onSurface
 import com.ironclad.brute.core.model.Student
 
 @Composable
