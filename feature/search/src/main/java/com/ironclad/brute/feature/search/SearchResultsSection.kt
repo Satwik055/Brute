@@ -11,9 +11,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.ironclad.brute.components.BruteListItemDivider
-import com.ironclad.brute.core.designsystem.components.BruteListItem
-import com.ironclad.brute.core.designsystem.theme.onSurface
+import com.ironclad.brute.designsystem.components.BruteListItemDivider
+import com.ironclad.brute.designsystem.components.BruteListItem
+import com.ironclad.brute.designsystem.theme.onSurface
 import com.ironclad.brute.core.model.Student
 
 @Composable

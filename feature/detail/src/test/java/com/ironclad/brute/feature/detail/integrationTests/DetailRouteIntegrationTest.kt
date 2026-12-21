@@ -8,7 +8,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.designsystem.theme.BruteTheme
 import com.ironclad.brute.feature.detail.DetailRoute
 import com.ironclad.brute.feature.detail.DetailScreenViewModel
 import com.ironclad.brute.support.fake.FakeAnalyticsTracker

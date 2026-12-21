@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.designsystem.theme.BruteTheme
 import com.ironclad.brute.feature.search.SearchRoute
 import com.ironclad.brute.feature.search.SearchScreenViewModel
 import com.ironclad.brute.support.fake.FakeAnalyticsTracker

@@ -27,10 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ironclad.brute.core.designsystem.components.BruteButton
-import com.ironclad.brute.core.designsystem.components.BruteSearchbar
-import com.ironclad.brute.core.designsystem.theme.Black
-import com.ironclad.brute.core.designsystem.theme.fontFamily
+import com.ironclad.brute.designsystem.components.BruteButton
+import com.ironclad.brute.designsystem.components.BruteSearchbar
+import com.ironclad.brute.designsystem.theme.Black
+import com.ironclad.brute.designsystem.theme.fontFamily
 import com.ironclad.brute.feature.home.sections.AllStudentSection
 
 @Composable

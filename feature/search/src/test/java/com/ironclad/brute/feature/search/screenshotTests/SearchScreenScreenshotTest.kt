@@ -4,7 +4,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.ironclad.brute.core.designsystem.theme.BruteTheme
+import com.ironclad.brute.designsystem.theme.BruteTheme
 import com.ironclad.brute.feature.search.SearchResultState
 import com.ironclad.brute.feature.search.SearchScreen
 import com.ironclad.brute.support.fixture.StudentFixtures

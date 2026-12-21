@@ -18,8 +18,10 @@ local.properties
 # Roborazzi generated comparison artifacts
 /app/src/test/golden/**/*_actual.png
 /app/src/test/golden/**/*_compare.png
-/designsystem/src/test/golden/**/*_actual.png
-/designsystem/src/test/golden/**/*_compare.png
+/designsystem/src/androidHostTest/**/*_actual.png
+/designsystem/src/androidHostTest/**/*_compare.png
+/designsystem/src/iosTest/**/*_actual.png
+/designsystem/src/iosTest/**/*_compare.png
 
 # Local release signing config
 /keystore.properties

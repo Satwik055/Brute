@@ -2,6 +2,19 @@ name: iOS Build Verification
 
 on:
   workflow_dispatch:
+    inputs:
+      screenshot_mode:
+        description: 'iOS screenshot test mode for :designsystem'
+        required: false
+        default: 'none'
+        type: choice
+        options:
+          - none
+          - record
+          - verify
+
+permissions:
+  contents: read
 
 jobs:
   ios-build:
@@ -30,8 +43,55 @@ jobs:
       - name: Compile iOS modules
         run: |
           ./gradlew \
+            :core:model:compileKotlinIosArm64 \
+            :core:model:compileKotlinIosSimulatorArm64 \
+            :core:network:compileKotlinIosArm64 \
+            :core:network:compileKotlinIosSimulatorArm64 \
+            :core:data:compileKotlinIosArm64 \
+            :core:data:compileKotlinIosSimulatorArm64 \
             :core:logging:compileKotlinIosArm64 \
             :core:logging:compileKotlinIosSimulatorArm64 \
             :core:analytics:compileKotlinIosArm64 \
             :core:analytics:compileKotlinIosSimulatorArm64 \
+            :designsystem:compileKotlinIosArm64 \
+            :designsystem:compileKotlinIosSimulatorArm64 \
             --continue --stacktrace
+
+      - name: Record iOS screenshot baselines
+        if: ${{ inputs.screenshot_mode == 'record' }}
+        run: ./gradlew :designsystem:recordRoborazziIosSimulatorArm64 --stacktrace
+
+      - name: Verify iOS screenshots
+        if: ${{ inputs.screenshot_mode == 'verify' }}
+        run: ./gradlew :designsystem:verifyRoborazziIosSimulatorArm64 --stacktrace
+
+      - name: Upload recorded iOS screenshot baselines
+        if: ${{ inputs.screenshot_mode == 'record' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: designsystem-ios-baselines
+          path: designsystem/src/iosTest/kotlin/com/satwik/designsystem/screenshotTests/golden/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload iOS test reports
+        if: ${{ always() && inputs.screenshot_mode != 'none' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: designsystem-ios-test-reports
+          path: |
+            designsystem/build/reports/
+            designsystem/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload iOS screenshot differences
+        if: ${{ always() && inputs.screenshot_mode == 'verify' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: designsystem-ios-screenshot-differences
+          path: |
+            designsystem/src/iosTest/**/*_actual.png
+            designsystem/src/iosTest/**/*_compare.png
+          if-no-files-found: ignore
+          retention-days: 14

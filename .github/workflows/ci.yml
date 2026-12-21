@@ -89,7 +89,7 @@ jobs:
           - name: Design System Tests
             artifact: designsystem
             module_dir: designsystem
-            cmd: ./gradlew :designsystem:testDebugUnitTest --tests "com.satwik.suites.UnitTestSuite" --tests "com.satwik.suites.ScreenshotTestSuite" -Proborazzi.test.verify=true
+            cmd: ./gradlew :designsystem:testAndroidHostTest --tests "com.satwik.suites.AndroidFunctionalTestSuite" --tests "com.satwik.suites.AndroidScreenshotTestSuite" -Proborazzi.test.verify=true
             has_screenshots: true
 
     steps:
@@ -129,5 +129,7 @@ jobs:
           path: |
             ${{ matrix.module_dir }}/src/test/**/*_actual.png
             ${{ matrix.module_dir }}/src/test/**/*_compare.png
+            ${{ matrix.module_dir }}/src/androidHostTest/**/*_actual.png
+            ${{ matrix.module_dir }}/src/androidHostTest/**/*_compare.png
           if-no-files-found: ignore
           retention-days: 14
